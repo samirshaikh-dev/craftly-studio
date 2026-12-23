@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { 
   Laptop, Bot, Search, RefreshCw, Shield, 
   Check, X, ArrowRight, MessageSquare, 
-  MapPin, CheckCircle, Smartphone, Server 
+  MapPin, CheckCircle, Server 
 } from "lucide-react";
 
 export default function ServicesDetail() {
@@ -29,7 +29,7 @@ export default function ServicesDetail() {
   } as const;
 
   return (
-    <section className="py-24 md:py-32 bg-white space-y-32 md:space-y-48">
+    <section className="py-14 md:py-20 bg-bg-primary space-y-20 md:space-y-24">
       {/* ─── Service 1: Website Development ──────────────────────────────── */}
       <div id="web-dev" className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop scroll-mt-28">
         <motion.div 
@@ -92,7 +92,7 @@ export default function ServicesDetail() {
             <div className="pt-4">
               <Link
                 href="/contact?service=website-development"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Build My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -117,7 +117,7 @@ export default function ServicesDetail() {
               <div className="space-y-1.5 select-none overflow-x-auto">
                 <p><span className="text-purple-400">import</span> React <span className="text-purple-400">from</span> <span className="text-green-300">&quot;react&quot;</span>;</p>
                 <p><span className="text-purple-400">import</span> &#123; motion &#125; <span className="text-purple-400">from</span> <span className="text-green-300">&quot;framer-motion&quot;</span>;</p>
-                <p className="text-gray-500">// Optimized for Google Core Web Vitals</p>
+                <p className="text-gray-500">{"// Optimized for Google Core Web Vitals"}</p>
                 <p><span className="text-blue-400">export default function</span> <span className="text-yellow-300">Hero</span>() &#123;</p>
                 <p className="pl-4"><span className="text-purple-400">return</span> (</p>
                 <p className="pl-8 text-[#ff6a3d]">&lt;<span className="text-blue-300">motion.div</span></p>
@@ -236,7 +236,7 @@ export default function ServicesDetail() {
             <div className="pt-4">
               <Link
                 href="/contact?service=ai-automation"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Automate My Business
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -295,7 +295,7 @@ export default function ServicesDetail() {
             <div className="pt-4">
               <Link
                 href="/contact?service=local-seo"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Improve My Rankings
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -482,7 +482,7 @@ export default function ServicesDetail() {
             <div className="pt-4">
               <Link
                 href="/contact?service=website-redesign"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Redesign My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -542,7 +542,7 @@ export default function ServicesDetail() {
             <div className="pt-4">
               <Link
                 href="/contact?service=website-maintenance"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Maintain My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

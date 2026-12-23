@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, Sparkles } from "lucide-react";
 
 export default function ServicesHero() {
   return (
-    <section className="relative pt-44 pb-24 md:pt-52 md:pb-36 bg-bg-inverse text-white overflow-hidden">
+    <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white overflow-hidden">
       {/* Abstract Glowing Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-accent/15 blur-[120px]" />
@@ -22,7 +22,7 @@ export default function ServicesHero() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-accent text-sm font-medium mb-8"
         >
           <Sparkles className="w-4 h-4" />
-          <span>Redesigned Services Experience</span>
+          <span>Web, SEO &amp; AI Solutions in Vapi</span>
         </motion.div>
 
         <motion.h1
@@ -41,7 +41,7 @@ export default function ServicesHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-lg md:text-xl text-stone-300 max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           We help businesses grow through modern websites, AI automation, and digital solutions designed to generate measurable business results.
         </motion.p>
@@ -54,18 +54,38 @@ export default function ServicesHero() {
         >
           <Link
             href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg shadow-accent/20 group animate-pulse-subtle"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-200 shadow-lg shadow-accent/20 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse group"
           >
-            Start Your Project
+            Get Free Audit
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </Link>
           <Link
             href="/contact?type=consultation"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 px-8 py-4 rounded-full font-bold text-lg transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
           >
-            <Calendar className="w-5 h-5 text-gray-400" />
+            <Calendar className="w-5 h-5 text-stone-300" />
             Book a Free Consultation
           </Link>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-accent" />
+            Free 15-min website audit
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-accent" />
+            Clear scope &amp; quote in 48h
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-accent" />
+            Zero obligation
+          </span>
         </motion.div>
       </div>
 

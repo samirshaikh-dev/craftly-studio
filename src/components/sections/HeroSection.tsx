@@ -135,13 +135,13 @@ export default function HeroSection() {
             animate="visible"
           >
             {/* Pill Badge */}
-            <motion.div 
+            {/* <motion.div 
               variants={itemVariants}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/[0.08] bg-white/[0.03] backdrop-blur-md text-accent text-sm font-semibold mb-6 shadow-sm"
             >
               <Sparkles className="w-4 h-4" />
               <span>Next-Gen Web Design & SEO</span>
-            </motion.div>
+            </motion.div> */}
 
             {/* Main Title */}
             <motion.h1 

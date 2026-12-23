@@ -21,26 +21,26 @@ export default function Navbar() {
       maxWidth: "100%",
       top: "0px",
       borderRadius: "0px",
-      backgroundColor: "rgba(255, 255, 255, 1)",
+      backgroundColor: "rgba(253, 251, 247, 0.96)",
       borderWidth: "1px",
       borderStyle: "solid",
-      borderColor: "rgba(229, 231, 235, 0.1)", // subtle separator border
+      borderColor: "rgba(231, 224, 214, 0.6)",
       borderTopWidth: "0px",
       borderLeftWidth: "0px",
       borderRightWidth: "0px",
-      boxShadow: "0px 0px 0px rgba(0, 0, 0, 0)",
-      backdropFilter: "blur(0px)",
+      boxShadow: "0px 0px 0px rgba(28, 25, 23, 0)",
+      backdropFilter: "blur(8px)",
     },
     scrolled: {
       width: widthVal,
       maxWidth: "1280px", // max-w-7xl limit
       top: "20px",
       borderRadius: "20px",
-      backgroundColor: "rgba(255, 255, 255, 0.85)",
+      backgroundColor: "rgba(253, 251, 247, 0.88)",
       borderWidth: "1px",
       borderStyle: "solid",
-      borderColor: "rgba(229, 231, 235, 0.5)", // premium subtle border
-      boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.03)",
+      borderColor: "rgba(231, 224, 214, 0.85)",
+      boxShadow: "0 10px 25px -5px rgba(28, 25, 23, 0.05), 0 8px 10px -6px rgba(28, 25, 23, 0.04)",
       backdropFilter: "blur(24px)",
     },
   };
@@ -51,18 +51,24 @@ export default function Navbar() {
       animate={isScrolled ? "scrolled" : "initial"}
       variants={navVariants}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} // smooth easeOut
-      className="fixed left-0 right-0 mx-auto z-50 h-[72px] flex items-center justify-between px-6 md:px-8"
+      className="fixed left-0 right-0 mx-auto z-50 h-[72px] flex items-center"
       role="navigation"
       aria-label="Main Navigation"
     >
-      {/* Brand Logo */}
-      <Logo />
+      <div
+        className={`w-full max-w-container-max mx-auto flex items-center justify-between ${
+          isScrolled ? "px-6 md:px-8" : "px-margin-mobile md:px-margin-desktop"
+        }`}
+      >
+        {/* Brand Logo */}
+        <Logo />
 
-      {/* Navigation Links and CTA Button for Desktop */}
-      <DesktopNav />
+        {/* Navigation Links and CTA Button for Desktop */}
+        <DesktopNav />
 
-      {/* Hamburger Menu and Dropdown Drawer for Mobile */}
-      <MobileNav />
+        {/* Compact CTA + Hamburger Menu for Mobile */}
+        <MobileNav />
+      </div>
     </motion.nav>
   );
 }

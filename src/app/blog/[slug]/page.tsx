@@ -8,6 +8,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { articleSchema, faqSchema } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { INDUSTRIES } from "@/lib/seo/constants";
 import { BLOG_POSTS, getBlogPost, getRelatedPosts } from "@/lib/blog/posts";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
@@ -51,6 +52,9 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const relatedPosts = getRelatedPosts(slug);
+  const relevantIndustries = INDUSTRIES.filter((ind) =>
+    ind.relatedServices.includes(post.serviceSlug)
+  ).slice(0, 3);
 
   const formattedDate = new Date(post.datePublished).toLocaleDateString("en-IN", {
     day: "numeric",
@@ -68,6 +72,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           datePublished: post.datePublished,
           dateModified: post.dateModified,
           tags: post.tags,
+          category: post.category,
+          serviceSlug: post.serviceSlug,
         })}
       />
       {post.faqs.length > 0 && <JsonLd data={faqSchema(post.faqs)} />}
@@ -266,6 +272,43 @@ export default async function BlogPostPage({ params }: PageProps) {
                   ))}
                 </ol>
               </nav>
+
+              <div className="rounded-2xl border border-outline bg-[#fffdf9] p-6 shadow-[0_4px_20px_rgba(28,25,23,0.03)]">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-3">
+                  Related Pages
+                </p>
+                <ul className="space-y-2.5 text-sm">
+                  <li>
+                    <Link
+                      href={`/services/${post.serviceSlug}`}
+                      className="flex items-center justify-between text-on-surface font-semibold hover:text-accent-strong transition-colors"
+                    >
+                      <span>{post.category}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-accent-strong" />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/pricing"
+                      className="flex items-center justify-between text-on-surface-variant hover:text-accent-strong transition-colors"
+                    >
+                      <span>Website Pricing &amp; Plans</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </li>
+                  {relevantIndustries.map((ind) => (
+                    <li key={ind.id}>
+                      <Link
+                        href={`/industries/${ind.slug}`}
+                        className="flex items-center justify-between text-on-surface-variant hover:text-accent-strong transition-colors"
+                      >
+                        <span>{ind.name}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               <div className="rounded-2xl border border-accent/25 bg-accent-soft/60 p-6">
                 <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">

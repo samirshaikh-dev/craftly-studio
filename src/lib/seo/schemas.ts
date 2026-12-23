@@ -200,6 +200,8 @@ interface ArticleSchemaInput {
   dateModified: string;
   image?: string;
   tags?: string[];
+  category?: string;
+  serviceSlug?: string;
 }
 
 export function articleSchema(article: ArticleSchemaInput) {
@@ -218,6 +220,10 @@ export function articleSchema(article: ArticleSchemaInput) {
     image: article.image || `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
     datePublished: article.datePublished,
     dateModified: article.dateModified,
+    ...(article.category ? { articleSection: article.category } : {}),
+    ...(article.serviceSlug
+      ? { about: { "@id": `${SITE_URL}/services/${article.serviceSlug}/#service` } }
+      : {}),
     ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
     author: {
       "@id": `${SITE_URL}/#organization`,

@@ -9,6 +9,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { serviceSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SERVICES, INDUSTRIES } from "@/lib/seo/constants";
+import { getPostByService } from "@/lib/blog/posts";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -499,6 +500,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   const faqs = SERVICE_FAQS[slug] || [];
   const content = SERVICE_CONTENT[slug];
+  const relatedGuide = getPostByService(service.slug);
   const relatedIndustries = getRelatedIndustries(slug);
   const relatedServices = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
 
@@ -765,6 +767,29 @@ export default async function ServicePage({ params }: PageProps) {
       {/* Related Services */}
       <section className="py-14 md:py-20 bg-bg-primary border-t border-outline/60">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+          {relatedGuide && (
+            <div className="mb-12 rounded-3xl border border-accent/25 bg-[#fffdf9] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_6px_24px_rgba(28,25,23,0.04)]">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                  Related Guide &middot; {relatedGuide.readTime} min read
+                </p>
+                <h2 className="font-display text-2xl font-bold text-on-surface mb-2">
+                  {relatedGuide.title}
+                </h2>
+                <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                  {relatedGuide.excerpt}
+                </p>
+              </div>
+              <Link
+                href={`/blog/${relatedGuide.slug}`}
+                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-6 py-3.5 rounded-full font-bold text-sm md:text-base transition-all shrink-0 self-start md:self-center"
+              >
+                Read guide
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          )}
+
           <h2 className="font-display text-3xl font-bold text-on-surface mb-8">
             Other Services
           </h2>

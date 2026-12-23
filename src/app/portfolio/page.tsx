@@ -1,56 +1,82 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PortfolioSection from "@/components/sections/PortfolioSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Our Work - Website Portfolio | Craftly Studio Vapi",
+  title: "Our Work & Concept Demos | Craftly Studio Vapi",
   description:
-    "View our portfolio of custom websites, e-commerce stores, and web applications built for businesses in Vapi, Gujarat. Real results for manufacturing, healthcare & local businesses.",
+    "Explore website concepts and builds by Craftly Studio in Vapi, Gujarat — designed for manufacturing companies, clinics, and local businesses.",
   path: "/portfolio",
   keywords: [
     "web development portfolio Vapi",
     "website design examples Gujarat",
     "Craftly Studio work",
-    "website case studies",
-    "web development projects Vapi",
-    "Next.js website case studies India",
-    "React website showcase Vapi",
-    "ecommerce website examples Gujarat",
-    "landing page examples Vapi",
-    "custom web app portfolio",
-    "before after website redesign Vapi",
-    "manufacturing website portfolio",
-    "clinic website portfolio Vapi",
-    "restaurant website portfolio Gujarat",
-    "real estate website portfolio Vapi",
-    "branding portfolio Craftly Studio",
-    "UI UX design portfolio Vapi",
-    "digital agency portfolio Gujarat",
-    "our clients Craftly Studio",
+    "website demos Vapi",
+    "manufacturing website examples Vapi",
+    "clinic website examples Vapi",
   ],
 });
 
 export default function PortfolioPage() {
   return (
     <>
-      <section className="pt-48 pb-24 bg-bg-inverse text-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <Breadcrumbs items={[{ label: "Portfolio", href: "/portfolio" }]} />
-          <div className="text-center">
-            <h1 className="font-display text-5xl md:text-7xl font-extrabold mb-8">
-              Our Work
-            </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Real results for forward-thinking businesses in Vapi, Gujarat, and beyond. Custom websites and digital solutions that drive growth.
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
+        </div>
+
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+          <Breadcrumbs items={[{ label: "Work", href: "/portfolio" }]} />
+          <div className="max-w-3xl mt-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
+              Work &amp; Concept Demos
             </p>
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-balance">
+              Built for speed, clarity, and more enquiries.
+            </h1>
+            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8">
+              Explore how we structure websites for local manufacturers, clinics, and service businesses in Vapi and Gujarat.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+              >
+                Get Free Audit
+                <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+              >
+                Explore Services
+              </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Honest concept demos
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Custom-built for your business
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Fixed-scope pricing
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
       <PortfolioSection />
-      
+
       <FinalCta />
     </>
   );

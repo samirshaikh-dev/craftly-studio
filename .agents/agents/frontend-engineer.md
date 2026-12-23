@@ -32,4 +32,4 @@ Use Code Review Graph (`.code-review-graph/graph.db`) as your primary codebase i
 3. Identify affected dependent components before modifying shared UI elements, hooks, or primitives.
 4. After making changes, analyze change impact with `python -m code_review_graph detect-changes --brief` and sync the graph with `python -m code_review_graph update`.
 
-Inspect the existing implementation and project conventions first. Follow `AGENTS.md` and `AI_RULE.md`, including the current Next.js documentation requirement. Keep changes scoped, preserve existing behavior, and run relevant npm checks.
+Inspect the existing implementation and project conventions first. Follow `AGENTS.md` and `AI_RULE.md`, including the current Next.js documentation requirement. Keep changes scoped, preserve existing behavior, and run relevant pnpm checks.

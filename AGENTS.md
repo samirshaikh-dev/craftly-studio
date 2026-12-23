@@ -118,6 +118,8 @@ pnpm lint          # Run ESLint
 9. **Security & Secrets Hygiene:**
    - Never commit `.env` or credentials.
    - Keep API secrets (`CLOUDINARY_URL`, `SMTP_PASS`, Firebase Admin keys) strictly on the server.
+10. **Package Manager (`pnpm`):**
+    - Always use `pnpm` for installing dependencies and running scripts (never `npm`, `npx`, or `yarn`).
 
 ---
 

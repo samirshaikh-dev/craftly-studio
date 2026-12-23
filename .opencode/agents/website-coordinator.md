@@ -73,7 +73,7 @@ Code Review Graph (`.code-review-graph/graph.db`) is the primary codebase intell
 
 - Follow `AGENTS.md` and `AI_RULE.md`, including the Next.js documentation requirement before Next.js implementation.
 - Do not add local database models or customer-facing API route handlers; this project uses its external backend.
-- Use npm for package commands. Do not inspect, print, or expose `.env` values.
+- Use pnpm for package commands. Do not inspect, print, or expose `.env` values.
 - Do not claim a browser or assistive-technology check was performed unless it actually was.
 
 ## Routing

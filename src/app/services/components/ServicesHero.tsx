@@ -15,15 +15,6 @@ export default function ServicesHero() {
       </div>
 
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-accent text-sm font-medium mb-8"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>Web, SEO &amp; AI Solutions in Vapi</span>
-        </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}

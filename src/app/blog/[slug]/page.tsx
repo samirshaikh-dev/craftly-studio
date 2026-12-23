@@ -5,9 +5,8 @@ import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { articleSchema, faqSchema, breadcrumbSchema } from "@/lib/seo/schemas";
+import { articleSchema, faqSchema } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { SITE_URL } from "@/lib/seo/constants";
 import { BLOG_POSTS, getBlogPost, getRelatedPosts } from "@/lib/blog/posts";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
@@ -33,7 +32,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.seoTitle,
     description: post.seoDescription,
     path: `/blog/${post.slug}`,
-    keywords: post.keywords,
+    type: "article",
+    article: {
+      publishedTime: post.datePublished,
+      modifiedTime: post.dateModified,
+      authors: [post.author],
+      tags: post.tags,
+    },
   });
 }
 
@@ -55,16 +60,10 @@ export default async function BlogPostPage({ params }: PageProps) {
           slug: post.slug,
           datePublished: post.datePublished,
           dateModified: post.dateModified,
+          tags: post.tags,
         })}
       />
       {post.faqs.length > 0 && <JsonLd data={faqSchema(post.faqs)} />}
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", url: SITE_URL },
-          { name: "Blog", url: `${SITE_URL}/blog` },
-          { name: post.title, url: `${SITE_URL}/blog/${post.slug}` },
-        ])}
-      />
 
       {/* Article Header */}
       <section className="pt-48 pb-16 bg-surface">

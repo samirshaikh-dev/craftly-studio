@@ -6,8 +6,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title:
-    "Our Mission & Vision - Craftly Studio | Digital Agency in Vapi, Gujarat",
+  title: "Our Mission & Vision — Digital Agency in Vapi, Gujarat",
   description:
     "Discover the mission, vision, and core values driving Craftly Studio — a web development and digital solutions agency in Vapi, Gujarat. Learn how we help businesses across Vapi, Daman, Silvassa, and south Gujarat build powerful digital presences.",
   path: "/mission",

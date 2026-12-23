@@ -6,9 +6,9 @@ import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { serviceSchema, faqSchema, breadcrumbSchema, type FaqItem } from "@/lib/seo/schemas";
+import { serviceSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { INDUSTRIES, SERVICES, SITE_URL } from "@/lib/seo/constants";
+import { INDUSTRIES, SERVICES } from "@/lib/seo/constants";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -428,13 +428,6 @@ export default async function IndustryPage({ params }: PageProps) {
         })}
       />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", url: SITE_URL },
-          { name: "Industries", url: `${SITE_URL}/industries` },
-          { name: industry.name, url: `${SITE_URL}/industries/${industry.slug}` },
-        ])}
-      />
 
       {/* Hero */}
       <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
@@ -445,9 +438,10 @@ export default async function IndustryPage({ params }: PageProps) {
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
           <Breadcrumbs
             items={[
-              { label: "Industries", href: "/industries/manufacturing" },
+              { label: "Industries", href: "/industries" },
               { label: industry.name, href: `/industries/${industry.slug}` },
             ]}
+            variant="light"
           />
           <div className="max-w-4xl mt-4">
             <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">

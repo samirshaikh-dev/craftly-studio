@@ -44,8 +44,9 @@ This file serves as the official machine-readable manifest and reference directo
 - [About Us](https://craftly-studio.vercel.app/about): Craftly Studio background, engineering philosophy, client values, and South Gujarat roots.
 - [Mission](https://craftly-studio.vercel.app/mission): Our agency mission to eliminate generic template websites and elevate local business digital standards.
 - [Services Hub](https://craftly-studio.vercel.app/services): Complete directory of web engineering, software, SEO, and automation services.
+- [Industries Hub](https://craftly-studio.vercel.app/industries): Overview of all 8 local business sectors we serve in Vapi & South Gujarat.
 - [Pricing](https://craftly-studio.vercel.app/pricing): Transparent pricing tiers, investment plans, and delivery timelines for custom web development.
-- [Portfolio](https://craftly-studio.vercel.app/portfolio): Case studies and selected client works across South Gujarat and India.
+- [Work & Concept Demos](https://craftly-studio.vercel.app/portfolio): Concept demos illustrating how we structure fast, mobile-first websites and enquiry flows for local industries.
 - [Blog](https://craftly-studio.vercel.app/blog): In-depth technical guides on local SEO, website development costs, and AI automation.
 - [Contact](https://craftly-studio.vercel.app/contact): Consultation request form, inquiries, project scoping, and contact channels.
 

@@ -7,7 +7,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Our Work & Concept Demos | Craftly Studio Vapi",
+  title: "Work & Concept Demos — Website Portfolio in Vapi",
   description:
     "Explore website concepts and builds by Craftly Studio in Vapi, Gujarat — designed for manufacturing companies, clinics, and local businesses.",
   path: "/portfolio",
@@ -31,7 +31,7 @@ export default function PortfolioPage() {
         </div>
 
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-          <Breadcrumbs items={[{ label: "Work", href: "/portfolio" }]} />
+          <Breadcrumbs items={[{ label: "Work", href: "/portfolio" }]} variant="light" />
           <div className="max-w-3xl mt-4">
             <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
               Work &amp; Concept Demos

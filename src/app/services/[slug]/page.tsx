@@ -6,9 +6,9 @@ import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { serviceSchema, faqSchema, breadcrumbSchema, type FaqItem } from "@/lib/seo/schemas";
+import { serviceSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { SERVICES, INDUSTRIES, SITE_URL, type ServiceData } from "@/lib/seo/constants";
+import { SERVICES, INDUSTRIES } from "@/lib/seo/constants";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -512,13 +512,6 @@ export default async function ServicePage({ params }: PageProps) {
         })}
       />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", url: SITE_URL },
-          { name: "Services", url: `${SITE_URL}/services` },
-          { name: service.name, url: `${SITE_URL}/services/${service.slug}` },
-        ])}
-      />
 
       {/* Hero */}
       <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
@@ -532,6 +525,7 @@ export default async function ServicePage({ params }: PageProps) {
               { label: "Services", href: "/services" },
               { label: service.name, href: `/services/${service.slug}` },
             ]}
+            variant="light"
           />
           <div className="max-w-4xl mt-4">
             <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-balance">

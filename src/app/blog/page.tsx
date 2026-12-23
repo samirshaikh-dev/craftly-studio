@@ -3,7 +3,7 @@ import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { websiteSchema } from "@/lib/seo/schemas";
+import { blogSchema } from "@/lib/seo/schemas";
 import { BLOG_POSTS } from "@/lib/blog/posts";
 import Link from "next/link";
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = buildMetadata({
 export default function BlogPage() {
   return (
     <>
-      <JsonLd data={websiteSchema()} />
+      <JsonLd data={blogSchema()} />
       <section className="pt-48 pb-24 bg-surface">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
           <Breadcrumbs items={[{ label: "Blog", href: "/blog" }]} />

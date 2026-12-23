@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/privacy",
+        destination: "/terms#privacy",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

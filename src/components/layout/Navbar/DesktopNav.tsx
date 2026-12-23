@@ -14,7 +14,7 @@ export default function DesktopNav() {
       {/* Centered navigation links: Services · Industries · Work · Pricing · About */}
       <div className="hidden md:flex items-center gap-7 lg:gap-8">
         <NavLink href="/services">Services</NavLink>
-        <NavLink href="/industries/manufacturing">Industries</NavLink>
+        <NavLink href="/industries">Industries</NavLink>
         <NavLink href="/portfolio">Work</NavLink>
         <NavLink href="/pricing">Pricing</NavLink>
         <NavLink href="/about">About</NavLink>

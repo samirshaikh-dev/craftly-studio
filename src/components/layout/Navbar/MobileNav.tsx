@@ -37,7 +37,7 @@ export default function MobileNav() {
 
   const navLinks = [
     { href: "/services", label: "Services" },
-    { href: "/industries/manufacturing", label: "Industries" },
+    { href: "/industries", label: "Industries" },
     { href: "/portfolio", label: "Work" },
     { href: "/pricing", label: "Pricing" },
     { href: "/about", label: "About" },

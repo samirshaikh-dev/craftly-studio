@@ -3,12 +3,12 @@ import { Lock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { localBusinessSchema } from "@/lib/seo/schemas";
+import { contactPageSchema } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { BUSINESS_INFO } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Craftly Studio | Web Development Agency Vapi, Gujarat",
+  title: "Contact Us — Web Development Agency in Vapi, Gujarat",
   description:
     "Contact Craftly Studio for website development, SEO & digital solutions in Vapi, Gujarat. Get a free website audit and fixed quote.",
   path: "/contact",
@@ -47,7 +47,7 @@ const NEXT_STEPS = [
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={localBusinessSchema()} />
+      <JsonLd data={contactPageSchema()} />
       <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
           <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />

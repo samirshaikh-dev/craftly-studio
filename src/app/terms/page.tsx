@@ -4,8 +4,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = buildMetadata({
-  title:
-    "Terms & Policies — Craftly Studio | Web Development Agency Vapi, Gujarat",
+  title: "Terms & Policies — Web Development Agency Vapi, Gujarat",
   description:
     "Read the Terms of Service, Privacy Policy, Cookie Policy, Refund Policy, Payment Terms, and Intellectual Property rights for Craftly Studio — a web development and digital solutions agency in Vapi, Gujarat, India.",
   path: "/terms",

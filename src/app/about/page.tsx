@@ -10,7 +10,7 @@ import { personSchema } from "@/lib/seo/schemas";
 import { NEARBY_LOCATIONS } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Craftly Studio - Web Development Agency in Vapi, Gujarat",
+  title: "About Us — Web Development Agency in Vapi, Gujarat",
   description:
     "Craftly Studio is a web development studio based in Vapi, Gujarat. We build fast, mobile-friendly websites and local SEO systems for businesses in Vapi, Daman, Silvassa & Valsad.",
   path: "/about",
@@ -57,7 +57,7 @@ export default function AboutPage() {
         </div>
 
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-          <Breadcrumbs items={[{ label: "About", href: "/about" }]} />
+          <Breadcrumbs items={[{ label: "About", href: "/about" }]} variant="light" />
           <div className="max-w-3xl mt-4">
             <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
               About Craftly Studio

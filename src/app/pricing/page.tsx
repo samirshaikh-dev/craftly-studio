@@ -9,7 +9,7 @@ import { faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import PricingCards, { type PricingPlan } from "./components/PricingCards";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Website Development & Software Pricing in Vapi, Gujarat | Craftly Studio",
+  title: "Website Development & Software Pricing in Vapi, Gujarat",
   description:
     "Transparent pricing for custom website development, e-commerce, and business software in Vapi, Gujarat. No hidden fees. Starting from ₹15,000.",
   path: "/pricing",
@@ -126,7 +126,7 @@ export default function PricingPage() {
         </div>
 
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-          <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} />
+          <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} variant="light" />
           <div className="text-center max-w-3xl mx-auto mt-4">
             <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
               Transparent Pricing

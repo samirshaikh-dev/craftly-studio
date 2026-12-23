@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { serviceSchema, type FaqItem } from "@/lib/seo/schemas";
+import { faqSchema, serviceSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { SERVICES } from "@/lib/seo/constants";
 
@@ -93,6 +93,8 @@ export default function ServicesPage() {
           })}
         />
       ))}
+
+      <JsonLd data={faqSchema(servicesFaqs)} />
 
       {/* Services Hero Section */}
       <ServicesHero />

@@ -51,11 +51,14 @@ const services: ServiceItem[] = [
 
 export default function ServicesSection() {
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section className="py-24 md:py-32 bg-bg-primary">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="max-w-3xl mb-16">
+          <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-3">
+            What We Build
+          </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">Outcome-First Solutions</h2>
-          <p className="text-lg text-on-surface-variant">We don&apos;t sell hours. We deliver growth through technical excellence.</p>
+          <p className="text-lg text-on-surface-variant">We don&apos;t sell hours. We deliver measurable growth through clear scope, fast execution, and technical craft.</p>
         </div>
         <div className="grid grid-cols-6 gap-8">
           {services.map((service) => (

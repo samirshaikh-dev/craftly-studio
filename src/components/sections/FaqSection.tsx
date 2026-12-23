@@ -20,15 +20,15 @@ interface FaqItemRowProps {
 
 function FaqItemRow({ faq, isOpen, onToggle }: FaqItemRowProps) {
   return (
-    <div className="border border-outline rounded-2xl overflow-hidden bg-white transition-all duration-300 hover:border-accent/30 shadow-[0_2px_8px_rgba(0,0,0,0.01)] hover:shadow-[0_8px_20px_rgba(255,106,61,0.02)]">
+    <div className="border border-outline rounded-2xl overflow-hidden bg-[#fffdf9] transition-all duration-300 hover:border-accent/35 shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-[0_8px_20px_rgba(255,106,61,0.05)]">
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full flex items-center justify-between gap-6 p-6 cursor-pointer text-left font-bold text-base md:text-lg text-on-surface transition-colors"
+        className="w-full flex items-center justify-between gap-6 p-6 cursor-pointer text-left font-bold text-base md:text-lg text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset rounded-2xl"
       >
         <span className="leading-snug">{faq.question}</span>
-        <div className={`w-8 h-8 rounded-full bg-neutral-50 flex items-center justify-center text-neutral-400 shrink-0 transition-all duration-300 ${
-          isOpen ? "bg-accent/10 text-accent rotate-180" : "group-hover:bg-neutral-100"
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+          isOpen ? "bg-accent-soft text-accent rotate-180" : "bg-surface text-on-surface-variant"
         }`}>
           <ChevronDown className="w-4 h-4" />
         </div>
@@ -42,7 +42,7 @@ function FaqItemRow({ faq, isOpen, onToggle }: FaqItemRowProps) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
           >
-            <div className="px-6 pb-6 text-on-surface-variant text-sm md:text-base leading-relaxed border-t border-neutral-50/50 pt-4">
+            <div className="px-6 pb-6 text-on-surface-variant text-sm md:text-base leading-relaxed border-t border-outline/60 pt-4">
               {faq.answer}
             </div>
           </motion.div>

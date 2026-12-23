@@ -27,32 +27,32 @@ const homeFaqs: FaqItem[] = [
   {
     question: "How much does a website cost in Vapi?",
     answer:
-      "Website costs in Vapi range from ₹15,000 for a basic business website to ₹2,00,000+ for custom web applications. At Craftly Studio, we provide tailored solutions based on your business needs, industry, and features required. Contact us for a free quote.",
+      "A clean 5-page business website starts at ₹15,000, while e-commerce stores start at ₹35,000 and custom web apps or CRMs are quoted by scope. You get a fixed-price proposal before we write a single line of code—no surprise add-ons.",
   },
   {
-    question: "How long does website development take?",
+    question: "How long does it take to launch?",
     answer:
-      "A standard business website takes 2-4 weeks. E-commerce sites typically require 4-6 weeks, and custom web applications can take 6-12 weeks depending on complexity. We follow agile development practices to deliver faster without compromising quality.",
+      "A standard business website takes 2 to 3 weeks from kickoff. E-commerce sites typically take 4 to 6 weeks, and custom portals or automation workflows take 6 to 10 weeks with weekly progress demos.",
   },
   {
-    question: "Why does my business need a website?",
+    question: "Who owns the domain and website after launch?",
     answer:
-      "A professional website builds trust, attracts customers 24/7, and gives you a competitive edge in Vapi's growing market. With 85% of consumers researching online before buying, your website is your most important marketing asset.",
+      "You do—100%. Your domain, hosting account, and source code are registered in your business name. You are never locked into a proprietary platform or forced into an annual retainer just to keep your site online.",
   },
   {
-    question: "Which company builds the best websites in Vapi?",
+    question: "What do you need from me to get started?",
     answer:
-      "Craftly Studio is a leading website development company in Vapi, Gujarat. We specialize in custom React and Next.js websites with modern design, SEO optimization, and fast performance for local businesses across manufacturing, healthcare, hospitality, and services.",
+      "Just a 15-minute call to align on your goals, your logo or brand colors if you have them, and basic details about your services or products. We handle the copywriting structure, design, development, and technical SEO.",
   },
   {
-    question: "Do you provide SEO services along with website development?",
+    question: "What happens after the website goes live?",
     answer:
-      "Yes! Every website we build at Craftly Studio is SEO-optimized from the start. We also offer dedicated Local SEO services to help your business rank higher on Google for searches in Vapi, Daman, Silvassa, and surrounding areas.",
+      "Every launch includes 30 days of free bug-fix support and a short handover walkthrough so your team can update text or photos easily. After that, you can manage it yourself or pick an optional monthly maintenance plan.",
   },
   {
-    question: "What is the difference between a website and a Facebook page for business?",
+    question: "Do you include SEO and WhatsApp lead integration?",
     answer:
-      "A website is your owned digital property with full control over branding, SEO ranking, lead capture, and analytics. Facebook pages depend on algorithm changes and offer limited customization. Most successful businesses in Vapi use both, with their website as the primary conversion tool.",
+      "Yes. Every website ships with fast mobile performance, Google Search Console setup, local Vapi/Gujarat schema markup, and direct WhatsApp & enquiry form routing so visitors can message or call you in one tap.",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function Home() {
       <ServicesSection />
       <IndustriesSection />
       <PortfolioSection />
-      <TestimonialSection />
+     
       <FaqSection
         title="Frequently Asked Questions"
         subtitle="Common questions about website development in Vapi, Gujarat"

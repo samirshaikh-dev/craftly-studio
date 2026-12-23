@@ -9,6 +9,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { serviceSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { INDUSTRIES, SERVICES } from "@/lib/seo/constants";
+import { BLOG_POSTS } from "@/lib/blog/posts";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -417,6 +418,10 @@ export default async function IndustryPage({ params }: PageProps) {
   const relatedServices = SERVICES.filter((s) =>
     industry.relatedServices.includes(s.slug)
   );
+  const relatedGuides = BLOG_POSTS.filter((p) =>
+    industry.relatedServices.includes(p.serviceSlug)
+  ).slice(0, 2);
+  const otherIndustries = INDUSTRIES.filter((i) => i.slug !== industry.slug);
 
   return (
     <>
@@ -560,16 +565,25 @@ export default async function IndustryPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Related Services */}
+      {/* Related Services + Pricing Link */}
       <section className="py-14 md:py-20 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="max-w-2xl mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
-              Recommended Services
-            </p>
-            <h2 className="font-display text-3xl font-bold text-on-surface">
-              Best Fit for {industry.name}
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                Recommended Services
+              </p>
+              <h2 className="font-display text-3xl font-bold text-on-surface">
+                Best Fit for {industry.name}
+              </h2>
+            </div>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong hover:underline shrink-0"
+            >
+              View pricing &amp; packages
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedServices.map((service) => (
@@ -593,6 +607,63 @@ export default async function IndustryPage({ params }: PageProps) {
               </Link>
             ))}
           </div>
+
+          {/* Related Guides */}
+          {relatedGuides.length > 0 && (
+            <div className="mt-12 pt-10 border-t border-outline/70">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-4">
+                Helpful Guides
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.id}
+                    href={`/blog/${guide.slug}`}
+                    className="group p-5 rounded-2xl border border-outline bg-surface/60 hover:bg-[#fffdf9] hover:border-accent/40 transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="text-xs font-semibold text-accent-strong">
+                        {guide.category} &middot; {guide.readTime} min read
+                      </span>
+                      <h3 className="font-display font-bold text-lg text-on-surface mt-1.5 mb-2 group-hover:text-accent-strong transition-colors">
+                        {guide.title}
+                      </h3>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong mt-2">
+                      Read guide
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Other Industries */}
+          {otherIndustries.length > 0 && (
+            <div className="mt-10 pt-8 border-t border-outline/70 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant mr-2">
+                  Other industries:
+                </span>
+                {otherIndustries.map((other) => (
+                  <Link
+                    key={other.id}
+                    href={`/industries/${other.slug}`}
+                    className="px-3 py-1.5 rounded-full bg-surface border border-outline hover:border-accent/40 text-xs font-semibold text-on-surface hover:text-accent-strong transition-colors"
+                  >
+                    {other.name}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/industries"
+                className="text-xs font-bold text-accent-strong hover:underline shrink-0"
+              >
+                All industries &rarr;
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

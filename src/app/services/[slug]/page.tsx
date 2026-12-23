@@ -613,6 +613,15 @@ export default async function ServicePage({ params }: PageProps) {
                     <dd className="text-on-surface font-semibold mt-0.5">Mobile-friendly build, Google indexing &amp; WhatsApp enquiry routing</dd>
                   </div>
                 </dl>
+                <div className="mt-5 pt-4 border-t border-outline/70">
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong hover:underline"
+                  >
+                    View pricing &amp; plans
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

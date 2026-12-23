@@ -72,6 +72,24 @@ export default function IndustriesPage() {
               </span>
             </div>
           </div>
+
+          {/* Cross-links to Services, Pricing & Guides */}
+          <div className="mt-10 rounded-2xl border border-outline bg-surface/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <p className="text-sm md:text-base text-on-surface font-medium">
+              Want to compare packages or read our local guides first?
+            </p>
+            <div className="flex flex-wrap items-center gap-4 text-sm font-bold">
+              <Link href="/services" className="text-accent-strong hover:underline">
+                All Services &rarr;
+              </Link>
+              <Link href="/pricing" className="text-accent-strong hover:underline">
+                Pricing &amp; Plans &rarr;
+              </Link>
+              <Link href="/blog" className="text-accent-strong hover:underline">
+                Local SEO Guides &rarr;
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -111,6 +129,24 @@ export default function IndustriesPage() {
                 </span>
               </Link>
             ))}
+          </div>
+
+          {/* Cross-links to Services, Pricing & Guides */}
+          <div className="mt-10 rounded-2xl border border-outline bg-surface/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <p className="text-sm md:text-base text-on-surface font-medium">
+              Want to compare packages or read our local guides first?
+            </p>
+            <div className="flex flex-wrap items-center gap-4 text-sm font-bold">
+              <Link href="/services" className="text-accent-strong hover:underline">
+                All Services &rarr;
+              </Link>
+              <Link href="/pricing" className="text-accent-strong hover:underline">
+                Pricing &amp; Plans &rarr;
+              </Link>
+              <Link href="/blog" className="text-accent-strong hover:underline">
+                Local SEO Guides &rarr;
+              </Link>
+            </div>
           </div>
         </div>
       </section>

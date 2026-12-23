@@ -89,13 +89,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=website-development"
                 className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Build My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/website-development"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                Full service details &rarr;
               </Link>
             </div>
           </motion.div>
@@ -233,13 +239,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=ai-automation"
                 className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Automate My Business
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/ai-solutions"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                AI solutions details &rarr;
               </Link>
             </div>
           </motion.div>
@@ -292,13 +304,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=local-seo"
                 className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Improve My Rankings
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/seo-services"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                SEO services details &rarr;
               </Link>
             </div>
           </motion.div>
@@ -393,13 +411,19 @@ export default function ServicesDetail() {
               We rebuild it to load fast, work on phones and make contacting you easy.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=website-redesign"
                 className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group"
               >
                 Get Free Audit
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                View redesign pricing &rarr;
               </Link>
             </div>
           </motion.div>
@@ -524,13 +548,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=website-maintenance"
                 className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Maintain My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/software-development"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                Software &amp; support details &rarr;
               </Link>
             </div>
           </motion.div>

@@ -17,6 +17,7 @@ You implement and improve the website's frontend. Before making changes, read th
 ## Code Review Graph Intelligence
 
 Use Code Review Graph (`.code-review-graph/graph.db`) as your primary codebase intelligence tool:
+
 1. Inspect the existing codebase graph before modifying files.
 2. Understand component dependencies, caller hierarchies, and execution flows to avoid unnecessary repository-wide exploration.
 3. Identify affected dependent components before modifying shared UI elements, hooks, or primitives.

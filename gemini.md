@@ -3,7 +3,9 @@
 ## Single Source of Truth for Repository Context
 
 > [!IMPORTANT]
+>
 > ### REPOSITORY CONTEXT: ZERO DUPLICATION POLICY
+>
 > All repository architecture, tech stack specifications, database schemas (Firestore collections: `blogPosts`, `leads`, `media`), route inventories, API contracts, folder structures, and roadmap phases are documented exclusively in:
 >
 > 📖 **[context.md](file:///s:/craftly-studio/context.md)**
@@ -15,14 +17,18 @@
 ## Mandatory Pre-Implementation Protocol: ALWAYS Load Context & Skills
 
 > [!CAUTION]
+>
 > ### STRICT ENFORCEMENT: ZERO IMPLEMENTATION WITHOUT READING CONTEXT & SKILLS
+>
 > Before proposing any changes, writing a single line of code, creating new files, or editing existing files, the AI **MUST ALWAYS**:
+>
 > 1. **Read Repository Context:** Call `view_file` on [context.md](file:///s:/craftly-studio/context.md) to ground the solution in the current repository state, schema models, and architectural boundaries.
 > 2. **Load Applicable Discipline Skill(s):** Call `view_file` on the corresponding skill file(s) from `.agents/skills/`.
 >
 > Writing code without first reading `context.md` and the corresponding skill(s) is strictly prohibited and constitutes an immediate protocol violation.
 >
 > **Mandatory Execution Pipeline:**
+>
 > 1. **Ingest Repository Context:**
 >    - Load [context.md](file:///s:/craftly-studio/context.md) to inspect current implementation progress, active Firestore collections (`blogPosts`, `leads`, `media`), route contracts, and known technical debt.
 > 2. **Identify & Load Applicable Discipline Skill(s):**
@@ -51,18 +57,21 @@
 Code Review Graph is the primary codebase intelligence tool for this project. See `code-review-install-guide.txt` for setup and usage.
 
 Before making any change:
+
 1. Inspect the existing codebase graph (`.code-review-graph/graph.db`).
 2. Understand the architecture, modules, dependencies, and execution flows relevant to the task.
 3. Identify affected components and dependencies before modifying files.
 4. Use graph-based context to avoid unnecessary repository-wide exploration.
 
 When making changes:
+
 1. Consider the impact on dependent components.
 2. Identify potentially affected tests.
 3. Follow the existing architecture and coding conventions.
 4. Avoid unnecessary refactoring.
 
 After making changes:
+
 1. Update the code graph if needed.
 2. Analyze the change impact and potential regressions.
 3. Report affected files, dependencies, and testing recommendations.

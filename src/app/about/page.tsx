@@ -123,13 +123,13 @@ export default function AboutPage() {
 
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-outline bg-[#fffdf9] p-3 shadow-[0_12px_36px_rgba(28,25,23,0.05)]">
-                <div className="aspect-[4/3] bg-surface rounded-2xl overflow-hidden relative">
+                <div className="aspect-[1200/630] bg-[#110f0e] rounded-2xl overflow-hidden relative">
                   <Image
                     src="/craftly-studio-digital-agency-vapi-gujarat.jpg"
-                    alt="Craftly Studio workspace in Vapi, Gujarat"
+                    alt="Craftly Studio - Web Development Agency in Vapi, Gujarat"
                     fill
                     sizes="(max-width: 768px) 100vw, 600px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
               </div>

@@ -2,13 +2,15 @@
 
 @theme inline {
   --color-accent: #ff6a3d;
-  --color-bg-primary: #ffffff;
-  --color-bg-inverse: #0a0a0a;
-  --color-surface: #f9fafb;
-  --color-on-surface: #111827;
-  --color-on-surface-variant: #4b5563;
-  --color-outline: #e5e7eb;
-  --color-outline-variant: #d1d5db;
+  --color-accent-strong: #d9481a;
+  --color-accent-soft: #fff1eb;
+  --color-bg-primary: #fdfbf7;
+  --color-bg-inverse: #110f0e;
+  --color-surface: #f6f1ea;
+  --color-on-surface: #1c1917;
+  --color-on-surface-variant: #57534e;
+  --color-outline: #e7e0d6;
+  --color-outline-variant: #d6cdc0;
 
   --font-body: var(--font-body-family), sans-serif;
   --font-display: var(--font-display-family), sans-serif;
@@ -35,12 +37,12 @@ body {
 }
 
 .glass-nav {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(253, 251, 247, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 .dark .glass-nav {
-  background: rgba(10, 10, 10, 0.7);
+  background: rgba(17, 15, 14, 0.78);
 }
 .shader-overlay {
   mix-blend-mode: screen;

@@ -5,13 +5,15 @@ import { SITE_URL } from "@/lib/seo/constants";
 
 interface BreadcrumbsProps {
   items: { label: string; href: string }[];
+  variant?: "dark" | "light";
 }
 
 /**
  * Renders visual breadcrumb navigation with BreadcrumbList schema.
  * The "Home" crumb is added automatically.
+ * Use variant="light" when rendered on dark hero backgrounds.
  */
-export default function Breadcrumbs({ items }: BreadcrumbsProps) {
+export default function Breadcrumbs({ items, variant = "dark" }: BreadcrumbsProps) {
   const schemaItems: BreadcrumbItem[] = [
     { name: "Home", url: SITE_URL },
     ...items.map((item) => ({
@@ -20,11 +22,16 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
     })),
   ];
 
+  const isLight = variant === "light";
+  const textClass = isLight ? "text-stone-300" : "text-on-surface-variant";
+  const separatorClass = isLight ? "text-stone-500" : "text-stone-400";
+  const activeClass = isLight ? "text-white font-medium" : "text-on-surface font-medium";
+
   return (
     <>
       <JsonLd data={breadcrumbSchema(schemaItems)} />
       <nav aria-label="Breadcrumb" className="py-4">
-        <ol className="flex items-center gap-2 text-sm text-on-surface-variant">
+        <ol className={`flex flex-wrap items-center gap-2 text-sm ${textClass}`}>
           <li>
             <Link href="/" className="hover:text-accent transition-colors">
               Home
@@ -32,9 +39,11 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
           </li>
           {items.map((item, index) => (
             <li key={item.href} className="flex items-center gap-2">
-              <span className="text-gray-400">/</span>
+              <span className={separatorClass} aria-hidden="true">/</span>
               {index === items.length - 1 ? (
-                <span className="text-on-surface font-medium">{item.label}</span>
+                <span className={activeClass} aria-current="page">
+                  {item.label}
+                </span>
               ) : (
                 <Link href={item.href} className="hover:text-accent transition-colors">
                   {item.label}

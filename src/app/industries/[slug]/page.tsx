@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
 import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { serviceSchema, faqSchema, breadcrumbSchema, type FaqItem } from "@/lib/seo/schemas";
+import { serviceSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { INDUSTRIES, SERVICES, SITE_URL, type IndustryData } from "@/lib/seo/constants";
+import { INDUSTRIES, SERVICES } from "@/lib/seo/constants";
+import { BLOG_POSTS } from "@/lib/blog/posts";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -416,6 +418,10 @@ export default async function IndustryPage({ params }: PageProps) {
   const relatedServices = SERVICES.filter((s) =>
     industry.relatedServices.includes(s.slug)
   );
+  const relatedGuides = BLOG_POSTS.filter((p) =>
+    industry.relatedServices.includes(p.serviceSlug)
+  ).slice(0, 2);
+  const otherIndustries = INDUSTRIES.filter((i) => i.slug !== industry.slug);
 
   return (
     <>
@@ -427,43 +433,59 @@ export default async function IndustryPage({ params }: PageProps) {
         })}
       />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", url: SITE_URL },
-          { name: "Industries", url: `${SITE_URL}/industries` },
-          { name: industry.name, url: `${SITE_URL}/industries/${industry.slug}` },
-        ])}
-      />
 
       {/* Hero */}
-      <section className="pt-48 pb-24 bg-bg-inverse text-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
+        </div>
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
           <Breadcrumbs
             items={[
               { label: "Industries", href: "/industries" },
               { label: industry.name, href: `/industries/${industry.slug}` },
             ]}
+            variant="light"
           />
-          <div className="max-w-4xl">
-            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
+          <div className="max-w-4xl mt-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
+              {industry.name}
+            </p>
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-balance">
               {industry.h1}
             </h1>
-            <p className="text-xl text-gray-400 leading-relaxed mb-8">
+            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8 max-w-2xl">
               {industry.shortDescription}
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/contact"
-                className="bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg shadow-accent/20"
+                href={`/contact?industry=${industry.slug}`}
+                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Get Free Consultation
+                Get Free Audit
+                <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/portfolio"
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-full font-bold text-lg transition-all"
+                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                See Our Work
+                View Concept Demos
               </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Tailored for {industry.name.toLowerCase()}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Fixed-scope quote in 48h
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Zero obligation
+              </span>
             </div>
           </div>
         </div>
@@ -471,28 +493,35 @@ export default async function IndustryPage({ params }: PageProps) {
 
       {/* Introduction & Pain Points */}
       {content && (
-        <section className="py-24 bg-white">
+        <section className="py-14 md:py-20 bg-bg-primary">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-              <div>
-                <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div className="lg:col-span-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-3">
+                  Industry Overview
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface mb-5">
                   {industry.name} in Vapi Deserve Better Websites
                 </h2>
-                <p className="text-lg text-on-surface-variant leading-relaxed">
+                <p className="text-base md:text-lg text-on-surface-variant leading-relaxed">
                   {content.intro}
                 </p>
               </div>
-              <div>
-                <h3 className="font-display text-xl font-bold mb-6">
+
+              <div className="lg:col-span-6 rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 shadow-[0_6px_24px_rgba(28,25,23,0.04)]">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                  What Holds Businesses Back
+                </p>
+                <h3 className="font-display text-xl md:text-2xl font-bold text-on-surface mb-5">
                   Common Challenges We Solve
                 </h3>
-                <ul className="space-y-4">
+                <ul className="space-y-3.5">
                   {content.painPoints.map((point) => (
                     <li key={point} className="flex items-start gap-3">
-                      <span className="material-symbols-outlined text-red-500 mt-0.5 text-sm">
-                        close
+                      <AlertCircle className="w-5 h-5 text-accent-strong shrink-0 mt-0.5" />
+                      <span className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                        {point}
                       </span>
-                      <span className="text-on-surface-variant">{point}</span>
                     </li>
                   ))}
                 </ul>
@@ -504,21 +533,29 @@ export default async function IndustryPage({ params }: PageProps) {
 
       {/* Solutions Grid */}
       {content && (
-        <section className="py-24 bg-surface">
+        <section className="py-14 md:py-20 bg-surface border-y border-outline/60">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">
-              Our Solutions for {industry.name}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {content.solutions.map((solution) => (
+            <div className="max-w-2xl mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                Solutions
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface">
+                How We Help {industry.name}
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {content.solutions.map((solution, index) => (
                 <div
                   key={solution.title}
-                  className="p-8 bg-white rounded-2xl border border-outline hover:border-accent transition-colors"
+                  className="p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors"
                 >
-                  <h3 className="font-display text-xl font-bold mb-3">
+                  <span className="text-xs font-bold font-mono text-accent-strong block mb-2">
+                    0{index + 1}
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-on-surface mb-2.5">
                     {solution.title}
                   </h3>
-                  <p className="text-on-surface-variant">
+                  <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
                     {solution.description}
                   </p>
                 </div>
@@ -528,28 +565,105 @@ export default async function IndustryPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Related Services */}
-      <section className="py-24 bg-white">
+      {/* Related Services + Pricing Link */}
+      <section className="py-14 md:py-20 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <h2 className="font-display text-3xl font-bold mb-8">
-            Recommended Services for {industry.name}
-          </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                Recommended Services
+              </p>
+              <h2 className="font-display text-3xl font-bold text-on-surface">
+                Best Fit for {industry.name}
+              </h2>
+            </div>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong hover:underline shrink-0"
+            >
+              View pricing &amp; packages
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedServices.map((service) => (
               <Link
                 key={service.id}
                 href={`/services/${service.slug}`}
-                className="p-6 bg-surface border border-outline rounded-2xl hover:border-accent transition-colors group"
+                className="p-6 bg-[#fffdf9] border border-outline rounded-2xl hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors group flex flex-col justify-between"
               >
-                <h3 className="font-bold text-lg mb-2 group-hover:text-accent transition-colors">
-                  {service.name}
-                </h3>
-                <p className="text-sm text-on-surface-variant">
-                  {service.shortDescription}
-                </p>
+                <div>
+                  <h3 className="font-bold text-lg text-on-surface mb-2 group-hover:text-accent-strong transition-colors">
+                    {service.name}
+                  </h3>
+                  <p className="text-sm text-on-surface-variant leading-relaxed">
+                    {service.shortDescription}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong mt-4">
+                  Explore scope
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
               </Link>
             ))}
           </div>
+
+          {/* Related Guides */}
+          {relatedGuides.length > 0 && (
+            <div className="mt-12 pt-10 border-t border-outline/70">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-4">
+                Helpful Guides
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.id}
+                    href={`/blog/${guide.slug}`}
+                    className="group p-5 rounded-2xl border border-outline bg-surface/60 hover:bg-[#fffdf9] hover:border-accent/40 transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="text-xs font-semibold text-accent-strong">
+                        {guide.category} &middot; {guide.readTime} min read
+                      </span>
+                      <h3 className="font-display font-bold text-lg text-on-surface mt-1.5 mb-2 group-hover:text-accent-strong transition-colors">
+                        {guide.title}
+                      </h3>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong mt-2">
+                      Read guide
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Other Industries */}
+          {otherIndustries.length > 0 && (
+            <div className="mt-10 pt-8 border-t border-outline/70 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant mr-2">
+                  Other industries:
+                </span>
+                {otherIndustries.map((other) => (
+                  <Link
+                    key={other.id}
+                    href={`/industries/${other.slug}`}
+                    className="px-3 py-1.5 rounded-full bg-surface border border-outline hover:border-accent/40 text-xs font-semibold text-on-surface hover:text-accent-strong transition-colors"
+                  >
+                    {other.name}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/industries"
+                className="text-xs font-bold text-accent-strong hover:underline shrink-0"
+              >
+                All industries &rarr;
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
@@ -561,24 +675,6 @@ export default async function IndustryPage({ params }: PageProps) {
           faqs={faqs}
         />
       )}
-
-      {/* CTA */}
-      <section className="py-24 bg-bg-inverse text-white text-center">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-            Ready to Transform Your {industry.name} Business Online?
-          </h2>
-          <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-            Join other {industry.name.toLowerCase()} businesses in Vapi who trust Craftly Studio for their digital presence.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-accent hover:bg-accent/90 text-white px-10 py-5 rounded-full font-bold text-lg transition-all shadow-lg shadow-accent/20"
-          >
-            Get Your Free Quote
-          </Link>
-        </div>
-      </section>
 
       <FinalCta />
     </>

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
+import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { faqSchema } from "@/lib/seo/schemas";
-import { SITE_NAME, SITE_URL } from "@/lib/seo/constants";
+import { faqSchema, type FaqItem } from "@/lib/seo/schemas";
+import PricingCards, { type PricingPlan } from "./components/PricingCards";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Website Development & Software Pricing in Vapi, Gujarat | Craftly Studio",
+  title: "Website Development & Software Pricing in Vapi, Gujarat",
   description:
     "Transparent pricing for custom website development, e-commerce, and business software in Vapi, Gujarat. No hidden fees. Starting from ₹15,000.",
   path: "/pricing",
@@ -24,89 +25,91 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const PRICING_PLANS = [
+const PRICING_PLANS: PricingPlan[] = [
   {
-    name: "Foundational Presence",
+    id: "starter",
+    name: "Starter Website",
     price: "₹15,000",
     period: "one-time",
-    description: "Ideal for clinics, consultants, and local businesses establishing a professional web footprint.",
+    description:
+      "Ideal for clinics, consultants, and local businesses launching a clean, trustworthy website.",
     delivery: "1 to 2 weeks",
     features: [
-      "Custom Next.js & React engineering",
-      "Mobile-first responsive design",
-      "Sub-second load times & 90+ Lighthouse score",
-      "Contact form with instant email alerts",
-      "Local SEO & Google Maps optimization",
-      "SSL Certificate & Vercel Edge hosting setup",
-      "30 days post-launch technical support",
+      "Up to 5 pages (Home, About, Services, Work, Contact)",
+      "Works smoothly on phones, tablets, and desktops",
+      "Fast loading and padlock (HTTPS) security",
+      "Enquiry form and one-tap WhatsApp chat button",
+      "Setup so local customers find you on Google & Maps",
+      "30 days of free help and fixes after launch",
     ],
     popular: false,
-    cta: "Get Started",
+    cta: "Choose Starter",
   },
   {
-    name: "Growth & Corporate Hub",
+    id: "growth",
+    name: "Growth & Business Hub",
     price: "₹45,000",
     period: "one-time",
-    description: "Designed for Vapi GIDC manufacturing plants, corporate firms, and growing service brands.",
+    description:
+      "Built for Vapi GIDC manufacturers, multi-service clinics, and growing regional brands.",
     delivery: "2 to 4 weeks",
     features: [
-      "Full multi-page custom architecture",
-      "Custom CMS for internal blog & content publishing",
-      "Product catalog with technical spec PDF downloads",
-      "Full JSON-LD structured schemas (LocalBusiness, Organization)",
-      "Automated lead capture into Firestore database",
-      "Speed optimization (LCP < 1.5s on mobile)",
-      "Google Search Console & GA4 analytics tracking",
-      "60 days dedicated maintenance & support",
+      "Custom multi-page website tailored to your business",
+      "Simple dashboard to update photos, offers, and posts",
+      "Product catalog with downloadable brochures & spec PDFs",
+      "Visitor & enquiry tracking so you see what brings leads",
+      "Enquiries sent straight to your email and saved safely",
+      "60 days of free updates and support after launch",
     ],
     popular: true,
-    cta: "Request Consultation",
+    cta: "Get Free Audit & Quote",
   },
   {
+    id: "custom",
     name: "E-Commerce & Custom App",
     price: "₹95,000+",
     period: "custom scope",
-    description: "B2B wholesale portals, digital storefronts, internal CRMs, and factory ERP integrations.",
+    description:
+      "Online stores, B2B wholesale portals, custom CRMs, and automated business workflows.",
     delivery: "4 to 8 weeks",
     features: [
-      "Bespoke full-stack web application",
-      "Razorpay, Stripe & UPI payment integration",
-      "Role-based access control (Admin, Staff, Customer)",
-      "Automated WhatsApp & email transaction notifications",
-      "Inventory management & quote generator pipelines",
-      "Custom API routes & database architecture",
-      "Priority SLA & quarterly performance reviews",
+      "Custom online store, booking system, or business portal",
+      "Accept UPI, cards, and netbanking via Razorpay or Stripe",
+      "Separate logins for admin, staff, and customers",
+      "Automatic WhatsApp & email alerts for orders and leads",
+      "Stock tracking, billing, or custom quote requests",
+      "Priority support and regular check-ins as you grow",
     ],
     popular: false,
     cta: "Discuss Custom Scope",
   },
 ];
 
-const PRICING_FAQS = [
+const PRICING_FAQS: FaqItem[] = [
   {
-    question: "How much does a website development project cost in Vapi, Gujarat?",
+    question: "How much does a website cost in Vapi, Gujarat?",
     answer:
-      "At Craftly Studio, foundational business websites start at ₹15,000. Multi-page corporate and manufacturing platforms with CMS capabilities start at ₹45,000, while custom e-commerce and full-stack software portals range from ₹95,000 and above based on custom requirements.",
+      "Starter business websites begin at ₹15,000. Multi-page corporate and manufacturing websites with a CMS start at ₹45,000, while e-commerce stores and custom web applications start at ₹95,000 depending on scope.",
   },
   {
-    question: "Why should we invest in a custom Next.js site rather than a ₹5,000 WordPress template?",
+    question: "Why choose a custom build over a ₹5,000 template?",
     answer:
-      "Cheap template websites rely on dozens of unmaintained plugins that cause slow load times (5-8+ seconds), frequent malware vulnerabilities, and poor Google rankings. Craftly Studio hand-codes modern Next.js platforms that load in under 1.5 seconds, achieve 90+ Core Web Vitals, and generate measurable business leads.",
+      "Cheap templates rely on heavy plugins that load slowly on mobile, break during updates, and struggle to rank on Google. We build clean, fast websites tailored to your business so visitors actually stay and enquire.",
   },
   {
     question: "Are there any hidden recurring fees?",
     answer:
-      "No. We maintain 100% transparent pricing. You own your code and domain. Ongoing hosting on Vercel is free for standard traffic, and optional maintenance plans are available only if you prefer our team to manage routine updates and backups.",
+      "No. You own your domain, hosting account, and source code 100%. Standard hosting has zero markup from us, and monthly maintenance plans are completely optional.",
   },
   {
-    question: "What are your payment milestones?",
+    question: "How do payment milestones work?",
     answer:
-      "Projects typically follow a clear milestone structure: 40% upfront deposit upon contract signing, 40% upon design approval and staging deployment, and 20% upon final quality verification and production launch.",
+      "Every project follows a simple 40 / 40 / 20 schedule: 40% to kick off, 40% when you approve the design and staging preview, and the final 20% only when your website goes live.",
   },
   {
-    question: "Do you offer in-person discovery meetings in Vapi GIDC?",
+    question: "Do you meet in person in Vapi GIDC?",
     answer:
-      "Yes. We regularly conduct in-person technical architecture sessions with business owners and management teams across Vapi GIDC, Daman, Silvassa, and Valsad.",
+      "Yes. We regularly meet business owners and clinic teams in person across Vapi GIDC, Daman, Silvassa, and Valsad.",
   },
 ];
 
@@ -114,108 +117,54 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={faqSchema(PRICING_FAQS)} />
-      
+
       {/* Hero */}
-      <section className="pt-48 pb-20 bg-bg-inverse text-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} />
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent font-mono text-sm uppercase tracking-wider mb-4">
-              Transparent Value-Based Pricing
-            </span>
-            <h1 className="font-display text-5xl md:text-6xl font-extrabold mb-6 text-balance">
-              Investment plans crafted for <span className="text-accent">tangible business ROI</span>.
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
+        </div>
+
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+          <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} variant="light" />
+          <div className="text-center max-w-3xl mx-auto mt-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
+              Transparent Pricing
+            </p>
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 text-balance leading-tight">
+              Clear pricing for websites that{" "}
+              <span className="text-accent">bring enquiries</span>.
             </h1>
-            <p className="text-xl text-gray-400 leading-relaxed">
-              No generic templates, no hidden plugin subscriptions. Clean, high-performance web engineering built for South Gujarat businesses.
+            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8">
+              Fixed-scope packages built for Vapi and South Gujarat businesses. No hidden plugin fees, no surprise add-ons.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                40 / 40 / 20 milestone billing
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                100% domain &amp; code ownership
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Free 15-min audit before you commit
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Pricing Cards */}
-      <section className="py-24 bg-surface">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-            {PRICING_PLANS.map((plan) => (
-              <div
-                key={plan.name}
-                className={`relative flex flex-col justify-between p-8 md:p-10 rounded-3xl border transition-all duration-300 ${
-                  plan.popular
-                    ? "bg-white border-accent shadow-2xl shadow-accent/10 ring-2 ring-accent/20"
-                    : "bg-white/80 border-outline hover:border-gray-300"
-                }`}
-              >
-                {plan.popular && (
-                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 py-1 px-4 rounded-full bg-accent text-white font-medium text-xs tracking-wider uppercase shadow-md">
-                    Most Popular for GIDC & SMEs
-                  </span>
-                )}
-                <div>
-                  <h3 className="font-display text-2xl font-bold mb-2">{plan.name}</h3>
-                  <p className="text-sm text-on-surface-variant mb-6">{plan.description}</p>
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className="font-display text-4xl md:text-5xl font-extrabold text-on-surface">
-                      {plan.price}
-                    </span>
-                    <span className="text-sm text-on-surface-variant">/ {plan.period}</span>
-                  </div>
-                  <div className="text-xs font-medium text-emerald-600 bg-emerald-50 inline-block px-2.5 py-1 rounded-md mb-8">
-                    Estimated delivery: {plan.delivery}
-                  </div>
+      {/* Interactive Pricing Cards */}
+      <PricingCards plans={PRICING_PLANS} />
 
-                  <ul className="space-y-3.5 mb-8 border-t border-outline/60 pt-6">
-                    {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-3 text-sm text-on-surface">
-                        <span className="text-accent font-bold mt-0.5">✓</span>
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href="/contact"
-                  className={`w-full text-center py-4 px-6 rounded-xl font-semibold transition-all ${
-                    plan.popular
-                      ? "bg-accent hover:bg-accent-hover text-white shadow-lg shadow-accent/20"
-                      : "bg-surface hover:bg-gray-200 text-on-surface border border-outline"
-                  }`}
-                >
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQs */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              Frequently Asked Questions About Pricing
-            </h2>
-            <p className="text-lg text-on-surface-variant">
-              Direct, transparent answers regarding investment, deliverables, and timelines.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {PRICING_FAQS.map((faq) => (
-              <div key={faq.question} className="p-6 md:p-8 rounded-2xl bg-surface border border-outline">
-                <h3 className="font-display text-lg md:text-xl font-bold mb-3 text-on-surface">
-                  {faq.question}
-                </h3>
-                <p className="text-on-surface-variant leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* FAQs (2-column layout) */}
+      <FaqSection
+        title="Pricing Questions"
+        subtitle="Direct answers on cost, payment milestones, and what you own."
+        faqs={PRICING_FAQS}
+      />
 
       <FinalCta />
     </>

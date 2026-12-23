@@ -11,7 +11,7 @@ export default function ProblemStatement() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-bg-primary relative overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
 
@@ -63,7 +63,7 @@ export default function ProblemStatement() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="bg-[#0b0b0b] rounded-[32px] p-6 md:p-8 shadow-2xl border border-white/[0.06] relative overflow-hidden"
+            className="bg-[#14110f] rounded-[32px] p-6 md:p-8 shadow-2xl border border-white/[0.08] relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-[30px] pointer-events-none" />
             

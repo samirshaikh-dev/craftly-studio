@@ -22,11 +22,6 @@ export default function MobileNav() {
     };
   }, [isOpen]);
 
-  // Close menu automatically on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
   // Close menu on Escape key press
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -42,10 +37,9 @@ export default function MobileNav() {
 
   const navLinks = [
     { href: "/services", label: "Services" },
-    { href: "/pricing", label: "Pricing" },
+    { href: "/industries", label: "Industries" },
     { href: "/portfolio", label: "Work" },
-    { href: "/industries/manufacturing", label: "Industries" },
-    { href: "/blog", label: "Blog" },
+    { href: "/pricing", label: "Pricing" },
     { href: "/about", label: "About" },
   ];
 
@@ -83,7 +77,15 @@ export default function MobileNav() {
   } as const;
 
   return (
-    <div className="md:hidden flex items-center">
+    <div className="md:hidden flex items-center gap-2">
+      {/* Visible CTA outside hamburger menu */}
+      <Link
+        href="/contact"
+        className="inline-flex items-center justify-center bg-accent-strong hover:bg-[#bf3d14] text-white px-3.5 py-2 rounded-full font-bold text-xs transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        Get Free Audit
+      </Link>
+
       {/* Toggle button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -104,7 +106,7 @@ export default function MobileNav() {
             initial="closed"
             animate="open"
             exit="closed"
-            className="fixed inset-0 top-0 left-0 w-full h-screen bg-white z-40 flex flex-col justify-between pt-28 pb-10 px-margin-mobile shadow-2xl"
+            className="fixed inset-0 top-0 left-0 w-full h-screen bg-bg-primary z-40 flex flex-col justify-between pt-28 pb-10 px-margin-mobile shadow-2xl"
           >
             {/* Nav links */}
             <div className="flex flex-col gap-6 mt-8">
@@ -118,6 +120,7 @@ export default function MobileNav() {
                   <motion.div key={link.href} variants={itemVariants}>
                     <Link
                       href={link.href}
+                      onClick={() => setIsOpen(false)}
                       className={`text-3xl font-extrabold flex items-center justify-between group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1.5 ${
                         isActive ? "text-accent" : "text-on-surface hover:text-accent"
                       }`}
@@ -134,9 +137,10 @@ export default function MobileNav() {
             <motion.div variants={itemVariants} className="w-full">
               <Link
                 href="/contact"
-                className="flex items-center justify-center bg-accent text-white w-full py-4 rounded-full font-bold text-base transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-center bg-accent-strong text-white w-full py-4 rounded-full font-bold text-base transition-colors hover:bg-[#bf3d14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                Start Project
+                Get Free Audit
               </Link>
             </motion.div>
           </motion.div>

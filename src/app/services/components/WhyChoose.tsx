@@ -74,9 +74,9 @@ export default function WhyChoose() {
   } as const;
 
   return (
-    <section className="py-24 md:py-32 bg-surface relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-surface relative overflow-hidden">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-accent uppercase tracking-widest font-bold text-xs">Our Core Values</span>
           <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 mb-6">
             Why Choose Craftly Studio
@@ -99,9 +99,9 @@ export default function WhyChoose() {
               <motion.div
                 key={feature.title}
                 variants={itemVariants}
-                className="bg-white border border-outline hover:border-accent/40 rounded-3xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:shadow-xl hover:shadow-[#ff6a3d]/[0.02] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                className="bg-[#fffdf9] border border-outline hover:border-accent/40 rounded-3xl p-6 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-xl hover:shadow-accent/[0.05] hover:-translate-y-1 transition-all duration-300 flex flex-col"
               >
-                <div className="w-12 h-12 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mb-6 shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-accent-soft text-accent flex items-center justify-center mb-6 shrink-0">
                   <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-on-surface mb-3">

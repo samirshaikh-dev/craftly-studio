@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 import JsonLd from "@/components/seo/JsonLd";
 import { personSchema } from "@/lib/seo/schemas";
+import { NEARBY_LOCATIONS } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Craftly Studio - Web Development Agency in Vapi, Gujarat",
+  title: "About Us — Web Development Agency in Vapi, Gujarat",
   description:
-    "Craftly Studio is a web development agency based in Vapi, Gujarat. We bring Silicon Valley-grade engineering to local businesses in Vapi, Daman, Silvassa & surrounding areas.",
+    "Craftly Studio is a web development studio based in Vapi, Gujarat. We build fast, mobile-friendly websites and local SEO systems for businesses in Vapi, Daman, Silvassa & Valsad.",
   path: "/about",
   keywords: [
     "about Craftly Studio",
@@ -18,85 +21,190 @@ export const metadata: Metadata = buildMetadata({
     "website company Vapi",
     "Vapi web developers",
     "web design team Vapi",
-    "founder Craftly Studio",
     "our story Craftly Studio",
-    "who we are digital agency Vapi",
-    "engineering-first web agency",
-    "Silicon Valley engineering India",
-    "boutique web agency Gujarat",
-    "web development studio Vapi",
-    "top rated digital agency south Gujarat",
     "trusted web developer Vapi",
-    "experienced Next.js developer India",
-    "why hire Craftly Studio",
-    "Craftly Studio mission",
-    "Craftly Studio values",
   ],
 });
+
+const PRINCIPLES = [
+  {
+    title: "Local & Easy to Reach",
+    description:
+      "Based in Vapi. You speak directly with the person building your website—in person across Vapi GIDC, Daman, or Silvassa, or on WhatsApp.",
+  },
+  {
+    title: "Built for Phones & Speed",
+    description:
+      "Most local buyers check your website on a phone. We build fast, uncluttered pages where calling or messaging you takes one tap.",
+  },
+  {
+    title: "Clear Scope & Full Ownership",
+    description:
+      "You get a fixed quote before we start, review the live preview before launch, and own 100% of your domain, hosting, and code.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <>
       <JsonLd data={personSchema()} />
-      <section className="pt-48 pb-24 bg-bg-inverse text-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <Breadcrumbs items={[{ label: "About", href: "/about" }]} />
-          <div className="text-center">
-            <h1 className="font-display text-5xl md:text-7xl font-extrabold mb-8 text-balance">
-              Building the digital infrastructure for <span className="text-accent">tomorrow&apos;s</span> industry leaders.
-            </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              We are a team of engineers, designers, and strategists based in Vapi, Gujarat, dedicated to transforming how businesses operate and scale online across Vapi, Daman, Silvassa, and beyond.
+
+      {/* Hero */}
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
+        </div>
+
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+          <Breadcrumbs items={[{ label: "About", href: "/about" }]} variant="light" />
+          <div className="max-w-3xl mt-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
+              About Craftly Studio
             </p>
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 text-balance leading-tight">
+              A local web team in Vapi built for{" "}
+              <span className="text-accent">real business enquiries</span>.
+            </h1>
+            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8">
+              We help manufacturers, clinics, and local businesses in Vapi, Daman, and Silvassa replace slow, outdated websites with fast ones that bring calls and WhatsApp leads.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+              >
+                Get Free Audit
+                <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+              >
+                View Concept Demos
+              </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Based in Vapi, Gujarat
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                In-person meetings in GIDC, Daman &amp; Silvassa
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                100% code &amp; domain ownership
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-white">
+      {/* Our Story */}
+      <section className="py-14 md:py-20 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-3">
+                Why We Started
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface mb-5">
+                Built for local businesses, not generic templates.
+              </h2>
+              <p className="text-base md:text-lg text-on-surface-variant mb-5 leading-relaxed">
+                Craftly Studio started in Vapi after seeing too many strong local businesses—factories in GIDC, clinics, hotels, and service firms—stuck with slow websites that didn&apos;t work on phones or bring in enquiries.
+              </p>
+              <p className="text-base md:text-lg text-on-surface-variant leading-relaxed">
+                Instead of selling bloated templates or confusing retainers, we work directly with business owners to build clean, fast websites with clear pricing, honest timelines, and straightforward support after launch.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl border border-outline bg-[#fffdf9] p-3 shadow-[0_12px_36px_rgba(28,25,23,0.05)]">
+                <div className="aspect-[1200/630] bg-[#110f0e] rounded-2xl overflow-hidden relative">
+                  <Image
+                    src="/craftly-studio-digital-agency-vapi-gujarat.jpg"
+                    alt="Craftly Studio - Web Development Agency in Vapi, Gujarat"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 600px"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How We Work / Principles */}
+      <section className="py-14 md:py-20 bg-surface border-y border-outline/60">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+              How We Work
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface">
+              Why Local Businesses Work With Us
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PRINCIPLES.map((item, index) => (
+              <div
+                key={item.title}
+                className="p-7 bg-[#fffdf9] rounded-2xl border border-outline shadow-[0_4px_20px_rgba(28,25,23,0.03)]"
+              >
+                <span className="text-xs font-bold font-mono text-accent-strong block mb-2">
+                  0{index + 1}
+                </span>
+                <h3 className="font-display text-xl font-bold text-on-surface mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Service Area Strip */}
+      <section className="py-12 md:py-14 bg-bg-primary">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+          <div className="rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="font-display text-4xl font-bold mb-6">Our Story</h2>
-              <p className="text-lg text-on-surface-variant mb-6 leading-relaxed">
-                Craftly Studio started with a simple observation: most businesses in industrial hubs like Vapi, Daman, and Silvassa were being held back by outdated digital presence. Manufacturing companies, clinics, restaurants, and professional services in the Valsad district needed modern websites that actually generate business.
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent-strong mb-2">
+                <MapPin className="w-4 h-4" />
+                Areas We Serve In Person
+              </div>
+              <p className="text-sm md:text-base text-on-surface-variant">
+                Available Monday to Saturday, 9:00 AM &ndash; 6:00 PM across South Gujarat:
               </p>
-              <p className="text-lg text-on-surface-variant leading-relaxed">
-                We set out to change that by bringing Silicon Valley-grade web engineering to local businesses in Gujarat. We don&apos;t just build websites; we build digital assets that generate leads, automate workflows, and drive revenue for businesses across Vapi, Daman, Silvassa, Dadra and Nagar Haveli, and surrounding regions.
-              </p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                {NEARBY_LOCATIONS.slice(0, 6).map((loc) => (
+                  <span
+                    key={loc}
+                    className="px-3 py-1 rounded-full bg-surface border border-outline text-xs font-semibold text-on-surface"
+                  >
+                    {loc}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="aspect-square bg-surface rounded-3xl overflow-hidden relative border border-outline">
-              <Image
-                src="/craftly-studio-digital-agency-vapi-gujarat.jpg"
-                alt="The Craftly Studio team - digital agency based in Vapi, Gujarat"
-                fill
-                sizes="(max-width: 768px) 100vw, 600px"
-                className="object-cover"
-              />
-            </div>
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base transition-all shrink-0 self-start md:self-center"
+            >
+              Meet or Get Free Audit
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-surface">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <h2 className="font-display text-4xl font-bold mb-12 text-center">Why Local Businesses Choose Us</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 bg-white rounded-2xl border border-outline">
-              <h3 className="font-display text-xl font-bold mb-4">Local Expertise</h3>
-              <p className="text-on-surface-variant">Based in Vapi, we understand the unique challenges and opportunities of businesses in Gujarat&apos;s industrial corridor. From manufacturing companies to healthcare providers, we know your market.</p>
-            </div>
-            <div className="p-8 bg-white rounded-2xl border border-outline">
-              <h3 className="font-display text-xl font-bold mb-4">Modern Technology</h3>
-              <p className="text-on-surface-variant">We use React, Next.js, TypeScript, and AI-powered tools to build fast, scalable, SEO-friendly websites that outperform templates and WordPress sites.</p>
-            </div>
-            <div className="p-8 bg-white rounded-2xl border border-outline">
-              <h3 className="font-display text-xl font-bold mb-4">Results-Driven</h3>
-              <p className="text-on-surface-variant">Every project is measured by business outcomes: more leads, more customers, more revenue. We don&apos;t just build pretty websites — we build growth engines.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
       <FinalCta />
     </>
   );

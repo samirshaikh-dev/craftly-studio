@@ -3,7 +3,7 @@ import { SITE_URL, SERVICES, INDUSTRIES } from "@/lib/seo/constants";
 import { BLOG_POSTS } from "@/lib/blog/posts";
 
 // Stable release date for static pages to ensure search engine crawl trust
-const STABLE_RELEASE_DATE = new Date("2026-08-01T00:00:00Z");
+const STABLE_RELEASE_DATE = new Date("2026-12-23T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: STABLE_RELEASE_DATE,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/industries`,
+      lastModified: STABLE_RELEASE_DATE,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${SITE_URL}/pricing`,
@@ -59,12 +65,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/sitemap`,
       lastModified: STABLE_RELEASE_DATE,
       changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/privacy`,
-      lastModified: STABLE_RELEASE_DATE,
-      changeFrequency: "yearly",
       priority: 0.3,
     },
     {

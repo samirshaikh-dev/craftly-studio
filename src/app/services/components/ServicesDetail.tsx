@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
-  Laptop, Bot, Search, RefreshCw, Shield, 
-  Check, X, ArrowRight, MessageSquare, 
-  MapPin, CheckCircle, Smartphone, Server 
+  Laptop, Bot, Search, Shield, 
+  Check, ArrowRight, MessageSquare, 
+  MapPin, CheckCircle, Server 
 } from "lucide-react";
 
 export default function ServicesDetail() {
@@ -29,7 +29,7 @@ export default function ServicesDetail() {
   } as const;
 
   return (
-    <section className="py-24 md:py-32 bg-white space-y-32 md:space-y-48">
+    <section className="py-14 md:py-20 bg-bg-primary space-y-20 md:space-y-24">
       {/* ─── Service 1: Website Development ──────────────────────────────── */}
       <div id="web-dev" className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop scroll-mt-28">
         <motion.div 
@@ -89,13 +89,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=website-development"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Build My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/website-development"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                Full service details &rarr;
               </Link>
             </div>
           </motion.div>
@@ -117,7 +123,7 @@ export default function ServicesDetail() {
               <div className="space-y-1.5 select-none overflow-x-auto">
                 <p><span className="text-purple-400">import</span> React <span className="text-purple-400">from</span> <span className="text-green-300">&quot;react&quot;</span>;</p>
                 <p><span className="text-purple-400">import</span> &#123; motion &#125; <span className="text-purple-400">from</span> <span className="text-green-300">&quot;framer-motion&quot;</span>;</p>
-                <p className="text-gray-500">// Optimized for Google Core Web Vitals</p>
+                <p className="text-gray-500">{"// Optimized for Google Core Web Vitals"}</p>
                 <p><span className="text-blue-400">export default function</span> <span className="text-yellow-300">Hero</span>() &#123;</p>
                 <p className="pl-4"><span className="text-purple-400">return</span> (</p>
                 <p className="pl-8 text-[#ff6a3d]">&lt;<span className="text-blue-300">motion.div</span></p>
@@ -233,13 +239,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=ai-automation"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Automate My Business
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/ai-solutions"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                AI solutions details &rarr;
               </Link>
             </div>
           </motion.div>
@@ -292,13 +304,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=local-seo"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Improve My Rankings
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/seo-services"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                SEO services details &rarr;
               </Link>
             </div>
           </motion.div>
@@ -372,121 +390,112 @@ export default function ServicesDetail() {
 
       {/* ─── Service 4: Website Redesign ────────────────────────────────── */}
       <div id="web-redesign" className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop scroll-mt-28">
-        <motion.div 
+        <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={containerVariants}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
         >
-          {/* Visual Element (Before / After Comparison) - LEFT on desktop */}
-          <motion.div variants={itemVariants} className="lg:col-span-6 order-2 lg:order-1">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Before Panel */}
-              <div className="bg-red-50/40 border border-red-100 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between h-[280px]">
-                <div className="absolute top-3 right-3 text-red-500 bg-red-100 p-1.5 rounded-full"><X className="w-4 h-4" /></div>
-                <div>
-                  <span className="text-xs font-semibold text-red-600 bg-red-100/60 px-2 py-0.5 rounded">Before Redesign</span>
-                  <h4 className="font-bold text-lg text-on-surface mt-3">Slow & Outdated</h4>
-                  <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">Frustrating user journey with layout breaks.</p>
-                </div>
-                <div className="space-y-1.5 border-t border-red-100/50 pt-4">
-                  <div className="flex items-center justify-between text-xs text-on-surface-variant font-medium">
-                    <span>Page Load Speed</span>
-                    <span className="text-red-600 font-bold">6.8s (Fail)</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-on-surface-variant font-medium">
-                    <span>Mobile Adaptability</span>
-                    <span className="text-red-600 font-bold">Zoom-to-Read</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-on-surface-variant font-medium">
-                    <span>Conversion Rate</span>
-                    <span className="text-red-600 font-bold">0.8%</span>
-                  </div>
-                </div>
-              </div>
+          {/* Text Content - LEFT on desktop */}
+          <motion.div variants={itemVariants} className="lg:col-span-6 space-y-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-strong">
+              Website redesign
+            </p>
 
-              {/* After Panel */}
-              <div className="bg-[#e8f5e9]/40 border border-emerald-100 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between h-[280px] shadow-lg shadow-emerald-500/5">
-                <div className="absolute top-3 right-3 text-emerald-500 bg-emerald-100 p-1.5 rounded-full"><Check className="w-4 h-4" /></div>
-                <div>
-                  <span className="text-xs font-semibold text-emerald-600 bg-emerald-100/60 px-2 py-0.5 rounded">After Redesign</span>
-                  <h4 className="font-bold text-lg text-on-surface mt-3">Blazing Fast & Sleek</h4>
-                  <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">Smooth custom UI designed to attract clients.</p>
-                </div>
-                <div className="space-y-1.5 border-t border-emerald-100/50 pt-4">
-                  <div className="flex items-center justify-between text-xs text-on-surface-variant font-medium">
-                    <span>Page Load Speed</span>
-                    <span className="text-emerald-600 font-bold">0.9s (Excellent)</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-on-surface-variant font-medium">
-                    <span>Mobile Adaptability</span>
-                    <span className="text-emerald-600 font-bold">100% Responsive</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-on-surface-variant font-medium">
-                    <span>Conversion Rate</span>
-                    <span className="text-emerald-600 font-bold">4.2% (+425%)</span>
-                  </div>
-                </div>
-              </div>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface leading-tight">
+              Is your website losing you enquiries?
+            </h2>
+
+            <p className="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-xl">
+              We rebuild it to load fast, work on phones and make contacting you easy.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact?service=website-redesign"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group"
+              >
+                Get Free Audit
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                View redesign pricing &rarr;
+              </Link>
             </div>
           </motion.div>
 
-          {/* Text Content - RIGHT on desktop */}
-          <motion.div variants={itemVariants} className="lg:col-span-6 space-y-6 order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#8B5CF6]/10 text-[#8B5CF6] text-sm font-semibold">
-              <RefreshCw className="w-4 h-4" />
-              <span>Website Redesign</span>
-            </div>
-            
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface">
-              Website Redesign
-            </h2>
-            
-            <p className="text-xl font-medium text-[#8B5CF6] leading-snug">
-              Transform outdated websites into modern conversion machines.
-            </p>
-            
-            <p className="text-on-surface-variant leading-relaxed">
-              First impressions matter. Don&apos;t lose valuable business to competitors with better-looking sites. We take your outdated legacy website and recreate it with a modern aesthetic, smooth page transitions, responsive styling, and strong call-to-action structures.
-            </p>
+          {/* Enhanced 2-Card Visual Comparison - RIGHT on desktop */}
+          <motion.div variants={itemVariants} className="lg:col-span-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Before Card */}
+              <div className="rounded-2xl border border-outline bg-surface p-6 flex flex-col justify-between">
+                <div>
+                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-on-surface-variant bg-outline/70 px-2.5 py-1 rounded-full">
+                    Before
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-on-surface mt-4">
+                    Outdated experience
+                  </h3>
+                  <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Visitors leave before they ever call or message.
+                  </p>
+                </div>
 
-            <div className="space-y-3 pt-2">
-              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">Before & After comparison</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-on-surface-variant">
-                <div className="space-y-2 bg-neutral-50 p-4 rounded-xl border border-outline">
-                  <div className="font-bold text-red-500 flex items-center gap-1.5">
-                    <X className="w-4 h-4" /> Outdated Site
+                <dl className="mt-6 pt-4 border-t border-outline space-y-2.5 text-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-on-surface-variant">On mobile</dt>
+                    <dd className="font-semibold text-on-surface">Zoom to read</dd>
                   </div>
-                  <ul className="space-y-1 text-xs">
-                    <li>❌ Slow loading (drops visitor interest)</li>
-                    <li>❌ Old style, hard-to-read grids</li>
-                    <li>❌ Poor mobile viewport experiences</li>
-                    <li>❌ Very low conversion / zero inquiries</li>
-                  </ul>
-                </div>
-                <div className="space-y-2 bg-accent/5 p-4 rounded-xl border border-accent/20">
-                  <div className="font-bold text-accent flex items-center gap-1.5">
-                    <Check className="w-4 h-4" /> Craftly Rebuild
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-on-surface-variant">Speed</dt>
+                    <dd className="font-semibold text-on-surface">Slow to load</dd>
                   </div>
-                  <ul className="space-y-1 text-xs">
-                    <li>✔ Blazing-fast loading scores</li>
-                    <li>✔ Sleek, premium modern UI designs</li>
-                    <li>✔ Responsive, thumb-friendly UX</li>
-                    <li>✔ Optimized flows for higher conversions</li>
-                  </ul>
-                </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-on-surface-variant">Contact</dt>
+                    <dd className="font-semibold text-on-surface">Hard to find</dd>
+                  </div>
+                </dl>
               </div>
-            </div>
 
-            <div className="pt-4">
-              <Link
-                href="/contact?service=website-redesign"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
-              >
-                Redesign My Website
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              {/* After Card */}
+              <div className="relative overflow-hidden rounded-2xl border border-accent/35 bg-[#fffdf9] p-6 flex flex-col justify-between shadow-[0_14px_34px_rgba(217,72,26,0.10)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.06] via-transparent to-amber-500/[0.04] pointer-events-none" />
+                <div className="relative">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-block text-xs font-bold uppercase tracking-wider text-accent-strong bg-accent-soft border border-accent/20 px-2.5 py-1 rounded-full">
+                      After
+                    </span>
+                    <span className="w-7 h-7 rounded-full bg-accent-strong text-white flex items-center justify-center shrink-0">
+                      <Check className="w-4 h-4" />
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-on-surface mt-4">
+                    Built for enquiries
+                  </h3>
+                  <p className="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Clear, fast and effortless to reach you on any phone.
+                  </p>
+                </div>
+
+                <dl className="relative mt-6 pt-4 border-t border-accent/20 space-y-2.5 text-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-on-surface-variant">On mobile</dt>
+                    <dd className="font-semibold text-accent-strong">Fits the screen</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-on-surface-variant">Speed</dt>
+                    <dd className="font-semibold text-accent-strong">Loads quickly</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-on-surface-variant">Contact</dt>
+                    <dd className="font-semibold text-accent-strong">One tap away</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -539,13 +548,19 @@ export default function ServicesDetail() {
               </div>
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?service=website-maintenance"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg group"
               >
                 Maintain My Website
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services/software-development"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                Software &amp; support details &rarr;
               </Link>
             </div>
           </motion.div>

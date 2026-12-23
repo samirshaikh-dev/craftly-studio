@@ -7,7 +7,7 @@ import { SERVICES, INDUSTRIES } from "@/lib/seo/constants";
 import { BLOG_POSTS } from "@/lib/blog/posts";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Sitemap - Craftly Studio",
+  title: "Sitemap",
   description:
     "Browse all pages available on Craftly Studio. Find our services, industries, blog, portfolio, and more.",
   path: "/sitemap",
@@ -16,12 +16,13 @@ export const metadata: Metadata = buildMetadata({
 const mainPages = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Industries", href: "/industries" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Work", href: "/portfolio" },
   { label: "About", href: "/about" },
   { label: "Mission", href: "/mission" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms & Policies", href: "/terms" },
 ];
 
@@ -30,7 +31,7 @@ export default function SitemapPage() {
     <>
       <section className="pt-48 pb-24 bg-bg-inverse text-white">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <Breadcrumbs items={[{ label: "Sitemap", href: "/sitemap" }]} />
+          <Breadcrumbs items={[{ label: "Sitemap", href: "/sitemap" }]} variant="light" />
           <div className="text-center">
             <h1 className="font-display text-5xl md:text-7xl font-extrabold mb-8 text-balance">
               Sitemap

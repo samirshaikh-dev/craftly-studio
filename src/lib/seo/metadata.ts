@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "./constants";
 
+interface ArticleOpenGraphOptions {
+  publishedTime: string;
+  modifiedTime: string;
+  authors?: string[];
+  tags?: string[];
+}
+
 interface BuildMetadataOptions {
   title: string;
   description: string;
@@ -8,6 +15,8 @@ interface BuildMetadataOptions {
   ogImage?: string;
   noIndex?: boolean;
   keywords?: string[];
+  type?: "website" | "article";
+  article?: ArticleOpenGraphOptions;
 }
 
 /**
@@ -20,34 +29,58 @@ export function buildMetadata({
   path,
   ogImage,
   noIndex = false,
-  keywords,
+  type = "website",
+  article,
 }: BuildMetadataOptions): Metadata {
   const url = `${SITE_URL}${path}`;
   const image = ogImage || `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`;
 
+  const openGraph: Metadata["openGraph"] =
+    type === "article" && article
+      ? {
+          title,
+          description,
+          url,
+          siteName: SITE_NAME,
+          locale: "en_IN",
+          type: "article",
+          publishedTime: article.publishedTime,
+          modifiedTime: article.modifiedTime,
+          ...(article.authors ? { authors: article.authors } : {}),
+          ...(article.tags ? { tags: article.tags } : {}),
+          images: [
+            {
+              url: image,
+              width: 1200,
+              height: 630,
+              alt: `${title} - ${SITE_NAME}`,
+            },
+          ],
+        }
+      : {
+          title,
+          description,
+          url,
+          siteName: SITE_NAME,
+          locale: "en_IN",
+          type: "website",
+          images: [
+            {
+              url: image,
+              width: 1200,
+              height: 630,
+              alt: `${title} - ${SITE_NAME}`,
+            },
+          ],
+        };
+
   return {
     title,
     description,
-    keywords: keywords?.join(", "),
     alternates: {
       canonical: url,
     },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: SITE_NAME,
-      locale: "en_IN",
-      type: "website",
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: `${title} - ${SITE_NAME}`,
-        },
-      ],
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title,

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { serviceSchema, faqSchema, breadcrumbSchema, type FaqItem } from "@/lib/seo/schemas";
+import { serviceSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { SERVICES, INDUSTRIES, SITE_URL, type ServiceData } from "@/lib/seo/constants";
+import { SERVICES, INDUSTRIES } from "@/lib/seo/constants";
+import { getPostByService } from "@/lib/blog/posts";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -498,6 +500,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   const faqs = SERVICE_FAQS[slug] || [];
   const content = SERVICE_CONTENT[slug];
+  const relatedGuide = getPostByService(service.slug);
   const relatedIndustries = getRelatedIndustries(slug);
   const relatedServices = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
 
@@ -511,89 +514,114 @@ export default async function ServicePage({ params }: PageProps) {
         })}
       />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", url: SITE_URL },
-          { name: "Services", url: `${SITE_URL}/services` },
-          { name: service.name, url: `${SITE_URL}/services/${service.slug}` },
-        ])}
-      />
 
       {/* Hero */}
-      <section className="pt-48 pb-24 bg-bg-inverse text-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
+        </div>
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
           <Breadcrumbs
             items={[
               { label: "Services", href: "/services" },
               { label: service.name, href: `/services/${service.slug}` },
             ]}
+            variant="light"
           />
-          <div className="max-w-4xl">
-            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-8 leading-tight">
+          <div className="max-w-4xl mt-4">
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-balance">
               {service.h1}
             </h1>
-            <p className="text-xl text-gray-400 leading-relaxed mb-8">
+            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8 max-w-2xl">
               {service.shortDescription}
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/contact"
-                className="bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg shadow-accent/20"
+                href={`/contact?service=${service.slug}`}
+                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Get Free Quote
+                Get Free Audit
+                <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/portfolio"
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-full font-bold text-lg transition-all"
+                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
                 View Our Work
               </Link>
+            </div>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Free 15-min review
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Fixed-scope quote in 48h
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Zero obligation
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Introduction & AEO Direct Answer Summary */}
+      {/* Introduction & At-a-Glance Summary */}
       {content && (
-        <section className="py-24 bg-white">
+        <section className="py-14 md:py-20 bg-bg-primary">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-7">
-                <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-                  {service.name} for Businesses in Vapi & Gujarat
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-3">
+                  Overview
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface mb-5">
+                  {service.name} for Businesses in Vapi &amp; Gujarat
                 </h2>
-                <p className="text-lg text-on-surface-variant leading-relaxed">
+                <p className="text-base md:text-lg text-on-surface-variant leading-relaxed">
                   {content.intro}
                 </p>
               </div>
 
-              {/* AEO / GEO Direct Answer Callout */}
-              <div className="lg:col-span-5 p-6 md:p-8 bg-surface rounded-3xl border border-outline shadow-sm">
-                <div className="flex items-center gap-2 mb-4 text-accent font-semibold text-sm uppercase tracking-wider">
-                  <span className="material-symbols-outlined text-lg">bolt</span>
-                  Quick Direct Answer
+              {/* At a Glance Card */}
+              <div className="lg:col-span-5 p-6 md:p-8 bg-[#fffdf9] rounded-3xl border border-outline shadow-[0_6px_24px_rgba(28,25,23,0.04)]">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-accent-strong font-bold text-xs uppercase tracking-wider mb-4">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  At a Glance
                 </div>
-                <h3 className="font-display text-xl font-bold mb-4 text-on-surface">
-                  {service.name} at a Glance
+                <h3 className="font-display text-xl font-bold mb-5 text-on-surface">
+                  What to expect
                 </h3>
-                <dl className="space-y-3 text-sm">
-                  <div>
-                    <dt className="text-on-surface-variant font-medium">Primary Focus & Regions</dt>
-                    <dd className="text-on-surface font-semibold">Vapi, Daman, Silvassa, Valsad, Surat & South Gujarat</dd>
+                <dl className="space-y-4 text-sm">
+                  <div className="pb-3 border-b border-outline/70">
+                    <dt className="text-on-surface-variant font-medium">Service Area</dt>
+                    <dd className="text-on-surface font-semibold mt-0.5">Vapi, Daman, Silvassa, Valsad &amp; South Gujarat</dd>
+                  </div>
+                  <div className="pb-3 border-b border-outline/70">
+                    <dt className="text-on-surface-variant font-medium">Typical Timeline</dt>
+                    <dd className="text-on-surface font-semibold mt-0.5">2&ndash;4 weeks from kickoff</dd>
+                  </div>
+                  <div className="pb-3 border-b border-outline/70">
+                    <dt className="text-on-surface-variant font-medium">Ownership</dt>
+                    <dd className="text-on-surface font-semibold mt-0.5">100% domain, hosting &amp; code in your name</dd>
                   </div>
                   <div>
-                    <dt className="text-on-surface-variant font-medium">Typical Turnaround</dt>
-                    <dd className="text-on-surface font-semibold">2–4 Weeks (Agile Sprint Delivery)</dd>
-                  </div>
-                  <div>
-                    <dt className="text-on-surface-variant font-medium">Core Architecture</dt>
-                    <dd className="text-on-surface font-semibold">Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS</dd>
-                  </div>
-                  <div>
-                    <dt className="text-on-surface-variant font-medium">Standard Inclusions</dt>
-                    <dd className="text-on-surface font-semibold">Mobile-First, 90+ Lighthouse Score, Local & FAQ JSON-LD Schema</dd>
+                    <dt className="text-on-surface-variant font-medium">Included</dt>
+                    <dd className="text-on-surface font-semibold mt-0.5">Mobile-friendly build, Google indexing &amp; WhatsApp enquiry routing</dd>
                   </div>
                 </dl>
+                <div className="mt-5 pt-4 border-t border-outline/70">
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong hover:underline"
+                  >
+                    View pricing &amp; plans
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -602,21 +630,29 @@ export default async function ServicePage({ params }: PageProps) {
 
       {/* Features Grid */}
       {content && (
-        <section className="py-24 bg-surface">
+        <section className="py-14 md:py-20 bg-surface border-y border-outline/60">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">
-              What&apos;s Included
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {content.features.map((feature) => (
+            <div className="max-w-2xl mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                Deliverables
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface">
+                What&apos;s Included
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {content.features.map((feature, index) => (
                 <div
                   key={feature.title}
-                  className="p-8 bg-white rounded-2xl border border-outline hover:border-accent transition-colors"
+                  className="p-6 md:p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors"
                 >
-                  <h3 className="font-display text-xl font-bold mb-3">
+                  <span className="text-xs font-bold font-mono text-accent-strong block mb-2">
+                    0{index + 1}
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-on-surface mb-2.5">
                     {feature.title}
                   </h3>
-                  <p className="text-on-surface-variant">
+                  <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
@@ -626,30 +662,70 @@ export default async function ServicePage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Benefits */}
+      {/* Benefits & Clear 3-Step Process */}
       {content && (
-        <section className="py-24 bg-white">
+        <section className="py-14 md:py-20 bg-bg-primary">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-              <div>
-                <h2 className="font-display text-3xl md:text-4xl font-bold mb-8">
-                  Why Choose Craftly Studio for {service.name}?
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="lg:col-span-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-3">
+                  Why Craftly Studio
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface mb-6">
+                  Why Choose Us for {service.name}
                 </h2>
                 <ul className="space-y-4">
                   {content.benefits.map((benefit) => (
                     <li key={benefit} className="flex items-start gap-3">
-                      <span className="material-symbols-outlined text-accent mt-0.5">
-                        check_circle
-                      </span>
-                      <span className="text-lg text-on-surface-variant">
+                      <CheckCircle2 className="w-5 h-5 text-accent-strong shrink-0 mt-0.5" />
+                      <span className="text-base md:text-lg text-on-surface-variant leading-relaxed">
                         {benefit}
                       </span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="aspect-square bg-surface rounded-3xl border border-outline flex items-center justify-center text-gray-400">
-                Service Illustration
+
+              <div className="lg:col-span-6 rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 shadow-[0_8px_28px_rgba(28,25,23,0.04)]">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                  How It Works
+                </p>
+                <h3 className="font-display text-2xl font-bold text-on-surface mb-6">
+                  From first call to launch
+                </h3>
+                <ol className="space-y-5">
+                  {[
+                    {
+                      title: "Plan",
+                      text: "We learn what you sell and send a fixed scope and quote within 48 hours.",
+                    },
+                    {
+                      title: "Build",
+                      text: "We design and build your solution, and you review it before anything goes live.",
+                    },
+                    {
+                      title: "Launch & Support",
+                      text: "We connect your domain, set up Google indexing, and include 30 days of launch support.",
+                    },
+                  ].map((step, i) => (
+                    <li
+                      key={step.title}
+                      className="flex items-start gap-4 pb-5 border-b border-outline/70 last:border-b-0 last:pb-0"
+                    >
+                      <span className="w-8 h-8 rounded-full bg-accent-soft text-accent-strong font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        0{i + 1}
+                      </span>
+                      <div>
+                        <h4 className="font-display font-bold text-base md:text-lg text-on-surface">
+                          {step.title}
+                        </h4>
+                        <p className="text-sm text-on-surface-variant leading-relaxed mt-1">
+                          {step.text}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
           </div>
@@ -658,22 +734,27 @@ export default async function ServicePage({ params }: PageProps) {
 
       {/* Related Industries */}
       {relatedIndustries.length > 0 && (
-        <section className="py-24 bg-bg-inverse text-white">
+        <section className="py-14 md:py-20 bg-bg-inverse text-white">
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">
-              Industries We Serve
-            </h2>
+            <div className="max-w-2xl mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">
+                Industries
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold">
+                Industries We Serve
+              </h2>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedIndustries.map((industry) => (
                 <Link
                   key={industry.id}
                   href={`/industries/${industry.slug}`}
-                  className="p-6 bg-white/5 border border-white/10 rounded-2xl hover:border-accent transition-colors group"
+                  className="p-6 bg-white/[0.04] border border-white/10 rounded-2xl hover:border-accent/40 transition-colors group"
                 >
                   <h3 className="font-bold text-lg mb-2 group-hover:text-accent transition-colors">
                     {industry.name}
                   </h3>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-stone-300 leading-relaxed">
                     {industry.shortDescription}
                   </p>
                 </Link>
@@ -693,9 +774,32 @@ export default async function ServicePage({ params }: PageProps) {
       )}
 
       {/* Related Services */}
-      <section className="py-24 bg-white">
+      <section className="py-14 md:py-20 bg-bg-primary border-t border-outline/60">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <h2 className="font-display text-3xl font-bold mb-8">
+          {relatedGuide && (
+            <div className="mb-12 rounded-3xl border border-accent/25 bg-[#fffdf9] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_6px_24px_rgba(28,25,23,0.04)]">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-2">
+                  Related Guide &middot; {relatedGuide.readTime} min read
+                </p>
+                <h2 className="font-display text-2xl font-bold text-on-surface mb-2">
+                  {relatedGuide.title}
+                </h2>
+                <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                  {relatedGuide.excerpt}
+                </p>
+              </div>
+              <Link
+                href={`/blog/${relatedGuide.slug}`}
+                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-6 py-3.5 rounded-full font-bold text-sm md:text-base transition-all shrink-0 self-start md:self-center"
+              >
+                Read guide
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          )}
+
+          <h2 className="font-display text-3xl font-bold text-on-surface mb-8">
             Other Services
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -703,12 +807,12 @@ export default async function ServicePage({ params }: PageProps) {
               <Link
                 key={s.id}
                 href={`/services/${s.slug}`}
-                className="p-6 bg-surface border border-outline rounded-2xl hover:border-accent transition-colors group"
+                className="p-6 bg-[#fffdf9] border border-outline rounded-2xl hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors group"
               >
-                <h3 className="font-bold text-lg mb-2 group-hover:text-accent transition-colors">
+                <h3 className="font-bold text-lg text-on-surface mb-2 group-hover:text-accent-strong transition-colors">
                   {s.name}
                 </h3>
-                <p className="text-sm text-on-surface-variant">
+                <p className="text-sm text-on-surface-variant leading-relaxed">
                   {s.shortDescription}
                 </p>
               </Link>

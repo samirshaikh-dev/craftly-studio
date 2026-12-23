@@ -94,7 +94,7 @@ export default function IndustriesGrid() {
   } as const;
 
   return (
-    <section className="py-24 md:py-32 bg-bg-inverse text-white relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-bg-inverse text-white relative overflow-hidden">
       {/* Background Accent Gradients */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-48 -right-48 w-96 h-96 rounded-full bg-accent/10 blur-[100px]" />
@@ -102,12 +102,12 @@ export default function IndustriesGrid() {
       </div>
 
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-        <div className="max-w-3xl mb-16 text-left">
+        <div className="max-w-3xl mb-10 md:mb-12 text-left">
           <span className="text-accent uppercase tracking-widest font-bold text-xs">Targeted Expertise</span>
-          <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 mb-6">
+          <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 mb-5">
             Industries We Serve
           </h2>
-          <p className="text-lg text-gray-400">
+          <p className="text-lg text-stone-300">
             We don&apos;t believe in generic templates. Our digital architectures are customized specifically to address the workflows, challenges, and user conversion funnels of your industry.
           </p>
         </div>

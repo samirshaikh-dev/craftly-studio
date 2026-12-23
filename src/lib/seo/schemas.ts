@@ -199,23 +199,100 @@ interface ArticleSchemaInput {
   datePublished: string;
   dateModified: string;
   image?: string;
+  tags?: string[];
+  category?: string;
+  serviceSlug?: string;
 }
 
 export function articleSchema(article: ArticleSchemaInput) {
+  const url = `${SITE_URL}/blog/${article.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    url: `${SITE_URL}/blog/${article.slug}`,
+    url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    inLanguage: "en-IN",
     image: article.image || `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
     datePublished: article.datePublished,
     dateModified: article.dateModified,
+    ...(article.category ? { articleSection: article.category } : {}),
+    ...(article.serviceSlug
+      ? { about: { "@id": `${SITE_URL}/services/${article.serviceSlug}/#service` } }
+      : {}),
+    ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
     author: {
       "@id": `${SITE_URL}/#organization`,
     },
     publisher: {
       "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+// ─── Blog Schema ─────────────────────────────────────────────────────────────
+
+export function blogSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${SITE_URL}/blog/#blog`,
+    name: `${SITE_NAME} Blog`,
+    url: `${SITE_URL}/blog`,
+    description:
+      "Expert insights on web development, local SEO, AI automation, and digital strategy for businesses in Vapi, Gujarat.",
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    inLanguage: "en-IN",
+  };
+}
+
+// ─── ContactPage Schema ──────────────────────────────────────────────────────
+
+export function contactPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${SITE_URL}/contact/#contactpage`,
+    name: `Contact ${SITE_NAME}`,
+    url: `${SITE_URL}/contact`,
+    mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+// ─── Industries Hub Schema ───────────────────────────────────────────────────
+
+interface IndustryHubItem {
+  name: string;
+  slug: string;
+  shortDescription: string;
+}
+
+export function industriesHubSchema(industries: IndustryHubItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}/industries/#collection`,
+    name: `Industries We Serve — ${SITE_NAME}`,
+    url: `${SITE_URL}/industries`,
+    description:
+      "Custom websites, local SEO, and digital solutions tailored for manufacturing, healthcare, hospitality, real estate, education, and local businesses in Vapi & Gujarat.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: industries.map((industry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: industry.name,
+        description: industry.shortDescription,
+        url: `${SITE_URL}/industries/${industry.slug}`,
+      })),
     },
   };
 }

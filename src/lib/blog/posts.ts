@@ -955,17 +955,27 @@ export function getRelatedPosts(
 ): BlogPost[] {
   const current = getBlogPost(currentSlug);
   if (!current) return [];
-  return BLOG_POSTS.filter(
-    (post) => post.slug !== currentSlug
-  )
-    .sort((a, b) => {
-      const scoreA =
-        a.serviceSlug === current.serviceSlug ? 1 : 0;
-      const scoreB =
-        b.serviceSlug === current.serviceSlug ? 1 : 0;
-      return scoreB - scoreA;
+
+  const currentTags = new Set(current.tags.map((t) => t.toLowerCase()));
+
+  return BLOG_POSTS.filter((post) => post.slug !== currentSlug)
+    .map((post) => {
+      const sharedTags = post.tags.filter((t) =>
+        currentTags.has(t.toLowerCase())
+      ).length;
+      const sameService = post.serviceSlug === current.serviceSlug ? 3 : 0;
+      const score = sharedTags * 2 + sameService;
+      return { post, score };
     })
-    .slice(0, limit);
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return (
+        new Date(b.post.datePublished).getTime() -
+        new Date(a.post.datePublished).getTime()
+      );
+    })
+    .slice(0, limit)
+    .map((entry) => entry.post);
 }
 
 export function getAllCategories(): string[] {

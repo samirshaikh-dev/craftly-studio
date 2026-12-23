@@ -1,8 +1,21 @@
 import { BLOG_POSTS } from "@/lib/blog/posts";
-import { SITE_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/seo/constants";
+import { BUSINESS_INFO, SITE_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/seo/constants";
 
 export async function GET(): Promise<Response> {
-  const feedItems = BLOG_POSTS.map((post) => {
+  const sortedPosts = [...BLOG_POSTS].sort(
+    (a, b) => new Date(b.datePublished).getTime() - new Date(a.datePublished).getTime()
+  );
+
+  const latestTimestamp = sortedPosts.reduce((latest, post) => {
+    const modTime = new Date(post.dateModified).getTime();
+    return modTime > latest ? modTime : latest;
+  }, 0);
+
+  const lastBuildDate = latestTimestamp
+    ? new Date(latestTimestamp).toUTCString()
+    : new Date("2026-12-23T00:00:00Z").toUTCString();
+
+  const feedItems = sortedPosts.map((post) => {
     const postUrl = `${SITE_URL}/blog/${post.slug}`;
     const pubDate = new Date(post.datePublished).toUTCString();
 
@@ -13,7 +26,7 @@ export async function GET(): Promise<Response> {
       <guid isPermaLink="true">${postUrl}</guid>
       <description><![CDATA[${post.excerpt}]]></description>
       <category><![CDATA[${post.category}]]></category>
-      <author><![CDATA[${post.author}]]></author>
+      <author>${BUSINESS_INFO.email} (${post.author})</author>
       <pubDate>${pubDate}</pubDate>
     </item>`;
   }).join("");
@@ -24,8 +37,8 @@ export async function GET(): Promise<Response> {
     <title>${SITE_NAME} Blog</title>
     <link>${SITE_URL}</link>
     <description>${SITE_TAGLINE} — Web Development, Local SEO, and AI Automation in Vapi, Gujarat.</description>
-    <language>en</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <language>en-IN</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
     ${feedItems}
   </channel>

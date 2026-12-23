@@ -1,53 +1,61 @@
 # Craftly Studio — Pricing & Investment Guide
 
-> Transparent pricing for custom website engineering, e-commerce platforms, and business automation software in Vapi, Gujarat.
+> Transparent, fixed-scope pricing for custom websites, online stores, and business software in Vapi, Gujarat.
 
 Official Website: https://craftly-studio.vercel.app/pricing
 Contact: craftly.studio.vapi@gmail.com
 
 ---
 
-## 1. Foundational Presence — ₹15,000 (One-Time)
-- **Target**: Local clinics, individual consultants, retail businesses, and small service providers.
-- **Estimated Delivery**: 1 to 2 weeks.
-- **Key Deliverables**:
-  - Custom Next.js 16 & React 19 architecture.
-  - Sub-second load speed & 90+ Google Lighthouse score.
-  - Mobile-first responsive UI.
-  - Lead contact form with instant email alerts.
-  - Google Business Profile & local Google Maps SEO optimization.
-  - Free high-speed Vercel Edge hosting setup with SSL.
-  - 30 days post-launch technical support.
+## 1. Starter Website — ₹15,000 (One-Time)
+- **Best for**: Clinics, consultants, and local businesses launching a clean, trustworthy website.
+- **Typical Delivery**: 1 to 2 weeks.
+- **Included**:
+  - Up to 5 pages (Home, About, Services, Work, Contact).
+  - Works smoothly on phones, tablets, and desktops.
+  - Fast loading and padlock (HTTPS) security.
+  - Enquiry form and one-tap WhatsApp chat button.
+  - Setup so local customers find you on Google & Maps.
+  - 30 days of free help and fixes after launch.
 
-## 2. Growth & Corporate Hub — ₹45,000 (One-Time)
-- **Target**: Manufacturing factories in Vapi GIDC, corporate firms, and growing B2B enterprises.
-- **Estimated Delivery**: 2 to 4 weeks.
-- **Key Deliverables**:
-  - Full multi-page corporate architecture.
-  - Integrated custom CMS for internal blog and article publishing.
-  - Technical product catalog with PDF specification downloads and RFQ forms.
-  - Granular JSON-LD schema (LocalBusiness, Organization, Service).
-  - Firestore database lead inbox integration.
-  - Google Search Console & GA4 analytics tracking.
-  - 60 days dedicated technical support.
+## 2. Growth & Business Hub — ₹45,000 (One-Time)
+- **Best for**: Vapi GIDC manufacturers, multi-service clinics, and growing regional brands.
+- **Typical Delivery**: 2 to 4 weeks.
+- **Included**:
+  - Custom multi-page website tailored to your business.
+  - Simple dashboard to update photos, offers, and posts.
+  - Product catalog with downloadable brochures & spec PDFs.
+  - Visitor & enquiry tracking so you see what brings leads.
+  - Enquiries sent straight to your email and saved safely.
+  - 60 days of free updates and support after launch.
 
-## 3. E-Commerce & Custom Business Software — ₹95,000+ (Custom Scope)
-- **Target**: D2C brands, B2B wholesale manufacturers, and companies needing internal CRMs, dispatch portals, or ERP extensions.
-- **Estimated Delivery**: 4 to 8 weeks.
-- **Key Deliverables**:
-  - Bespoke full-stack web application.
-  - Indian payment gateway integrations (Razorpay, Stripe, UPI).
-  - Role-based access control (Admin, Employee, Customer).
-  - Automated WhatsApp and email alerts.
-  - Invoicing, quoting, and inventory management modules.
-  - Priority SLA and ongoing maintenance.
+## 3. E-Commerce & Custom App — ₹95,000+ (Custom Scope)
+- **Best for**: Online stores, B2B wholesale portals, custom CRMs, and automated business workflows.
+- **Typical Delivery**: 4 to 8 weeks.
+- **Included**:
+  - Custom online store, booking system, or business portal.
+  - Accept UPI, cards, and netbanking via Razorpay or Stripe.
+  - Separate logins for admin, staff, and customers.
+  - Automatic WhatsApp & email alerts for orders and leads.
+  - Stock tracking, billing, or custom quote requests.
+  - Priority support and regular check-ins as you grow.
+
+---
+
+## Payment Milestones & Ownership
+- **Payment schedule**: 40% to kick off, 40% upon approving the design and live preview, and 20% only when your website goes live.
+- **Ownership**: You own 100% of your domain, hosting account, and source code.
+- **Hidden fees**: None. Monthly maintenance plans are completely optional.
 
 ---
 
 ## Frequently Asked Questions
 
-### Why does a custom Next.js site cost more than a ₹5,000 WordPress template?
-Cheap templates rely on heavy plugin bundles that result in 5–8 second load times, frequent malware hacks, and zero organic search traction. Craftly Studio hand-codes modern Next.js platforms that load in under 1.5 seconds, achieve 90+ Core Web Vitals, and generate verified customer leads.
+### Why choose a custom build over a ₹5,000 template?
+Cheap templates rely on heavy plugins that load slowly on mobile, break during updates, and struggle to rank on Google. We build clean, fast websites tailored to your business so visitors actually stay and enquire.
 
-### Are there recurring hidden fees?
-No. You own 100% of your code and domain. Standard cloud hosting on Vercel Edge is free for normal traffic. Optional maintenance retainers are available only if you want our team to manage updates and continuous SEO.
+### Are there any hidden recurring fees?
+No. You own your domain, hosting account, and source code 100%. Standard hosting has zero markup from us, and monthly maintenance plans are completely optional.
+
+### Do you meet in person in Vapi GIDC?
+Yes. We regularly meet business owners and clinic teams in person across Vapi GIDC, Daman, Silvassa, and Valsad.

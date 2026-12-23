@@ -11,8 +11,8 @@ const STEPS = ["Your Details", "Project Info"] as const;
 type Step = 0 | 1;
 
 const inputBase =
-  "w-full bg-white border rounded-xl px-4 py-3 text-on-surface placeholder-gray-400 focus:outline-none transition-all duration-200 text-sm";
-const inputNormal = `${inputBase} border-outline focus:border-accent focus:ring-2 focus:ring-accent/10`;
+  "w-full bg-[#fffdf9] border rounded-xl px-4 py-3 text-on-surface placeholder-stone-400 focus:outline-none transition-all duration-200 text-sm";
+const inputNormal = `${inputBase} border-outline focus:border-accent-strong focus:ring-2 focus:ring-accent/15`;
 const inputError = `${inputBase} border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100`;
 
 export default function ContactForm() {
@@ -81,7 +81,7 @@ export default function ContactForm() {
   if (isSuccess) {
     return (
       <div className="text-center py-8 space-y-5 animate-in fade-in duration-500">
-        <div className="w-20 h-20 bg-accent/10 text-accent rounded-full flex items-center justify-center mx-auto">
+        <div className="w-20 h-20 bg-accent-soft text-accent-strong rounded-full flex items-center justify-center mx-auto">
           <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
           </svg>
@@ -135,9 +135,9 @@ export default function ContactForm() {
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                     isDone
-                      ? "bg-accent text-white"
+                      ? "bg-accent-strong text-white"
                       : isActive
-                      ? "bg-accent text-white ring-4 ring-accent/20"
+                      ? "bg-accent-strong text-white ring-4 ring-accent/20"
                       : "bg-outline text-on-surface-variant"
                   }`}
                 >
@@ -257,7 +257,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={handleNext}
-            className="w-full mt-2 bg-accent text-white font-bold py-3.5 rounded-xl hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:ring-offset-2 transition-all duration-200 flex items-center justify-center gap-2 text-sm cursor-pointer"
+            className="w-full mt-2 bg-accent-strong text-white font-bold py-3.5 rounded-xl hover:bg-[#bf3d14] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:ring-offset-2 transition-all duration-200 flex items-center justify-center gap-2 text-sm cursor-pointer"
           >
             Continue to Project Details
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -386,7 +386,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-[2] bg-accent text-white font-bold py-3.5 rounded-xl hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:ring-offset-2 transition-all duration-200 flex items-center justify-center gap-2 text-sm cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed shadow-lg shadow-accent/20"
+              className="flex-[2] bg-accent-strong text-white font-bold py-3.5 rounded-xl hover:bg-[#bf3d14] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-accent/40 focus:ring-offset-2 transition-all duration-200 flex items-center justify-center gap-2 text-sm cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed shadow-lg shadow-accent/20"
             >
               {isSubmitting ? (
                 <>

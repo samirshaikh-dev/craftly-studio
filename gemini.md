@@ -18,7 +18,7 @@
 > ### STRICT ENFORCEMENT: ZERO IMPLEMENTATION WITHOUT READING CONTEXT & SKILLS
 > Before proposing any changes, writing a single line of code, creating new files, or editing existing files, the AI **MUST ALWAYS**:
 > 1. **Read Repository Context:** Call `view_file` on [context.md](file:///s:/craftly-studio/context.md) to ground the solution in the current repository state, schema models, and architectural boundaries.
-> 2. **Load Applicable Discipline Skill(s):** Call `view_file` on the corresponding skill file(s) from `agents/skills/`.
+> 2. **Load Applicable Discipline Skill(s):** Call `view_file` on the corresponding skill file(s) from `.agents/skills/`.
 >
 > Writing code without first reading `context.md` and the corresponding skill(s) is strictly prohibited and constitutes an immediate protocol violation.
 >
@@ -26,19 +26,19 @@
 > 1. **Ingest Repository Context:**
 >    - Load [context.md](file:///s:/craftly-studio/context.md) to inspect current implementation progress, active Firestore collections (`blogPosts`, `leads`, `media`), route contracts, and known technical debt.
 > 2. **Identify & Load Applicable Discipline Skill(s):**
->    - **Frontend & App Router Architecture:** [agents/skills/frontend-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/frontend-engineer/SKILL.md) (Next.js 16 / React 19 RSC boundaries, hydration, forms, client state, error boundaries)
->    - **UI/UX Direction & Visual Design:** [agents/skills/ui-ux-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/ui-ux-engineer/SKILL.md) (Design tokens, spacing, typography, theme contrast, responsive ergonomics, interactive states)
->    - **Backend & API Architecture:** [agents/skills/backend-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/backend-engineer/SKILL.md) (Firestore data access, Cloudinary integration, Nodemailer email pipelines, route handlers)
->    - **Database Engineering & Schema:** [agents/skills/database-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/database-engineer/SKILL.md) (Firestore collections, schema models, document timestamps, query patterns, indexing)
->    - **Technical SEO, Schema & Crawlability:** [agents/skills/seo-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/seo-engineer/SKILL.md) (JSON-LD schemas, dynamic metadata, OpenGraph cards, sitemaps, robots.txt)
->    - **Keyword Strategy & Content Layer:** [agents/skills/seo-keyword-research-implementation/SKILL.md](file:///s:/craftly-studio/agents/skills/seo-keyword-research-implementation/SKILL.md) (Local search intent, agency service keywords, topic clusters, on-page optimization)
->    - **Performance & Optimization:** [agents/skills/performance-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/performance-engineer/SKILL.md) (Core Web Vitals, Lenis smooth scrolling, bundle size, Cloudinary asset delivery, SSR/SSG caching)
->    - **Accessibility Standards:** [agents/skills/accessibility-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/accessibility-engineer/SKILL.md) (WCAG 2.1 AA compliance, keyboard navigation, focus management, ARIA roles)
->    - **Security & Secret Hygiene:** [agents/skills/security-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/security-engineer/SKILL.md) (Input validation, Firestore security rules, secret segregation, CSRF/XSS defense)
->    - **DevOps & Build Infrastructure:** [agents/skills/devops-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/devops-engineer/SKILL.md) (Next.js build optimizations, package management via pnpm, deployment configs)
->    - **AI Integrations & Assistant Systems:** [agents/skills/ai-engineer/SKILL.md](file:///s:/craftly-studio/agents/skills/ai-engineer/SKILL.md) (Future chatbot and CMS AI content assistants)
->    - **Brand & Entity Profile SEO:** [agents/skills/personal-seo-profile-optimizer/SKILL.md](file:///s:/craftly-studio/agents/skills/personal-seo-profile-optimizer/SKILL.md) (Agency brand entity optimization, knowledge graph alignment)
->    - **SEO Strategy & Discovery Architecture:** [agents/skills/seo-strategy/SKILL.md](file:///s:/craftly-studio/agents/skills/seo-strategy/SKILL.md) (High-value discovery protocols, IndexNow instant ping, markdown endpoints, AEO/GEO direct-answer architecture)
+>    - **Frontend & App Router Architecture:** [.agents/skills/frontend-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/frontend-engineer/SKILL.md) (Next.js 16 / React 19 RSC boundaries, hydration, forms, client state, error boundaries)
+>    - **UI/UX Direction & Visual Design:** [.agents/skills/ui-ux-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/ui-ux-engineer/SKILL.md) (Design tokens, spacing, typography, theme contrast, responsive ergonomics, interactive states)
+>    - **Backend & API Architecture:** [.agents/skills/backend-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/backend-engineer/SKILL.md) (Firestore data access, Cloudinary integration, Nodemailer email pipelines, route handlers)
+>    - **Database Engineering & Schema:** [.agents/skills/database-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/database-engineer/SKILL.md) (Firestore collections, schema models, document timestamps, query patterns, indexing)
+>    - **Technical SEO, Schema & Crawlability:** [.agents/skills/seo-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/seo-engineer/SKILL.md) (JSON-LD schemas, dynamic metadata, OpenGraph cards, sitemaps, robots.txt)
+>    - **Keyword Strategy & Content Layer:** [.agents/skills/seo-keyword-research-implementation/SKILL.md](file:///s:/craftly-studio/.agents/skills/seo-keyword-research-implementation/SKILL.md) (Local search intent, agency service keywords, topic clusters, on-page optimization)
+>    - **Performance & Optimization:** [.agents/skills/performance-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/performance-engineer/SKILL.md) (Core Web Vitals, Lenis smooth scrolling, bundle size, Cloudinary asset delivery, SSR/SSG caching)
+>    - **Accessibility Standards:** [.agents/skills/accessibility-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/accessibility-engineer/SKILL.md) (WCAG 2.1 AA compliance, keyboard navigation, focus management, ARIA roles)
+>    - **Security & Secret Hygiene:** [.agents/skills/security-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/security-engineer/SKILL.md) (Input validation, Firestore security rules, secret segregation, CSRF/XSS defense)
+>    - **DevOps & Build Infrastructure:** [.agents/skills/devops-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/devops-engineer/SKILL.md) (Next.js build optimizations, package management via pnpm, deployment configs)
+>    - **AI Integrations & Assistant Systems:** [.agents/skills/ai-engineer/SKILL.md](file:///s:/craftly-studio/.agents/skills/ai-engineer/SKILL.md) (Future chatbot and CMS AI content assistants)
+>    - **Brand & Entity Profile SEO:** [.agents/skills/personal-seo-profile-optimizer/SKILL.md](file:///s:/craftly-studio/.agents/skills/personal-seo-profile-optimizer/SKILL.md) (Agency brand entity optimization, knowledge graph alignment)
+>    - **SEO Strategy & Discovery Architecture:** [.agents/skills/seo-strategy/SKILL.md](file:///s:/craftly-studio/.agents/skills/seo-strategy/SKILL.md) (High-value discovery protocols, IndexNow instant ping, markdown endpoints, AEO/GEO direct-answer architecture)
 > 3. **Evaluate & Comply:** Cross-reference the proposed implementation against `context.md` specs and the loaded skill's engineering principles, constraints, and checklists.
 > 4. **Implement with Justification:** Apply changes in strict accordance with the loaded skill's standards and repository conventions.
 >
@@ -51,7 +51,7 @@
 1. **Mandatory Context & Skill Ingestion (Absolute Non-Negotiable):**
    - **NEVER** write a single line of code, create a new file, or modify an existing file without first:
      1. Ingesting repository context by calling `view_file` on [context.md](file:///s:/craftly-studio/context.md) to verify database schema contracts, route boundaries, and current implementation status.
-     2. Loading and inspecting the relevant discipline skill file(s) from `agents/skills/` using `view_file`.
+     2. Loading and inspecting the relevant discipline skill file(s) from `.agents/skills/` using `view_file`.
    - Any code generated without prior context and skill consultation violates this repository's system directive.
 2. **Next.js 16 Version Awareness:**
    - Always adhere to Next.js 16 conventions. Route handler and dynamic page `params` and `searchParams` are Promises and must be awaited per [context.md](file:///s:/craftly-studio/context.md#L382).

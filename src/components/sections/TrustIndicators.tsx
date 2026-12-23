@@ -43,7 +43,7 @@ export default function TrustIndicators() {
   };
 
   return (
-    <section className="py-16 bg-surface border-y border-outline overflow-hidden relative">
+    <section className="py-10 md:py-12 bg-surface border-y border-outline overflow-hidden relative">
       {/* Visual fading masks at the edges of the marquee */}
       {!prefersReducedMotion && (
         <>
@@ -52,7 +52,7 @@ export default function TrustIndicators() {
         </>
       )}
 
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-8 text-center">
+      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-6 text-center">
         <p className="text-[10px] md:text-xs font-bold text-on-surface-variant uppercase tracking-[0.2em] mb-2">
           Trusted by Vapi &amp; Gujarat&apos;s Leading Enterprises
         </p>

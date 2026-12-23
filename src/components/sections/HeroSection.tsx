@@ -111,7 +111,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative bg-[#110f0e] pt-36 pb-24 md:pt-48 md:pb-36 overflow-hidden min-h-screen flex items-center">
+    <section className="relative bg-[#110f0e] pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden flex items-center">
       {/* WebGL Canvas Background */}
       <div className="absolute inset-0 z-0 shader-overlay pointer-events-none opacity-40">
         <canvas ref={canvasRef} className="w-full h-full block"></canvas>

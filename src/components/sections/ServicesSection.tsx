@@ -51,9 +51,9 @@ const services: ServiceItem[] = [
 
 export default function ServicesSection() {
   return (
-    <section className="py-24 md:py-32 bg-bg-primary">
+    <section className="py-14 md:py-20 bg-bg-primary">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-10 md:mb-12">
           <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-3">
             What We Build
           </span>

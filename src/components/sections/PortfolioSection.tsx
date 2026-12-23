@@ -38,7 +38,7 @@ const PROJECTS = [
 
 export default function PortfolioSection() {
   return (
-    <section className="py-24 md:py-32 bg-white relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-bg-primary relative overflow-hidden">
       {/* Decorative Blur */}
       <div className="absolute top-1/3 right-0 w-96 h-96 bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
 

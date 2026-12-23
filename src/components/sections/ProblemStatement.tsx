@@ -11,7 +11,7 @@ export default function ProblemStatement() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-bg-primary relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-bg-primary relative overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
 

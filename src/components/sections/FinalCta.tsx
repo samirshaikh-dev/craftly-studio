@@ -15,7 +15,7 @@ export default function FinalCta() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-24 md:py-32 bg-bg-primary relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-bg-primary relative overflow-hidden">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         
         {/* Main CTA Panel */}
@@ -24,7 +24,7 @@ export default function FinalCta() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: prefersReducedMotion ? 0.15 : 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-[#14110f] rounded-[40px] p-10 md:p-24 text-center relative overflow-hidden border border-white/[0.08] shadow-[0_24px_60px_rgba(20,17,15,0.35)]"
+          className="bg-[#14110f] rounded-[40px] p-8 md:p-16 text-center relative overflow-hidden border border-white/[0.08] shadow-[0_24px_60px_rgba(20,17,15,0.35)]"
         >
           {/* Deep glowing background meshes */}
           <div className="absolute inset-0 pointer-events-none z-0">

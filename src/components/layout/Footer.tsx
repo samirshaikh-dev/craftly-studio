@@ -198,9 +198,15 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-5 md:pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-stone-300">
           <p>&copy; {new Date().getFullYear()} Craftly Studio. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="/privacy" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+              Privacy
+            </Link>
             <Link href="/terms" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
               Terms
+            </Link>
+            <Link href="/refund-policy" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+              Refund Policy
             </Link>
             <Link href="/sitemap" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
               Sitemap

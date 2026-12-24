@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { getBlogPosts, deleteBlogPost } from "@/lib/firebase/blog";
 import type { BlogPost } from "@/types/blog";
 
 interface FetchErrorInfo {
@@ -10,17 +9,25 @@ interface FetchErrorInfo {
   detail?: string;
 }
 
-function getErrorDetail(err: unknown): string | undefined {
-  if (!err) return undefined;
-  if (typeof err === "object" && err !== null) {
-    const code = "code" in err && typeof (err as { code: unknown }).code === "string"
-      ? (err as { code: string }).code
-      : undefined;
-    const message = err instanceof Error ? err.message : undefined;
-    const parts = [code, message].filter(Boolean);
-    return parts.length > 0 ? parts.join(" · ") : undefined;
+async function fetchApiErrorDetail(res: Response): Promise<string> {
+  const requestId = res.headers.get("x-request-id") || res.headers.get("x-vercel-id");
+  let bodyError = "";
+  try {
+    const json = (await res.json()) as { error?: string };
+    if (typeof json.error === "string" && json.error.trim()) {
+      bodyError = json.error.trim();
+    }
+  } catch {
+    // Response body wasn't JSON
   }
-  return undefined;
+  const parts = [`HTTP ${res.status}`];
+  if (requestId) parts.push(`ID: ${requestId}`);
+  if (bodyError) parts.push(bodyError);
+  return parts.join(" · ");
+}
+
+function getBlogEndpoint(status: "all" | "published" | "draft"): string {
+  return status === "all" ? "/api/admin/blog" : `/api/admin/blog?status=${status}`;
 }
 
 export default function AdminBlogPage() {
@@ -34,13 +41,22 @@ export default function AdminBlogPage() {
     setLoading(true);
     setFetchError(null);
     try {
-      const data = await getBlogPosts(targetFilter === "all" ? undefined : targetFilter);
-      setPosts(data);
+      const res = await fetch(getBlogEndpoint(targetFilter));
+      if (!res.ok) {
+        const detail = await fetchApiErrorDetail(res);
+        setFetchError({
+          message: "The server couldn't return your blog posts.",
+          detail,
+        });
+        return;
+      }
+      const data = (await res.json()) as { posts?: BlogPost[] };
+      setPosts(Array.isArray(data.posts) ? data.posts : []);
     } catch (err) {
       console.error("Failed to fetch blog posts:", err);
       setFetchError({
         message: "The server couldn't return your blog posts.",
-        detail: getErrorDetail(err),
+        detail: err instanceof Error ? err.message : "Request failed",
       });
     } finally {
       setLoading(false);
@@ -49,18 +65,29 @@ export default function AdminBlogPage() {
 
   useEffect(() => {
     let cancelled = false;
-    getBlogPosts(filter === "all" ? undefined : filter)
-      .then((data) => {
+    fetch(getBlogEndpoint(filter))
+      .then(async (res) => {
+        if (!res.ok) {
+          const detail = await fetchApiErrorDetail(res);
+          if (!cancelled) {
+            setFetchError({
+              message: "The server couldn't return your blog posts.",
+              detail,
+            });
+          }
+          return;
+        }
+        const data = (await res.json()) as { posts?: BlogPost[] };
         if (cancelled) return;
         setFetchError(null);
-        setPosts(data);
+        setPosts(Array.isArray(data.posts) ? data.posts : []);
       })
       .catch((err) => {
         console.error("Failed to fetch blog posts:", err);
         if (!cancelled) {
           setFetchError({
             message: "The server couldn't return your blog posts.",
-            detail: getErrorDetail(err),
+            detail: err instanceof Error ? err.message : "Request failed",
           });
         }
       })
@@ -85,7 +112,13 @@ export default function AdminBlogPage() {
     if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
     setDeletingId(id);
     try {
-      await deleteBlogPost(id);
+      const res = await fetch(`/api/admin/blog/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const detail = await fetchApiErrorDetail(res);
+        throw new Error(detail);
+      }
       setPosts((prev) => prev.filter((p) => p.id !== id));
     } catch (err) {
       console.error("Failed to delete post:", err);
@@ -98,12 +131,21 @@ export default function AdminBlogPage() {
   const formatDate = (timestamp: unknown): string => {
     if (!timestamp) return "—";
     try {
-      if (typeof timestamp === "object" && timestamp !== null && "toDate" in timestamp) {
-        return (timestamp as { toDate: () => Date }).toDate().toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        });
+      if (typeof timestamp === "object" && timestamp !== null) {
+        if ("toDate" in timestamp && typeof (timestamp as { toDate: unknown }).toDate === "function") {
+          return (timestamp as { toDate: () => Date }).toDate().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        }
+        if ("seconds" in timestamp && typeof (timestamp as { seconds: unknown }).seconds === "number") {
+          return new Date((timestamp as { seconds: number }).seconds * 1000).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        }
       }
       const date = timestamp instanceof Date ? timestamp : new Date(timestamp as string | number);
       if (Number.isNaN(date.getTime())) return "—";

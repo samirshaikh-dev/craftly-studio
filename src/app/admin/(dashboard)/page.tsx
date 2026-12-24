@@ -10,8 +10,6 @@ import {
   ArrowRight,
   RotateCcw,
 } from "lucide-react";
-import { getBlogPosts } from "@/lib/firebase/blog";
-import { getLeads } from "@/lib/firebase/lead";
 import type { LeadRecord } from "@/types/lead";
 
 type MetricStatus = "loading" | "ready" | "error";
@@ -19,6 +17,23 @@ type MetricStatus = "loading" | "ready" | "error";
 interface MetricState {
   status: MetricStatus;
   value: number;
+}
+
+interface DashboardApiResponse {
+  success: boolean;
+  stats: {
+    newLeads: number;
+    totalInquiries: number;
+    blogPosts: number;
+    publishedPosts: number;
+    draftPosts: number;
+  };
+  recentInquiries: LeadRecord[];
+  partialErrors?: {
+    leads?: string;
+    posts?: string;
+  };
+  error?: string;
 }
 
 const REQUEST_TIMEOUT_MS = 10000;
@@ -37,19 +52,6 @@ function withTimeout<T>(promise: Promise<T>, ms = REQUEST_TIMEOUT_MS): Promise<T
       }
     );
   });
-}
-
-function getErrorDetail(err: unknown): string | undefined {
-  if (!err) return undefined;
-  if (typeof err === "object" && err !== null) {
-    const code = "code" in err && typeof (err as { code: unknown }).code === "string"
-      ? (err as { code: string }).code
-      : undefined;
-    const message = err instanceof Error ? err.message : undefined;
-    const parts = [code, message].filter(Boolean);
-    return parts.length > 0 ? parts.join(" · ") : undefined;
-  }
-  return undefined;
 }
 
 function parseLeadTimestampMs(raw: unknown): number | null {
@@ -92,6 +94,27 @@ function formatWaitingTime(raw: unknown, nowMs: number | null): string | null {
   return `${Math.floor(hours / 24)}d waiting`;
 }
 
+async function fetchDashboardData(): Promise<DashboardApiResponse> {
+  const res = await withTimeout(fetch("/api/admin/dashboard"));
+  if (!res.ok) {
+    const requestId = res.headers.get("x-request-id") || res.headers.get("x-vercel-id");
+    let bodyError = "";
+    try {
+      const json = (await res.json()) as { error?: string };
+      if (typeof json.error === "string" && json.error.trim()) {
+        bodyError = json.error.trim();
+      }
+    } catch {
+      // Response body wasn't JSON
+    }
+    const parts = [`HTTP ${res.status}`];
+    if (requestId) parts.push(`ID: ${requestId}`);
+    if (bodyError) parts.push(bodyError);
+    throw new Error(parts.join(" · "));
+  }
+  return (await res.json()) as DashboardApiResponse;
+}
+
 const STATUS_STYLES: Record<LeadRecord["status"], string> = {
   new: "bg-orange-100 text-orange-800 border-orange-200",
   contacted: "bg-blue-50 text-blue-700 border-blue-200",
@@ -115,85 +138,68 @@ export default function AdminDashboardPage() {
   const [leadsErrorDetail, setLeadsErrorDetail] = useState<string | undefined>(undefined);
   const [nowMs, setNowMs] = useState<number | null>(null);
 
-  const loadLeads = useCallback(async () => {
+  const applyDashboardResponse = useCallback((data: DashboardApiResponse) => {
+    const leadsErr = data.partialErrors?.leads;
+    const postsErr = data.partialErrors?.posts;
+
+    if (leadsErr) {
+      setNewLeads({ status: "error", value: 0 });
+      setInquiries({ status: "error", value: 0 });
+      setLeadsErrorDetail(leadsErr);
+      setLeadsStatus("error");
+    } else {
+      setNewLeads({ status: "ready", value: data.stats.newLeads });
+      setInquiries({ status: "ready", value: data.stats.totalInquiries });
+      setRecentLeads(Array.isArray(data.recentInquiries) ? data.recentInquiries : []);
+      setNowMs(Date.now());
+      setLeadsErrorDetail(undefined);
+      setLeadsStatus("ready");
+    }
+
+    if (postsErr) {
+      setBlogCount({ status: "error", value: 0 });
+    } else {
+      setBlogCount({ status: "ready", value: data.stats.blogPosts });
+    }
+  }, []);
+
+  const applyDashboardError = useCallback((err: unknown) => {
+    console.error("Failed to load dashboard:", err);
+    const detail = err instanceof Error ? err.message : "Request failed";
+    setNewLeads({ status: "error", value: 0 });
+    setInquiries({ status: "error", value: 0 });
+    setBlogCount({ status: "error", value: 0 });
+    setLeadsErrorDetail(detail);
+    setLeadsStatus("error");
+  }, []);
+
+  const loadDashboard = useCallback(async () => {
     setNewLeads({ status: "loading", value: 0 });
     setInquiries({ status: "loading", value: 0 });
+    setBlogCount({ status: "loading", value: 0 });
     setLeadsStatus("loading");
     setLeadsErrorDetail(undefined);
     try {
-      const leads = await withTimeout(getLeads());
-      setRecentLeads(leads.slice(0, 5));
-      setInquiries({ status: "ready", value: leads.length });
-      setNewLeads({
-        status: "ready",
-        value: leads.filter((l) => l.status === "new").length,
-      });
-      setNowMs(Date.now());
-      setLeadsStatus("ready");
+      const data = await fetchDashboardData();
+      applyDashboardResponse(data);
     } catch (err) {
-      console.error("Failed to load inquiries:", err);
-      setNewLeads({ status: "error", value: 0 });
-      setInquiries({ status: "error", value: 0 });
-      setLeadsErrorDetail(getErrorDetail(err));
-      setLeadsStatus("error");
+      applyDashboardError(err);
     }
-  }, []);
-
-  const loadBlogs = useCallback(async () => {
-    setBlogCount({ status: "loading", value: 0 });
-    try {
-      const posts = await withTimeout(getBlogPosts());
-      setBlogCount({ status: "ready", value: posts.length });
-    } catch (err) {
-      console.error("Failed to load blog posts:", err);
-      setBlogCount({ status: "error", value: 0 });
-    }
-  }, []);
+  }, [applyDashboardResponse, applyDashboardError]);
 
   useEffect(() => {
     let cancelled = false;
-    const init = async () => {
-      await Promise.allSettled([
-        withTimeout(getLeads()).then(
-          (leads) => {
-            if (cancelled) return;
-            setRecentLeads(leads.slice(0, 5));
-            setInquiries({ status: "ready", value: leads.length });
-            setNewLeads({
-              status: "ready",
-              value: leads.filter((l) => l.status === "new").length,
-            });
-            setNowMs(Date.now());
-            setLeadsErrorDetail(undefined);
-            setLeadsStatus("ready");
-          },
-          (err) => {
-            if (cancelled) return;
-            console.error("Failed to load inquiries:", err);
-            setNewLeads({ status: "error", value: 0 });
-            setInquiries({ status: "error", value: 0 });
-            setLeadsErrorDetail(getErrorDetail(err));
-            setLeadsStatus("error");
-          }
-        ),
-        withTimeout(getBlogPosts()).then(
-          (posts) => {
-            if (cancelled) return;
-            setBlogCount({ status: "ready", value: posts.length });
-          },
-          (err) => {
-            if (cancelled) return;
-            console.error("Failed to load blog posts:", err);
-            setBlogCount({ status: "error", value: 0 });
-          }
-        ),
-      ]);
-    };
-    void init();
+    fetchDashboardData()
+      .then((data) => {
+        if (!cancelled) applyDashboardResponse(data);
+      })
+      .catch((err) => {
+        if (!cancelled) applyDashboardError(err);
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [applyDashboardResponse, applyDashboardError]);
 
   const statCards = [
     {
@@ -201,7 +207,6 @@ export default function AdminDashboardPage() {
       href: "/admin/inquiries",
       icon: MailOpen,
       metric: newLeads,
-      retry: loadLeads,
       highlight: newLeads.status === "ready" && newLeads.value > 0,
       secondary: false,
     },
@@ -210,7 +215,6 @@ export default function AdminDashboardPage() {
       href: "/admin/inquiries",
       icon: Mail,
       metric: inquiries,
-      retry: loadLeads,
       highlight: false,
       secondary: true,
     },
@@ -219,7 +223,6 @@ export default function AdminDashboardPage() {
       href: "/admin/blog",
       icon: FileText,
       metric: blogCount,
-      retry: loadBlogs,
       highlight: false,
       secondary: false,
     },
@@ -286,7 +289,7 @@ export default function AdminDashboardPage() {
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    stat.retry();
+                    void loadDashboard();
                   }}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded cursor-pointer"
                 >
@@ -378,7 +381,7 @@ export default function AdminDashboardPage() {
             <div className="pt-1">
               <button
                 type="button"
-                onClick={loadLeads}
+                onClick={() => void loadDashboard()}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-orange-700 text-white text-xs font-bold hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useScrollNavbar } from "@/hooks/useScrollNavbar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import Logo from "./Navbar/Logo";
@@ -10,6 +10,7 @@ import MobileNav from "./Navbar/MobileNav";
 export default function Navbar() {
   const isScrolled = useScrollNavbar(60);
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const prefersReducedMotion = useReducedMotion();
 
   // Select responsive width for the floating state
   const widthVal = isDesktop ? "85%" : "92%";
@@ -34,14 +35,14 @@ export default function Navbar() {
     scrolled: {
       width: widthVal,
       maxWidth: "85vw",
-      top: "20px",
+      top: "16px",
       borderRadius: "20px",
-      backgroundColor: "rgba(253, 251, 247, 0.88)",
+      backgroundColor: "rgba(253, 251, 247, 0.92)",
       borderWidth: "1px",
       borderStyle: "solid",
-      borderColor: "rgba(231, 224, 214, 0.85)",
-      boxShadow: "0 10px 25px -5px rgba(28, 25, 23, 0.05), 0 8px 10px -6px rgba(28, 25, 23, 0.04)",
-      backdropFilter: "blur(24px)",
+      borderColor: "rgba(231, 224, 214, 0.9)",
+      boxShadow: "0 12px 32px -8px rgba(28, 25, 23, 0.08), 0 4px 12px -4px rgba(28, 25, 23, 0.04)",
+      backdropFilter: "blur(20px)",
     },
   };
 
@@ -50,7 +51,7 @@ export default function Navbar() {
       initial="initial"
       animate={isScrolled ? "scrolled" : "initial"}
       variants={navVariants}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} // smooth easeOut
+      transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="fixed left-0 right-0 mx-auto z-50 h-[72px] flex items-center"
       role="navigation"
       aria-label="Main Navigation"

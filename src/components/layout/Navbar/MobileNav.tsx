@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
 
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
@@ -47,13 +48,13 @@ export default function MobileNav() {
   const menuVariants = {
     closed: {
       opacity: 0,
-      y: "-100%",
+      y: prefersReducedMotion ? 0 : "-100%",
       transition: {
         type: "tween",
-        duration: 0.3,
+        duration: prefersReducedMotion ? 0.1 : 0.25,
         ease: "easeInOut",
         when: "afterChildren",
-        staggerChildren: 0.05,
+        staggerChildren: prefersReducedMotion ? 0 : 0.04,
         staggerDirection: -1,
       },
     },
@@ -62,17 +63,17 @@ export default function MobileNav() {
       y: 0,
       transition: {
         type: "tween",
-        duration: 0.4,
+        duration: prefersReducedMotion ? 0.1 : 0.3,
         ease: "easeOut",
         when: "beforeChildren",
-        staggerChildren: 0.08,
+        staggerChildren: prefersReducedMotion ? 0 : 0.06,
       },
     },
   } as const;
 
   // Animation variants for individual menu items
   const itemVariants = {
-    closed: { opacity: 0, x: -20 },
+    closed: { opacity: 0, x: prefersReducedMotion ? 0 : -20 },
     open: { opacity: 1, x: 0 },
   } as const;
 
@@ -81,7 +82,7 @@ export default function MobileNav() {
       {/* Visible CTA outside hamburger menu */}
       <Link
         href="/contact"
-        className="inline-flex items-center justify-center bg-accent-strong hover:bg-[#bf3d14] text-white px-3.5 py-2 rounded-full font-bold text-xs transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="inline-flex items-center justify-center min-h-[44px] bg-accent-strong hover:bg-[#bf3d14] text-white px-4 py-2 rounded-full font-bold text-xs transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         Get Free Audit
       </Link>
@@ -89,7 +90,7 @@ export default function MobileNav() {
       {/* Toggle button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative z-50 p-2 text-on-surface hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full transition-colors cursor-pointer"
+        className="relative z-50 w-11 h-11 flex items-center justify-center text-on-surface hover:text-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full transition-colors cursor-pointer"
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -121,12 +122,12 @@ export default function MobileNav() {
                     <Link
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className={`text-3xl font-extrabold flex items-center justify-between group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1.5 ${
-                        isActive ? "text-accent" : "text-on-surface hover:text-accent"
+                      className={`text-2xl font-display font-extrabold flex items-center justify-between group py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl px-2 ${
+                        isActive ? "text-accent-strong bg-accent-soft/60" : "text-on-surface hover:text-accent-strong"
                       }`}
                     >
                       <span>{link.label}</span>
-                      <ArrowRight className="w-6 h-6 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-accent" />
+                      <ArrowRight className="w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-accent-strong" />
                     </Link>
                   </motion.div>
                 );

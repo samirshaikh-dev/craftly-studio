@@ -237,7 +237,7 @@ export default function AdminDashboardPage() {
 
               {stat.metric.status === "loading" && (
                 <div
-                  className="w-10 h-7 bg-outline/50 rounded animate-pulse motion-reduce:animate-none"
+                  className="w-12 h-7 bg-outline/70 rounded animate-pulse motion-reduce:animate-none"
                   aria-label="Loading"
                 />
               )}
@@ -300,14 +300,25 @@ export default function AdminDashboardPage() {
         </div>
 
         {leadsStatus === "loading" && (
-          <div className="divide-y divide-outline">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4">
-                <div className="space-y-2 flex-1">
-                  <div className="h-3.5 w-36 bg-outline/60 rounded animate-pulse motion-reduce:animate-none" />
-                  <div className="h-3 w-24 bg-outline/40 rounded animate-pulse motion-reduce:animate-none" />
+          <div
+            className="divide-y divide-outline"
+            role="status"
+            aria-busy="true"
+            aria-label="Loading recent inquiries"
+          >
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="px-4 sm:px-5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4"
+              >
+                <div className="space-y-1.5 flex-1 min-w-0">
+                  <div className="h-3.5 w-40 max-w-[60%] bg-outline/70 rounded animate-pulse motion-reduce:animate-none" />
+                  <div className="h-3 w-28 max-w-[45%] bg-outline/50 rounded animate-pulse motion-reduce:animate-none" />
                 </div>
-                <div className="h-5 w-16 bg-outline/50 rounded-full animate-pulse motion-reduce:animate-none" />
+                <div className="flex items-center gap-3 shrink-0">
+                  <div className="h-3 w-20 bg-outline/50 rounded animate-pulse motion-reduce:animate-none" />
+                  <div className="h-5 w-16 bg-outline/60 rounded-full animate-pulse motion-reduce:animate-none" />
+                </div>
               </div>
             ))}
           </div>

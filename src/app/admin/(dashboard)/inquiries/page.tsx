@@ -8,6 +8,7 @@ type FilterStatus = "all" | "new" | "contacted" | "converted" | "archived";
 export default function AdminInquiriesPage() {
   const [leads, setLeads] = useState<LeadRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<FilterStatus>("all");
   const [selectedLead, setSelectedLead] = useState<LeadRecord | null>(null);
@@ -22,17 +23,17 @@ export default function AdminInquiriesPage() {
 
   const fetchLeads = useCallback(async () => {
     setLoading(true);
+    setFetchError(null);
     try {
       const res = await fetch("/api/admin/inquiries");
       if (!res.ok) {
         throw new Error("Failed to load inquiries from API");
       }
       const data = await res.json();
-      if (data.leads) {
-        setLeads(data.leads);
-      }
+      setLeads(Array.isArray(data.leads) ? data.leads : []);
     } catch (err) {
       console.error("Error fetching leads:", err);
+      setFetchError("We couldn't load your inquiries right now. Please check your connection and try again.");
       showNotification("Could not load inquiries. Check connection.", "error");
     } finally {
       setLoading(false);
@@ -52,13 +53,16 @@ export default function AdminInquiriesPage() {
         return res.json();
       })
       .then((data) => {
-        if (active && data.leads) {
-          setLeads(data.leads);
-        }
+        if (!active) return;
+        setFetchError(null);
+        setLeads(Array.isArray(data.leads) ? data.leads : []);
       })
       .catch((err) => {
         console.error("Error fetching leads:", err);
-        if (active) showNotification("Could not load inquiries. Check connection.", "error");
+        if (active) {
+          setFetchError("We couldn't load your inquiries right now. Please check your connection and try again.");
+          showNotification("Could not load inquiries. Check connection.", "error");
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -322,21 +326,108 @@ export default function AdminInquiriesPage() {
 
       {/* Main Inquiries Table */}
       {loading ? (
-        <div className="bg-surface border border-outline rounded-2xl p-16 text-center">
-          <div className="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-on-surface-variant font-medium">Loading inquiries from Firestore...</p>
+        <div
+          className="bg-surface border border-outline rounded-2xl overflow-hidden shadow-sm"
+          role="status"
+          aria-busy="true"
+          aria-label="Loading inquiries"
+        >
+          <div className="border-b border-outline bg-white/50 px-6 py-4 flex items-center justify-between gap-4">
+            <div className="h-3.5 w-32 bg-outline/70 rounded animate-pulse motion-reduce:animate-none" />
+            <div className="h-3.5 w-24 bg-outline/50 rounded animate-pulse motion-reduce:animate-none hidden md:block" />
+            <div className="h-3.5 w-28 bg-outline/50 rounded animate-pulse motion-reduce:animate-none hidden lg:block" />
+            <div className="h-3.5 w-16 bg-outline/50 rounded animate-pulse motion-reduce:animate-none" />
+          </div>
+          <div className="divide-y divide-outline">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="px-6 py-4 flex items-center justify-between gap-4">
+                <div className="space-y-2 flex-1 min-w-0">
+                  <div className="h-4 w-44 max-w-[60%] bg-outline/70 rounded animate-pulse motion-reduce:animate-none" />
+                  <div className="h-3 w-52 max-w-[75%] bg-outline/50 rounded animate-pulse motion-reduce:animate-none" />
+                </div>
+                <div className="h-6 w-24 bg-outline/60 rounded-lg animate-pulse motion-reduce:animate-none shrink-0" />
+                <div className="h-7 w-16 bg-outline/50 rounded-lg animate-pulse motion-reduce:animate-none shrink-0" />
+              </div>
+            ))}
+          </div>
+          <span className="sr-only">Loading inquiries…</span>
+        </div>
+      ) : fetchError ? (
+        <div
+          role="alert"
+          className="bg-surface border border-red-200 rounded-2xl p-12 text-center space-y-3"
+        >
+          <span className="material-symbols-outlined text-5xl text-red-600" aria-hidden="true">
+            cloud_off
+          </span>
+          <h3 className="font-display text-xl font-bold text-on-surface">
+            Couldn&apos;t load inquiries
+          </h3>
+          <p className="text-on-surface-variant text-sm max-w-md mx-auto">
+            {fetchError}
+          </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={fetchLeads}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-700 text-white text-sm font-bold hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-base" aria-hidden="true">
+                refresh
+              </span>
+              <span>Try again</span>
+            </button>
+          </div>
         </div>
       ) : filteredLeads.length === 0 ? (
-        <div className="bg-surface border border-outline rounded-2xl p-16 text-center space-y-3">
-          <span className="material-symbols-outlined text-6xl text-outline-variant">inbox</span>
-          <h3 className="font-display text-xl font-bold text-on-surface">No inquiries found</h3>
-          <p className="text-on-surface-variant text-sm max-w-md mx-auto">
-            {search
-              ? "No contact submissions match your search query. Try searching with different terms."
+        <div className="bg-surface border border-outline rounded-2xl p-12 sm:p-16 text-center space-y-3">
+          <span className="material-symbols-outlined text-5xl text-outline-variant" aria-hidden="true">
+            inbox
+          </span>
+          <h3 className="font-display text-xl font-bold text-on-surface">
+            {search.trim()
+              ? "No matching inquiries"
               : filter !== "all"
-              ? `No inquiries currently have the status "${filter}".`
-              : "No customer inquiries have been submitted yet. Submissions from the public Contact Us page will appear here."}
+              ? `No ${filter} inquiries yet`
+              : "No inquiries yet"}
+          </h3>
+          <p className="text-on-surface-variant text-sm max-w-md mx-auto">
+            {search.trim()
+              ? `We couldn't find any inquiries matching "${search.trim()}". Try a different name, email, or keyword.`
+              : filter !== "all"
+              ? `There are currently no inquiries marked as "${filter}". Switch back to All to view every submission.`
+              : "When visitors submit the contact form on your website, their inquiries will show up right here."}
           </p>
+          <div className="pt-2">
+            {search.trim() ? (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-outline bg-white text-on-surface text-sm font-bold hover:border-orange-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 cursor-pointer"
+              >
+                Clear search
+              </button>
+            ) : filter !== "all" ? (
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-outline bg-white text-on-surface text-sm font-bold hover:border-orange-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 cursor-pointer"
+              >
+                Show all inquiries
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={fetchLeads}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-outline bg-white text-on-surface text-sm font-bold hover:border-orange-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  sync
+                </span>
+                Refresh
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="bg-surface border border-outline rounded-2xl overflow-hidden shadow-sm">

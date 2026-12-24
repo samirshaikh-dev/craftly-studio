@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import PricingCards, { type PricingPlan } from "./components/PricingCards";
+import PlanComparison from "./components/PlanComparison";
 
 export const metadata: Metadata = buildMetadata({
   title: "Website Development & Software Pricing in Vapi, Gujarat",
@@ -157,6 +158,9 @@ export default function PricingPage() {
 
       {/* Interactive Pricing Cards */}
       <PricingCards plans={PRICING_PLANS} />
+
+      {/* Warm Plan Comparison ("Best fit for you") */}
+      <PlanComparison />
 
       {/* FAQs (2-column layout) */}
       <FaqSection

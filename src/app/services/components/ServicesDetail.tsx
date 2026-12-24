@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
-  Laptop, Bot, Search, Shield, 
+  Laptop, Bot, Search, 
   Check, ArrowRight, MessageSquare, 
   MapPin, CheckCircle, Server 
 } from "lucide-react";
@@ -41,34 +41,28 @@ export default function ServicesDetail() {
         >
           {/* Text Content */}
           <motion.div variants={itemVariants} className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-semibold">
-              <Laptop className="w-4 h-4" />
-              <span>Development</span>
-            </div>
-            
             <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface">
               Website Development
             </h2>
             
-            <p className="text-xl font-medium text-accent leading-snug">
+            <p className="text-xl font-medium text-accent-strong leading-snug">
               Websites built to convert visitors into customers.
             </p>
             
             <p className="text-on-surface-variant leading-relaxed">
-              We engineer custom business websites, corporate portals, and high-converting landing pages. Built with an SEO-first architecture, optimized for sub-second load times, and crafted using mobile-first practices to ensure your security and scalability.
+              We build custom business websites, company portals, and landing pages designed to turn visitors into real calls and WhatsApp enquiries. Every site loads fast on mobile data, looks trustworthy, and makes contacting you effortless.
             </p>
 
             <div className="space-y-3">
-              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">Deliverables</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">What You Get</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
                 {[
-                  "Responsive Design",
-                  "Next.js Development",
-                  "SEO Optimization",
-                  "Contact Forms",
-                  "Analytics Integration",
-                  "WhatsApp Integration",
-                  "CMS Integration"
+                  "Works smoothly on every phone & desktop",
+                  "Loads fast so visitors stay",
+                  "Set up to appear on Google & Maps",
+                  "One-tap WhatsApp & enquiry form",
+                  "Easy dashboard to update photos & text",
+                  "Padlock (HTTPS) security included"
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-2 text-on-surface-variant text-sm">
                     <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
@@ -79,11 +73,11 @@ export default function ServicesDetail() {
             </div>
 
             <div className="pt-2">
-              <p className="font-bold text-on-surface text-sm uppercase tracking-wider mb-3">Technologies</p>
+              <p className="font-bold text-on-surface text-sm uppercase tracking-wider mb-3">Business Outcomes</p>
               <div className="flex flex-wrap gap-2">
-                {["Next.js", "React", "TypeScript", "Node.js"].map((tech) => (
-                  <span key={tech} className="px-3 py-1 text-xs font-semibold bg-surface border border-outline rounded-full text-on-surface">
-                    {tech}
+                {["More calls & WhatsApp leads", "Zero slow templates", "100% yours after launch", "30–60 days free care"].map((outcome) => (
+                  <span key={outcome} className="px-3.5 py-1.5 text-xs font-semibold bg-accent-soft border border-accent/15 rounded-full text-accent-strong">
+                    {outcome}
                   </span>
                 ))}
               </div>
@@ -199,37 +193,32 @@ export default function ServicesDetail() {
 
           {/* Text Content - RIGHT on desktop */}
           <motion.div variants={itemVariants} className="lg:col-span-6 space-y-6 order-1 lg:order-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#3B82F6]/10 text-[#3B82F6] text-sm font-semibold">
-              <Bot className="w-4 h-4" />
-              <span>AI & Integration</span>
-            </div>
-            
             <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface">
               AI Automation
             </h2>
             
-            <p className="text-xl font-medium text-[#3B82F6] leading-snug">
+            <p className="text-xl font-medium text-accent-strong leading-snug">
               Automate repetitive work and save hours every week.
             </p>
             
             <p className="text-on-surface-variant leading-relaxed">
-              Eliminate friction. We build intelligent AI Chatbots, automated Customer Support assistants, Lead Qualification bots, WhatsApp and Email marketing funnels, CRM integrations, and customized internal workflows that run 24/7 without intervention.
+              Stop losing enquiries when you&apos;re busy. We set up smart WhatsApp and website chat assistants, automatic enquiry replies, and simple follow-ups that answer common customer questions and book calls for you 24/7.
             </p>
 
             <div className="space-y-3 pt-2">
-              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">Benefits</p>
+              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">What You Get</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  "Save Time: Reduce manual process times by 70%",
-                  "Reduce Manual Work: Let software handle data entry",
-                  "Faster Responses: Sub-30 second response times",
-                  "Better UX: Constant, error-free customer support"
+                  "Save Hours Weekly: Automate repetitive replies and follow-ups",
+                  "Never Miss a Lead: Instant responses on WhatsApp & web",
+                  "Organized Enquiries: All customer details saved in one place",
+                  "24/7 Helpful Answers: Friendly support even after business hours"
                 ].map((benefit) => {
                   const [title, desc] = benefit.split(": ");
                   return (
-                    <div key={title} className="p-3 bg-surface rounded-xl border border-outline">
+                    <div key={title} className="p-3.5 bg-[#fffdf9] rounded-xl border border-outline">
                       <div className="flex items-center gap-2 font-bold text-on-surface text-sm mb-0.5">
-                        <Check className="w-4 h-4 text-accent" />
+                        <Check className="w-4 h-4 text-accent-strong" />
                         <span>{title}</span>
                       </div>
                       <p className="text-xs text-on-surface-variant pl-6">{desc}</p>
@@ -269,35 +258,30 @@ export default function ServicesDetail() {
         >
           {/* Text Content */}
           <motion.div variants={itemVariants} className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#10B981]/10 text-[#10B981] text-sm font-semibold">
-              <Search className="w-4 h-4" />
-              <span>Search Optimization</span>
-            </div>
-            
             <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface">
               Local SEO
             </h2>
             
-            <p className="text-xl font-medium text-[#10B981] leading-snug">
+            <p className="text-xl font-medium text-accent-strong leading-snug">
               Get found when customers search for your business.
             </p>
             
             <p className="text-on-surface-variant leading-relaxed">
-              Dominate regional search rankings. Our team handles complete Google Business Profile optimization, local keyword research, directory citations, technical SEO fixes, reviews generation systems, and performance tuning to capture customers right when they look for you.
+              Show up when local customers search on Google and Maps. We optimize your Google Business Profile, local search pages, and customer review flow so buyers in Vapi, Daman, Silvassa, and Valsad find and call you first.
             </p>
 
             <div className="pt-2">
-              <p className="font-bold text-on-surface text-sm uppercase tracking-wider mb-3">Key Focus Areas</p>
+              <p className="font-bold text-on-surface text-sm uppercase tracking-wider mb-3">Business Outcomes</p>
               <div className="flex flex-wrap gap-2">
                 {[
-                  "Google Business Optimization",
-                  "Local Keywords",
-                  "Citation Building",
-                  "Technical Audits",
-                  "Review Strategy",
-                  "Site Performance"
+                  "Top Google Maps visibility",
+                  "Rank for local Vapi searches",
+                  "More Google customer reviews",
+                  "Fast mobile loading",
+                  "Clear monthly enquiry tracking",
+                  "Stand out from nearby competitors"
                 ].map((item) => (
-                  <span key={item} className="px-3.5 py-1.5 text-xs font-semibold bg-surface border border-outline rounded-full text-on-surface-variant">
+                  <span key={item} className="px-3.5 py-1.5 text-xs font-semibold bg-accent-soft border border-accent/15 rounded-full text-accent-strong">
                     {item}
                   </span>
                 ))}
@@ -512,36 +496,31 @@ export default function ServicesDetail() {
         >
           {/* Text Content */}
           <motion.div variants={itemVariants} className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-semibold">
-              <Shield className="w-4 h-4" />
-              <span>Operations & Security</span>
-            </div>
-            
             <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface">
               Website Maintenance
             </h2>
             
-            <p className="text-xl font-medium text-accent leading-snug">
+            <p className="text-xl font-medium text-accent-strong leading-snug">
               We keep your website secure, updated, and performing.
             </p>
             
             <p className="text-on-surface-variant leading-relaxed">
-              Stay secure, worry-free. Our monthly maintenance programs provide real-time uptime monitoring, security audits, database backups, priority bug fixes, prompt content updates, and easy-to-read performance reports to ensure you stay ahead of the game.
+              Stay worry-free after launch. We handle regular backups, security checks, speed monitoring, and quick text or photo updates so your website stays fast, safe, and open for business every day.
             </p>
 
             <div className="space-y-3 pt-2">
-              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">Maintenance Plan Checklist</p>
+              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">What&apos;s Included</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-on-surface-variant">
                 {[
-                  "Security Updates & Patching",
-                  "Performance Monitoring",
-                  "Regular Automated Backups",
-                  "Technical Support & Bug Fixes",
-                  "99.9% Uptime Verification",
-                  "Detailed Monthly Reports"
+                  "Regular automated backups",
+                  "Security checks & protection",
+                  "Fast loading & uptime checks",
+                  "Quick photo & text updates",
+                  "Fast fixes if anything breaks",
+                  "Simple monthly summary"
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-accent shrink-0" />
+                    <Check className="w-4 h-4 text-accent-strong shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}

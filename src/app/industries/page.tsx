@@ -113,7 +113,15 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        badge="Built for Your Sector"
+        headline="Don't see your exact business type listed?"
+        description="Whether you run a factory, clinic, hotel, or local service in Vapi, we build custom websites around how your customers actually enquire."
+        ctaLabel="Book Free Audit"
+        ctaHref="/contact"
+        secondaryLabel="View Concept Demos"
+        secondaryHref="/portfolio"
+      />
     </>
   );
 }

@@ -77,7 +77,15 @@ export default function PortfolioPage() {
 
       <PortfolioSection />
 
-      <FinalCta />
+      <FinalCta
+        badge="Custom Build"
+        headline="Want a website like these demos for your business?"
+        description="We design and build every site around your products, services, and WhatsApp enquiry flow — never a generic template."
+        ctaLabel="Book Free Audit"
+        ctaHref="/contact"
+        secondaryLabel="View Pricing"
+        secondaryHref="/pricing"
+      />
     </>
   );
 }

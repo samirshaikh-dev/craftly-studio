@@ -204,7 +204,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        badge="Meet the Team in Vapi"
+        headline="Prefer to talk in person before starting?"
+        description="We meet business owners across Vapi GIDC, Daman, and Silvassa Monday to Saturday — or we can review your site over a quick call."
+        ctaLabel="Schedule a Quick Call"
+        ctaHref="/contact?type=consultation"
+        secondaryLabel="Explore Services"
+        secondaryHref="/services"
+        trustItems={["Based in Vapi, Gujarat", "Mon–Sat 9 AM – 6 PM", "Direct Founder Access"]}
+      />
     </>
   );
 }

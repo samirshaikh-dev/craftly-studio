@@ -603,7 +603,15 @@ export default function MissionPage() {
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        badge="Work With Us"
+        headline="Ready for a faster, more trustworthy website?"
+        description="Replace slow templates with a clean, mobile-friendly site built to turn local visitors into enquiries."
+        ctaLabel="Book Free Audit"
+        ctaHref="/contact"
+        secondaryLabel="About Craftly Studio"
+        secondaryHref="/about"
+      />
     </>
   );
 }

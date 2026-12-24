@@ -392,7 +392,15 @@ export default async function BlogPostPage({ params }: PageProps) {
         </section>
       )}
 
-      <FinalCta />
+      <FinalCta
+        badge={post.category}
+        headline={`Ready to put this ${post.category.toLowerCase()} guide into action?`}
+        description="Let us review your current website and show you what will bring more enquiries in Vapi."
+        ctaLabel="Book Free Audit"
+        ctaHref={`/contact?service=${post.serviceSlug}`}
+        secondaryLabel={`Explore ${post.category}`}
+        secondaryHref={`/services/${post.serviceSlug}`}
+      />
     </>
   );
 }

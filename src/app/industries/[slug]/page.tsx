@@ -675,7 +675,15 @@ export default async function IndustryPage({ params }: PageProps) {
         />
       )}
 
-      <FinalCta />
+      <FinalCta
+        badge={industry.name}
+        headline={`Need a website built for ${industry.name.toLowerCase()}?`}
+        description={`Get a practical review of your current site and a clear plan to bring more ${industry.name.toLowerCase()} enquiries in Vapi.`}
+        ctaLabel="Book Free Audit"
+        ctaHref={`/contact?industry=${industry.slug}`}
+        secondaryLabel="View Pricing"
+        secondaryHref="/pricing"
+      />
     </>
   );
 }

@@ -165,7 +165,16 @@ export default function PricingPage() {
         faqs={PRICING_FAQS}
       />
 
-      <FinalCta />
+      <FinalCta
+        badge="Not Sure Which Plan Fits?"
+        headline="Get a fixed quote before you commit."
+        description="Tell us what you need on a quick 15-minute call or WhatsApp chat. We'll recommend the right package and share an exact timeline."
+        ctaLabel="Request a Fixed Quote"
+        ctaHref="/contact"
+        secondaryLabel="View Concept Demos"
+        secondaryHref="/portfolio"
+        trustItems={["40 / 40 / 20 Milestone Billing", "100% Ownership", "No Hidden Fees"]}
+      />
     </>
   );
 }

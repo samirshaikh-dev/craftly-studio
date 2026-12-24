@@ -86,7 +86,15 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        badge="Free Site Check"
+        headline="Want us to check your website & Google listing?"
+        description="Skip the guesswork. We'll review your speed, mobile layout, and local search visibility and send you clear next steps."
+        ctaLabel="Book Free Audit"
+        ctaHref="/contact"
+        secondaryLabel="View Pricing"
+        secondaryHref="/pricing"
+      />
     </>
   );
 }

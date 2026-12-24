@@ -823,7 +823,15 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        badge={service.name}
+        headline={`Ready to start your ${service.name.toLowerCase()} project?`}
+        description={`Tell us what you sell and what you need. We'll send a clear scope and fixed quote for your ${service.name.toLowerCase()} build.`}
+        ctaLabel="Book Free Audit"
+        ctaHref={`/contact?service=${service.slug}`}
+        secondaryLabel="View Pricing"
+        secondaryHref="/pricing"
+      />
     </>
   );
 }

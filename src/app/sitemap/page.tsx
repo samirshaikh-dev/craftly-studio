@@ -127,7 +127,15 @@ export default function SitemapPage() {
         </div>
       </section>
 
-      <FinalCta />
+      <FinalCta
+        badge="Need Help Finding Something?"
+        headline="Looking for a specific service or quote?"
+        description="Send us a quick message with what you're trying to build and we'll point you in the right direction."
+        ctaLabel="Contact Us"
+        ctaHref="/contact"
+        secondaryLabel="Explore Services"
+        secondaryHref="/services"
+      />
     </>
   );
 }

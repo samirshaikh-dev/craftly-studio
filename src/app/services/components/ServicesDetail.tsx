@@ -379,41 +379,10 @@ export default function ServicesDetail() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={containerVariants}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
         >
-          {/* Text Content - LEFT on desktop */}
-          <motion.div variants={itemVariants} className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-strong">
-              Website redesign
-            </p>
-
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface leading-tight">
-              Is your website losing you enquiries?
-            </h2>
-
-            <p className="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-xl">
-              We rebuild it to load fast, work on phones and make contacting you easy.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact?service=website-redesign"
-                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group"
-              >
-                Get Free Audit
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/pricing"
-                className="text-sm font-bold text-accent-strong hover:underline"
-              >
-                View redesign pricing &rarr;
-              </Link>
-            </div>
-          </motion.div>
-
-          {/* Enhanced 2-Card Visual Comparison - RIGHT on desktop */}
-          <motion.div variants={itemVariants} className="lg:col-span-6">
+          {/* Enhanced 2-Card Visual Comparison - LEFT on desktop (alternating rhythm) */}
+          <motion.div variants={itemVariants} className="lg:col-span-6 order-2 lg:order-1">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Before Card */}
               <div className="rounded-2xl border border-outline bg-surface p-6 flex flex-col justify-between">
@@ -480,6 +449,54 @@ export default function ServicesDetail() {
                   </div>
                 </dl>
               </div>
+            </div>
+          </motion.div>
+
+          {/* Text Content - RIGHT on desktop */}
+          <motion.div variants={itemVariants} className="lg:col-span-6 space-y-6 order-1 lg:order-2">
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface">
+              Website Redesign
+            </h2>
+
+            <p className="text-xl font-medium text-accent-strong leading-snug">
+              Turn an outdated website into one that brings calls.
+            </p>
+
+            <p className="text-on-surface-variant leading-relaxed">
+              If your current site looks dated, loads slowly on mobile, or hides your contact details, visitors leave without calling. We rebuild it from the ground up while keeping your domain and Google rankings safe.
+            </p>
+
+            <div className="space-y-3">
+              <p className="font-bold text-on-surface text-sm uppercase tracking-wider">What Improves</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                {[
+                  "Clean, modern look on every phone",
+                  "Faster loading on mobile data",
+                  "Clear WhatsApp & call buttons",
+                  "Existing Google links preserved"
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-2 text-on-surface-variant text-sm">
+                    <CheckCircle className="w-4 h-4 text-[#10B981] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact?service=website-redesign"
+                className="inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-3.5 rounded-full font-bold transition-all shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group"
+              >
+                Get Free Audit
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="text-sm font-bold text-accent-strong hover:underline"
+              >
+                View redesign pricing &rarr;
+              </Link>
             </div>
           </motion.div>
         </motion.div>

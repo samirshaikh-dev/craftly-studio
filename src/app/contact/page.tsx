@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Lock, Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
+import FaqSection from "@/components/sections/FaqSection";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { contactPageSchema } from "@/lib/seo/schemas";
+import { contactPageSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { BUSINESS_INFO } from "@/lib/seo/constants";
 
@@ -44,10 +45,34 @@ const NEXT_STEPS = [
   },
 ];
 
+const CONTACT_FAQS: FaqItem[] = [
+  {
+    question: "What happens after I submit the form?",
+    answer:
+      "We review your current website or project goals, reply within 24 hours, and schedule a 15-minute call or WhatsApp chat before sending a fixed-scope quote within 48 hours.",
+  },
+  {
+    question: "Is the website audit really free?",
+    answer:
+      "Yes, 100% free with zero obligation. We'll point out what is slowing down your site or costing you enquiries so you can decide your next step.",
+  },
+  {
+    question: "Can we meet in person in Vapi GIDC?",
+    answer:
+      "Yes. Mention your location in the form and we can arrange an in-person meeting in Vapi GIDC, Daman, Silvassa, or Valsad.",
+  },
+  {
+    question: "Do I need a technical brief before contacting you?",
+    answer:
+      "Not at all. Just tell us what your business sells and what you want your website to do—we'll help structure the pages and scope.",
+  },
+];
+
 export default function ContactPage() {
   return (
     <>
       <JsonLd data={contactPageSchema()} />
+      <JsonLd data={faqSchema(CONTACT_FAQS)} />
       <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
           <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
@@ -158,6 +183,12 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        title="Before You Reach Out"
+        subtitle="Quick answers on our free website audit, response times, and in-person meetings."
+        faqs={CONTACT_FAQS}
+      />
     </>
   );
 }

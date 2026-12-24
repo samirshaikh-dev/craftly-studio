@@ -168,7 +168,7 @@ export default function HeroSection() {
                 href="/contact"
                 className="group w-full sm:w-auto text-center bg-accent hover:bg-accent/90 text-white px-8 py-4.5 rounded-full font-bold text-lg transition-all duration-200 shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#110f0e] cursor-pointer flex items-center justify-center gap-2"
               >
-                Book Free Audit
+                Get Free Audit
                 <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link 

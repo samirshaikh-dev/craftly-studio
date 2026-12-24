@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Rss } from "lucide-react";
+import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { blogSchema } from "@/lib/seo/schemas";
+import { blogSchema, faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import { BLOG_POSTS } from "@/lib/blog/posts";
 import BlogGrid, { type BlogPostSummary } from "./components/BlogGrid";
 
@@ -15,6 +16,24 @@ export const metadata: Metadata = buildMetadata({
     "Practical guides on website costs, Google Maps rankings, local SEO, and AI automation — written for businesses in Vapi and South Gujarat.",
   path: "/blog",
 });
+
+const BLOG_FAQS: FaqItem[] = [
+  {
+    question: "Who are these guides written for?",
+    answer:
+      "They are written for business owners, clinic managers, and manufacturers in Vapi and South Gujarat who want clear answers on website pricing, Google Maps visibility, and online enquiries without technical jargon.",
+  },
+  {
+    question: "Can you audit my current website based on these guides?",
+    answer:
+      "Yes. Request a free 15-minute audit and we will review your website speed, mobile usability, and Google Business Profile and send practical next steps.",
+  },
+  {
+    question: "Do you handle the SEO and Google Maps setup for us?",
+    answer:
+      "Yes. Every website we build includes foundational local SEO, and we also offer dedicated Google Maps and search optimization packages.",
+  },
+];
 
 export default function BlogPage() {
   const sortedPosts: BlogPostSummary[] = [...BLOG_POSTS]
@@ -36,6 +55,7 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd data={blogSchema()} />
+      <JsonLd data={faqSchema(BLOG_FAQS)} />
 
       {/* Compact Centred Hero */}
       <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
@@ -85,6 +105,12 @@ export default function BlogPage() {
           <BlogGrid posts={sortedPosts} />
         </div>
       </section>
+
+      <FaqSection
+        title="Guides & Audit FAQ"
+        subtitle="How we turn these guides into real improvements for your business."
+        faqs={BLOG_FAQS}
+      />
 
       <FinalCta
         badge="Free Site Check"

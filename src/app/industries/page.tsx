@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { industriesHubSchema } from "@/lib/seo/schemas";
+import { faqSchema, industriesHubSchema, type FaqItem } from "@/lib/seo/schemas";
 import { INDUSTRIES } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,10 +16,34 @@ export const metadata: Metadata = buildMetadata({
   path: "/industries",
 });
 
+const INDUSTRIES_HUB_FAQS: FaqItem[] = [
+  {
+    question: "Do you build websites for industries not listed here?",
+    answer:
+      "Yes. While we have dedicated pages for manufacturing, clinics, hospitality, real estate, education, CA firms, and interior designers, we build custom websites for any local or B2B business in Vapi, Daman, Silvassa, and Valsad.",
+  },
+  {
+    question: "How do you tailor a website for my specific industry?",
+    answer:
+      "We start by mapping how your buyers actually enquire—for example, B2B spec PDFs and RFQ forms for Vapi GIDC factories, or OPD timings and one-tap WhatsApp booking for clinics.",
+  },
+  {
+    question: "Can you integrate WhatsApp, catalogs, or booking forms?",
+    answer:
+      "Yes. Every industry build can include direct WhatsApp enquiry routing, downloadable product catalogs, appointment request forms, and Google Maps optimization.",
+  },
+  {
+    question: "How much does an industry-specific website cost?",
+    answer:
+      "A clean 5-page business website starts at ₹15,000, multi-page corporate or catalog sites start at ₹45,000, and custom portals start at ₹95,000+. You get a fixed quote before we start.",
+  },
+];
+
 export default function IndustriesPage() {
   return (
     <>
       <JsonLd data={industriesHubSchema(INDUSTRIES)} />
+      <JsonLd data={faqSchema(INDUSTRIES_HUB_FAQS)} />
 
       {/* Compact Centred Hero */}
       <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
@@ -112,6 +137,12 @@ export default function IndustriesPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        title="Industry Website FAQ"
+        subtitle="Common questions about tailored websites for businesses in Vapi & South Gujarat."
+        faqs={INDUSTRIES_HUB_FAQS}
+      />
 
       <FinalCta
         badge="Built for Your Sector"

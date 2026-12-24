@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import PortfolioSection from "@/components/sections/PortfolioSection";
+import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { faqSchema, type FaqItem } from "@/lib/seo/schemas";
 
 export const metadata: Metadata = buildMetadata({
   title: "Work & Concept Demos — Website Portfolio in Vapi",
@@ -21,9 +24,33 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
+const PORTFOLIO_FAQS: FaqItem[] = [
+  {
+    question: "Are these real client projects or concept demos?",
+    answer:
+      "The builds shown here are clearly labelled concept demos. We use them to show how we structure fast mobile pages, product catalogs, and WhatsApp enquiry flows without inventing fake client metrics.",
+  },
+  {
+    question: "Can you customize a layout for my business?",
+    answer:
+      "Yes. Every website we build is designed around your actual products, services, photos, and customer enquiry flow—never a copy-pasted template.",
+  },
+  {
+    question: "How long does it take to build a site like these demos?",
+    answer:
+      "A standard 5-page business website takes 1 to 2 weeks, and a multi-page catalog or clinic site takes 2 to 4 weeks from kickoff to launch.",
+  },
+  {
+    question: "Do I get to review the design before it goes live?",
+    answer:
+      "Always. You review the live preview link on your phone and desktop and approve every page before we connect your domain.",
+  },
+];
+
 export default function PortfolioPage() {
   return (
     <>
+      <JsonLd data={faqSchema(PORTFOLIO_FAQS)} />
       <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
@@ -76,6 +103,12 @@ export default function PortfolioPage() {
       </section>
 
       <PortfolioSection />
+
+      <FaqSection
+        title="Questions About Our Work"
+        subtitle="How our concept demos translate into a custom website for your business."
+        faqs={PORTFOLIO_FAQS}
+      />
 
       <FinalCta
         badge="Custom Build"

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
+import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 import JsonLd from "@/components/seo/JsonLd";
-import { personSchema } from "@/lib/seo/schemas";
+import { faqSchema, personSchema, type FaqItem } from "@/lib/seo/schemas";
 import { NEARBY_LOCATIONS } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
@@ -44,10 +45,34 @@ const PRINCIPLES = [
   },
 ];
 
+const ABOUT_FAQS: FaqItem[] = [
+  {
+    question: "Where is Craftly Studio located, and can we meet in person?",
+    answer:
+      "We are based in Vapi, Gujarat (396191) and regularly meet business owners in person across Vapi GIDC, Daman, Silvassa, and Valsad Monday to Saturday, 9 AM to 6 PM.",
+  },
+  {
+    question: "Who actually builds my website?",
+    answer:
+      "You work directly with the person designing and building your website—no middlemen or outsourced support queues.",
+  },
+  {
+    question: "Do I own my domain, hosting, and website code?",
+    answer:
+      "Yes, 100%. Your domain, hosting account, and source code are set up in your business name so you are never locked in.",
+  },
+  {
+    question: "How do we communicate during a project?",
+    answer:
+      "We keep things simple with WhatsApp updates, quick phone calls, and a live preview link you can check on your phone at every milestone.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
       <JsonLd data={personSchema()} />
+      <JsonLd data={faqSchema(ABOUT_FAQS)} />
 
       {/* Compact Centred Hero */}
       <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
@@ -203,6 +228,12 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        title="About Working With Us"
+        subtitle="Direct answers on where we work, who builds your site, and what you own."
+        faqs={ABOUT_FAQS}
+      />
 
       <FinalCta
         badge="Meet the Team in Vapi"

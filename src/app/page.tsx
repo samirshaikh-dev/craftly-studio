@@ -5,7 +5,6 @@ import ProblemStatement from "@/components/sections/ProblemStatement";
 import ServicesSection from "@/components/sections/ServicesSection";
 import IndustriesSection from "@/components/sections/IndustriesSection";
 import PortfolioSection from "@/components/sections/PortfolioSection";
-import TestimonialSection from "@/components/sections/TestimonialSection";
 import FinalCta from "@/components/sections/FinalCta";
 import FaqSection from "@/components/sections/FaqSection";
 import JsonLd from "@/components/seo/JsonLd";

@@ -36,9 +36,9 @@ export const metadata: Metadata = buildMetadata({
 
 const coreValues = [
   {
-    title: "Engineering Excellence",
+    title: "Built for Speed & Reliability",
     description:
-      "Every line of code we write serves a business purpose. We use modern frameworks like React, Next.js, and TypeScript not because they are trendy, but because they deliver measurably faster, more reliable, and more scalable digital products for our clients in Vapi and across Gujarat.",
+      "Every page we build serves a clear business purpose—loading fast on mobile data, staying secure, and making it effortless for local buyers in Vapi and South Gujarat to reach you.",
     icon: "01",
   },
   {
@@ -471,7 +471,7 @@ export default function MissionPage() {
       </section>
 
       {/* ─── Community Commitment ────────────────────────────── */}
-      <section className="py-24 bg-white">
+      <section className="py-14 md:py-20 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-display text-4xl font-bold mb-8 text-center">
@@ -520,26 +520,26 @@ export default function MissionPage() {
       </section>
 
       {/* ─── Future Goals ───────────────────────────────────── */}
-      <section className="py-24 bg-surface">
+      <section className="py-14 md:py-20 bg-surface border-y border-outline/60">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <h2 className="font-display text-4xl font-bold mb-4 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-on-surface mb-4 text-center">
             Where We&apos;re Headed
           </h2>
-          <p className="text-lg text-on-surface-variant text-center max-w-2xl mx-auto mb-16">
+          <p className="text-base md:text-lg text-on-surface-variant text-center max-w-2xl mx-auto mb-12">
             Our roadmap is built around one idea: delivering more value, more
-            innovation, and more measurable impact for every business we serve
+            clarity, and more measurable enquiries for every business we serve
             in Gujarat and across India.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {futureGoals.map((goal) => (
               <div
                 key={goal.title}
-                className="p-8 bg-white rounded-2xl border border-outline"
+                className="p-7 bg-[#fffdf9] rounded-2xl border border-outline shadow-[0_4px_20px_rgba(28,25,23,0.03)]"
               >
-                <h3 className="font-display text-xl font-bold mb-4">
+                <h3 className="font-display text-xl font-bold text-on-surface mb-3">
                   {goal.title}
                 </h3>
-                <p className="text-on-surface-variant leading-relaxed">
+                <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
                   {goal.description}
                 </p>
               </div>
@@ -548,66 +548,11 @@ export default function MissionPage() {
         </div>
       </section>
 
-      {/* ─── Conclusion & CTA ───────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-display text-4xl font-bold mb-8">
-              Ready to Partner With a Mission-Driven Web Development Agency in
-              Vapi?
-            </h2>
-            <p className="text-lg text-on-surface-variant leading-relaxed mb-4">
-              Craftly Studio is more than a web development company. We are a
-              team of engineers, designers, and strategists based in Vapi,
-              Gujarat, driven by a single mission: to build the digital
-              infrastructure that helps ambitious businesses across south Gujarat
-              — and India — thrive in the modern economy.
-            </p>
-            <p className="text-lg text-on-surface-variant leading-relaxed mb-12">
-              Whether you need a high-performance website, a custom web
-              application, a local SEO strategy, AI-powered business automation,
-              or a complete brand overhaul — our mission is to deliver digital
-              solutions that generate real, measurable business growth.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg shadow-accent/20 hover:shadow-accent/40 hover:-translate-y-0.5"
-              >
-                Start Your Project Today
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 border border-outline hover:border-accent/30 text-on-surface px-8 py-4 rounded-full font-bold text-lg transition-all hover:-translate-y-0.5"
-              >
-                Learn More About Us
-              </Link>
-            </div>
-            <p className="mt-8 text-sm text-on-surface-variant">
-              Serving businesses in{" "}
-              <span className="font-semibold">Vapi</span>,{" "}
-              <span className="font-semibold">Daman</span>,{" "}
-              <span className="font-semibold">Silvassa</span>,{" "}
-              <span className="font-semibold">Valsad</span>,{" "}
-              <span className="font-semibold">Umbergaon</span>,{" "}
-              <span className="font-semibold">Pardi</span>,{" "}
-              <span className="font-semibold">Bhilad</span>,{" "}
-              <span className="font-semibold">
-                Dadra and Nagar Haveli
-              </span>
-              , <span className="font-semibold">Navsari</span>, and{" "}
-              <span className="font-semibold">Surat</span> — and businesses
-              across Gujarat and India.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <FinalCta
         badge="Work With Us"
         headline="Ready for a faster, more trustworthy website?"
         description="Replace slow templates with a clean, mobile-friendly site built to turn local visitors into enquiries."
-        ctaLabel="Book Free Audit"
+        ctaLabel="Get Free Audit"
         ctaHref="/contact"
         secondaryLabel="About Craftly Studio"
         secondaryHref="/about"

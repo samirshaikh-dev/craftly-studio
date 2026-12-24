@@ -39,15 +39,34 @@ export default function AdminInquiriesPage() {
     }
   }, [showNotification]);
 
-  useEffect(() => {
-    fetchLeads();
-  }, [fetchLeads]);
+  const openLead = useCallback((lead: LeadRecord) => {
+    setSelectedLead(lead);
+    setAdminNotes(lead.notes || "");
+  }, []);
 
   useEffect(() => {
-    if (selectedLead) {
-      setAdminNotes(selectedLead.notes || "");
-    }
-  }, [selectedLead]);
+    let active = true;
+    fetch("/api/admin/inquiries")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load inquiries from API");
+        return res.json();
+      })
+      .then((data) => {
+        if (active && data.leads) {
+          setLeads(data.leads);
+        }
+      })
+      .catch((err) => {
+        console.error("Error fetching leads:", err);
+        if (active) showNotification("Could not load inquiries. Check connection.", "error");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [showNotification]);
 
   // Handle status update
   const handleStatusChange = async (id: string, newStatus: LeadRecord["status"]) => {
@@ -338,7 +357,7 @@ export default function AdminInquiriesPage() {
                   <tr
                     key={lead.id}
                     className="hover:bg-white/80 transition-colors group cursor-pointer"
-                    onClick={() => setSelectedLead(lead)}
+                    onClick={() => openLead(lead)}
                   >
                     {/* Client & Company */}
                     <td className="px-6 py-4">
@@ -419,7 +438,7 @@ export default function AdminInquiriesPage() {
                     >
                       <div className="flex items-center justify-end gap-2">
                         <button
-                          onClick={() => setSelectedLead(lead)}
+                          onClick={() => openLead(lead)}
                           title="View Full Details"
                           className="p-1.5 rounded-lg text-on-surface-variant hover:text-accent hover:bg-accent/10 transition-colors"
                         >

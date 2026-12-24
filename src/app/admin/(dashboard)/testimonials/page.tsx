@@ -112,8 +112,28 @@ export default function AdminTestimonialsPage() {
   }, [showNotification]);
 
   useEffect(() => {
-    fetchTestimonials();
-  }, [fetchTestimonials]);
+    let active = true;
+    fetch("/api/admin/testimonials")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch testimonials");
+        return res.json();
+      })
+      .then((data) => {
+        if (active && data.testimonials) {
+          setTestimonials(data.testimonials);
+        }
+      })
+      .catch((err) => {
+        console.error("Error loading testimonials:", err);
+        if (active) showNotification("Could not load testimonials. Check connection.", "error");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [showNotification]);
 
   // Handle Create or Update submission from modal
   const handleModalSubmit = async (data: TestimonialFormData) => {

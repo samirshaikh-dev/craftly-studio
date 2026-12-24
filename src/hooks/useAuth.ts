@@ -1,26 +1,35 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
+
+function subscribeAuth(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+
+function getAuthSnapshot(): boolean {
+  return localStorage.getItem("craftly_admin_auth") === "true";
+}
+
+function getServerAuthSnapshot(): boolean {
+  return false;
+}
 
 export function useAuth() {
-  const [user, setUser] = useState<{ email: string } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const isAdmin = useSyncExternalStore(
+    subscribeAuth,
+    getAuthSnapshot,
+    getServerAuthSnapshot
+  );
 
-  useEffect(() => {
-    const isAdmin = localStorage.getItem("craftly_admin_auth");
-    if (isAdmin === "true") {
-      setUser({ email: process.env.NEXT_PUBLIC_ADMIN_EMAIL || "Admin User" });
-    } else {
-      setUser(null);
-    }
-    setLoading(false);
-  }, []);
+  const user = isAdmin
+    ? { email: process.env.NEXT_PUBLIC_ADMIN_EMAIL || "Admin User" }
+    : null;
 
   const signOut = async () => {
     localStorage.removeItem("craftly_admin_auth");
-    setUser(null);
     window.location.href = "/admin/login";
   };
 
-  return { user, loading, signOut };
+  return { user, loading: false, signOut };
 }

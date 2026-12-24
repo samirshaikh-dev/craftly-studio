@@ -79,7 +79,7 @@ export default function Footer() {
                 {BUSINESS_INFO.phone && (
                   <>
                     <a
-                      href={`tel:${BUSINESS_INFO.phone}`}
+                      href={`tel:${BUSINESS_INFO.phone.replace(/\s/g, "")}`}
                       className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
                     >
                       {BUSINESS_INFO.phone}

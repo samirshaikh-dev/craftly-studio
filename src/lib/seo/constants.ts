@@ -12,7 +12,7 @@ export const BUSINESS_INFO = {
   shortDescription:
     "We design and develop custom websites that help businesses build trust, attract customers, and grow online.",
   email: "craftly.studio.vapi@gmail.com",
-  phone: "" as string,
+  phone: "+91 83209 27182" as string,
   foundingYear: 2024,
   address: {
     streetAddress: "Vapi",

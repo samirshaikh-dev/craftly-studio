@@ -538,19 +538,19 @@ export default async function ServicePage({ params }: PageProps) {
             <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-7 max-w-2xl mx-auto">
               {service.shortDescription}
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Link
                 href={`/contact?service=${service.slug}`}
-                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Book Free Audit
+                Get Free Audit
                 <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                View Concept Demos
+                View Selected Work
               </Link>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
@@ -608,7 +608,7 @@ export default async function ServicePage({ params }: PageProps) {
                   </div>
                   <div className="pb-3 border-b border-outline/70">
                     <dt className="text-on-surface-variant font-medium">Ownership</dt>
-                    <dd className="text-on-surface font-semibold mt-0.5">100% domain, hosting &amp; code in your name</dd>
+                    <dd className="text-on-surface font-semibold mt-0.5">100% website name, hosting &amp; project files in your name</dd>
                   </div>
                   <div>
                     <dt className="text-on-surface-variant font-medium">Included</dt>
@@ -646,9 +646,9 @@ export default async function ServicePage({ params }: PageProps) {
               {content.features.map((feature, index) => (
                 <div
                   key={feature.title}
-                  className="p-6 md:p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors"
+                  className="p-6 md:p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.06)] transition-all duration-200"
                 >
-                  <span className="text-xs font-bold font-mono text-accent-strong block mb-2">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold mb-4">
                     0{index + 1}
                   </span>
                   <h3 className="font-display text-xl font-bold text-on-surface mb-2.5">
@@ -827,7 +827,7 @@ export default async function ServicePage({ params }: PageProps) {
         badge={service.name}
         headline={`Ready to start your ${service.name.toLowerCase()} project?`}
         description={`Tell us what you sell and what you need. We'll send a clear scope and fixed quote for your ${service.name.toLowerCase()} build.`}
-        ctaLabel="Book Free Audit"
+        ctaLabel="Get Free Audit"
         ctaHref={`/contact?service=${service.slug}`}
         secondaryLabel="View Pricing"
         secondaryHref="/pricing"

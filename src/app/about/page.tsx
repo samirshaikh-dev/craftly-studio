@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, HeartHandshake, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -31,17 +31,41 @@ const PRINCIPLES = [
   {
     title: "Local & Easy to Reach",
     description:
-      "Based in Vapi. You speak directly with the person building your website—in person across Vapi GIDC, Daman, or Silvassa, or on WhatsApp.",
+      "Based right here in Vapi. You speak directly with the person building your website—in person across Vapi GIDC, Daman, or Silvassa, or on WhatsApp.",
+    icon: HeartHandshake,
   },
   {
     title: "Built for Phones & Speed",
     description:
-      "Most local buyers check your website on a phone. We build fast, uncluttered pages where calling or messaging you takes one tap.",
+      "Most local buyers check your website on a phone. We build fast, uncluttered pages where calling or messaging you takes just one tap.",
+    icon: Sparkles,
   },
   {
     title: "Clear Scope & Full Ownership",
     description:
-      "You get a fixed quote before we start, review the live preview before launch, and own 100% of your domain, hosting, and code.",
+      "You get a fixed quote before we start, review the live preview before launch, and own 100% of your website name, hosting account, and files.",
+    icon: ShieldCheck,
+  },
+];
+
+const JOURNEY_STEPS = [
+  {
+    step: "01",
+    title: "Free 48-Hour Audit",
+    description:
+      "Share your current site or idea. Within 48 hours, we send clear, practical next steps and a fixed quote—no pressure.",
+  },
+  {
+    step: "02",
+    title: "Preview Before You Finalize",
+    description:
+      "Pay 40% to start, then test a private live preview on your phone. You approve the design before the next milestone.",
+  },
+  {
+    step: "03",
+    title: "Launch & Ongoing Care",
+    description:
+      "Final 20% is due only when your site goes live. Everything stays in your name, with 30–60 days of free post-launch help.",
   },
 ];
 
@@ -57,9 +81,9 @@ const ABOUT_FAQS: FaqItem[] = [
       "You work directly with the person designing and building your website—no middlemen or outsourced support queues.",
   },
   {
-    question: "Do I own my domain, hosting, and website code?",
+    question: "Do I own my domain, hosting, and website?",
     answer:
-      "Yes, 100%. Your domain, hosting account, and source code are set up in your business name so you are never locked in.",
+      "Yes, 100%. Your website name, hosting account, and all project files are set up in your business name so you are never locked in.",
   },
   {
     question: "How do we communicate during a project?",
@@ -93,19 +117,19 @@ export default function AboutPage() {
             <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-7 max-w-2xl mx-auto">
               We help manufacturers, clinics, and local businesses in Vapi, Daman, and Silvassa turn slow sites into fast ones that bring calls.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Book Free Audit
+                Get Free Audit
                 <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                View Concept Demos
+                View Selected Work
               </Link>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
@@ -175,22 +199,49 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRINCIPLES.map((item, index) => (
-              <div
-                key={item.title}
-                className="p-7 bg-[#fffdf9] rounded-2xl border border-outline shadow-[0_4px_20px_rgba(28,25,23,0.03)]"
-              >
-                <span className="text-xs font-bold font-mono text-accent-strong block mb-2">
-                  0{index + 1}
-                </span>
-                <h3 className="font-display text-xl font-bold text-on-surface mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+            {PRINCIPLES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/35 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.06)] transition-all duration-200"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-accent-soft text-accent-strong flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-on-surface mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Win-Feel Next-Step Clarity */}
+          <div className="mt-10 rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 shadow-[0_4px_20px_rgba(28,25,23,0.03)]">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-5">
+              What Happens After You Reach Out
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {JOURNEY_STEPS.map((item) => (
+                <div key={item.step} className="flex items-start gap-3.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold shrink-0">
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-on-surface mb-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -198,10 +249,12 @@ export default function AboutPage() {
       {/* Service Area Strip */}
       <section className="py-12 md:py-14 bg-bg-primary">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_4px_20px_rgba(28,25,23,0.03)]">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent-strong mb-2">
-                <MapPin className="w-4 h-4" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent-strong mb-2">
+                <span className="w-7 h-7 rounded-lg bg-accent-soft flex items-center justify-center">
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                </span>
                 Areas We Serve In Person
               </div>
               <p className="text-sm md:text-base text-on-surface-variant">
@@ -211,7 +264,7 @@ export default function AboutPage() {
                 {NEARBY_LOCATIONS.slice(0, 6).map((loc) => (
                   <span
                     key={loc}
-                    className="px-3 py-1 rounded-full bg-surface border border-outline text-xs font-semibold text-on-surface"
+                    className="px-3.5 py-1.5 rounded-full bg-surface border border-outline text-xs font-semibold text-on-surface"
                   >
                     {loc}
                   </span>
@@ -220,9 +273,9 @@ export default function AboutPage() {
             </div>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base transition-all shrink-0 self-start md:self-center"
+              className="group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base transition-all duration-200 shadow-sm shadow-accent/20 shrink-0 self-start md:self-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
-              Meet or Get Free Audit
+              Get Free Audit
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -239,11 +292,11 @@ export default function AboutPage() {
         badge="Meet the Team in Vapi"
         headline="Prefer to talk in person before starting?"
         description="We meet business owners across Vapi GIDC, Daman, and Silvassa Monday to Saturday — or we can review your site over a quick call."
-        ctaLabel="Schedule a Quick Call"
-        ctaHref="/contact?type=consultation"
+        ctaLabel="Get Free Audit"
+        ctaHref="/contact"
         secondaryLabel="Explore Services"
         secondaryHref="/services"
-        trustItems={["Based in Vapi, Gujarat", "Mon–Sat 9 AM – 6 PM", "Direct Founder Access"]}
+        trustItems={["Based in Vapi, Gujarat", "Mon–Sat 9 AM – 6 PM", "Direct Team Access"]}
       />
     </>
   );

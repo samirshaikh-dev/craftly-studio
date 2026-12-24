@@ -5,7 +5,7 @@ import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { faqSchema, type FaqItem } from "@/lib/seo/schemas";
+import { faqSchema, pricingOfferCatalogSchema, type FaqItem } from "@/lib/seo/schemas";
 import PricingCards, { type PricingPlan } from "./components/PricingCards";
 import PlanComparison from "./components/PlanComparison";
 
@@ -117,6 +117,29 @@ const PRICING_FAQS: FaqItem[] = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd
+        data={pricingOfferCatalogSchema([
+          {
+            name: "Starter Website",
+            description:
+              "Ideal for clinics, consultants, and local businesses launching a clean, trustworthy website.",
+            priceInr: 15000,
+          },
+          {
+            name: "Growth & Business Hub",
+            description:
+              "Built for Vapi GIDC manufacturers, multi-service clinics, and growing regional brands.",
+            priceInr: 45000,
+          },
+          {
+            name: "E-Commerce & Custom App",
+            description:
+              "Online stores, B2B wholesale portals, custom CRMs, and automated business workflows.",
+            priceInr: 95000,
+            isStartingFrom: true,
+          },
+        ])}
+      />
       <JsonLd data={faqSchema(PRICING_FAQS)} />
 
       {/* Compact Centred Hero */}

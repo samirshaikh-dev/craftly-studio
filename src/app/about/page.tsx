@@ -7,7 +7,7 @@ import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
 import JsonLd from "@/components/seo/JsonLd";
-import { faqSchema, personSchema, type FaqItem } from "@/lib/seo/schemas";
+import { aboutPageSchema, faqSchema, personSchema, type FaqItem } from "@/lib/seo/schemas";
 import { NEARBY_LOCATIONS } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
@@ -95,6 +95,7 @@ const ABOUT_FAQS: FaqItem[] = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPageSchema()} />
       <JsonLd data={personSchema()} />
       <JsonLd data={faqSchema(ABOUT_FAQS)} />
 

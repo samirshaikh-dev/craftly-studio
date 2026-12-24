@@ -1,5 +1,12 @@
 import { BLOG_POSTS } from "@/lib/blog/posts";
-import { BUSINESS_INFO, SITE_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/seo/constants";
+import {
+  BUSINESS_INFO,
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_RELEASE_DATE,
+  SITE_OG_IMAGE,
+} from "@/lib/seo/constants";
 
 export async function GET(): Promise<Response> {
   const sortedPosts = [...BLOG_POSTS].sort(
@@ -13,7 +20,7 @@ export async function GET(): Promise<Response> {
 
   const lastBuildDate = latestTimestamp
     ? new Date(latestTimestamp).toUTCString()
-    : new Date("2026-12-23T00:00:00Z").toUTCString();
+    : new Date(SITE_RELEASE_DATE).toUTCString();
 
   const feedItems = sortedPosts.map((post) => {
     const postUrl = `${SITE_URL}/blog/${post.slug}`;
@@ -40,6 +47,11 @@ export async function GET(): Promise<Response> {
     <language>en-IN</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>${SITE_OG_IMAGE}</url>
+      <title>${SITE_NAME} Blog</title>
+      <link>${SITE_URL}</link>
+    </image>
     ${feedItems}
   </channel>
 </rss>`.trim();

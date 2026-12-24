@@ -1,4 +1,33 @@
-import { SITE_URL, SITE_NAME, BUSINESS_INFO, NEARBY_LOCATIONS } from "./constants";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_OG_IMAGE,
+  BUSINESS_INFO,
+  NEARBY_LOCATIONS,
+  SERVICE_TYPE_MAP,
+  AGENCY_KNOWS_ABOUT,
+  SERVICES,
+} from "./constants";
+
+const ORGANIZATION_LOGO = {
+  "@type": "ImageObject",
+  "@id": `${SITE_URL}/#logo`,
+  url: SITE_OG_IMAGE,
+  contentUrl: SITE_OG_IMAGE,
+  width: 1200,
+  height: 630,
+  caption: `${SITE_NAME} — Web Development & Digital Solutions in Vapi, Gujarat`,
+};
+
+const AREA_SERVED_PLACES = NEARBY_LOCATIONS.map((location) => ({
+  "@type": "City",
+  name: location,
+  containedInPlace: {
+    "@type": "Country",
+    name: "India",
+  },
+}));
 
 // ─── Organization Schema ─────────────────────────────────────────────────────
 
@@ -10,12 +39,24 @@ export function organizationSchema() {
     name: BUSINESS_INFO.name,
     legalName: BUSINESS_INFO.legalName,
     url: SITE_URL,
-    logo: `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
-    image: `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
+    slogan: SITE_TAGLINE,
+    logo: ORGANIZATION_LOGO,
+    image: ORGANIZATION_LOGO,
     description: BUSINESS_INFO.description,
     email: BUSINESS_INFO.email,
     ...(BUSINESS_INFO.phone ? { telephone: BUSINESS_INFO.phone } : {}),
     foundingDate: `${BUSINESS_INFO.foundingYear}`,
+    foundingLocation: {
+      "@type": "Place",
+      name: "Vapi, Gujarat, India",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: BUSINESS_INFO.address.addressLocality,
+        addressRegion: BUSINESS_INFO.address.addressRegion,
+        postalCode: BUSINESS_INFO.address.postalCode,
+        addressCountry: BUSINESS_INFO.address.addressCountry,
+      },
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS_INFO.address.streetAddress,
@@ -24,12 +65,15 @@ export function organizationSchema() {
       postalCode: BUSINESS_INFO.address.postalCode,
       addressCountry: BUSINESS_INFO.address.addressCountry,
     },
+    areaServed: AREA_SERVED_PLACES,
+    knowsAbout: [...AGENCY_KNOWS_ABOUT],
     sameAs: Object.values(BUSINESS_INFO.socialLinks),
     contactPoint: {
       "@type": "ContactPoint",
       ...(BUSINESS_INFO.phone ? { telephone: BUSINESS_INFO.phone } : {}),
       contactType: "customer service",
       email: BUSINESS_INFO.email,
+      areaServed: "IN",
       availableLanguage: ["English", "Hindi", "Gujarati"],
     },
   };
@@ -44,12 +88,15 @@ export function localBusinessSchema() {
     "@id": `${SITE_URL}/#localbusiness`,
     name: BUSINESS_INFO.name,
     url: SITE_URL,
-    image: `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
-    logo: `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
+    image: ORGANIZATION_LOGO,
+    logo: ORGANIZATION_LOGO,
     description: BUSINESS_INFO.description,
     email: BUSINESS_INFO.email,
     ...(BUSINESS_INFO.phone ? { telephone: BUSINESS_INFO.phone } : {}),
     priceRange: BUSINESS_INFO.priceRange,
+    parentOrganization: {
+      "@id": `${SITE_URL}/#organization`,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS_INFO.address.streetAddress,
@@ -69,25 +116,21 @@ export function localBusinessSchema() {
       opens: "09:00",
       closes: "18:00",
     },
-    areaServed: NEARBY_LOCATIONS.map((location) => ({
-      "@type": "City",
-      name: location,
-    })),
+    areaServed: AREA_SERVED_PLACES,
+    knowsAbout: [...AGENCY_KNOWS_ABOUT],
     sameAs: Object.values(BUSINESS_INFO.socialLinks),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Web Development Services",
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Web Applications" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO Services" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Solutions" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business Automation" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Branding & UI/UX Design" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing Pages" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Software Development" } },
-      ],
+      name: "Web Development & Digital Solutions",
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          "@id": `${SITE_URL}/services/${service.slug}/#service`,
+          name: service.name,
+          url: `${SITE_URL}/services/${service.slug}`,
+        },
+      })),
     },
   };
 }
@@ -100,7 +143,9 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
+    alternateName: "Craftly Studio Vapi",
     url: SITE_URL,
+    inLanguage: "en-IN",
     description: BUSINESS_INFO.shortDescription,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
@@ -115,12 +160,18 @@ interface ServiceSchemaInput {
   description: string;
   slug?: string;
   path?: string;
+  serviceType?: string;
 }
 
 export function serviceSchema(service: ServiceSchemaInput) {
   const url = service.path
     ? `${SITE_URL}${service.path.startsWith("/") ? service.path : `/${service.path}`}`
     : `${SITE_URL}/services/${service.slug || ""}`;
+
+  const resolvedServiceType =
+    service.serviceType ||
+    (service.slug && SERVICE_TYPE_MAP[service.slug]) ||
+    "Web Development & Digital Solutions";
 
   return {
     "@context": "https://schema.org",
@@ -132,19 +183,13 @@ export function serviceSchema(service: ServiceSchemaInput) {
     provider: {
       "@id": `${SITE_URL}/#organization`,
     },
-    areaServed: {
-      "@type": "City",
-      name: "Vapi",
-      containedInPlace: {
-        "@type": "State",
-        name: "Gujarat",
-        containedInPlace: {
-          "@type": "Country",
-          name: "India",
-        },
-      },
+    areaServed: AREA_SERVED_PLACES,
+    serviceType: resolvedServiceType,
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${SITE_URL}/contact`,
+      availableLanguage: ["English", "Hindi", "Gujarati"],
     },
-    serviceType: "Web Development",
   };
 }
 
@@ -209,6 +254,7 @@ export function articleSchema(article: ArticleSchemaInput) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${url}/#article`,
     headline: article.title,
     description: article.description,
     url,
@@ -216,8 +262,18 @@ export function articleSchema(article: ArticleSchemaInput) {
       "@type": "WebPage",
       "@id": url,
     },
+    isPartOf: {
+      "@id": `${SITE_URL}/blog/#blog`,
+    },
     inLanguage: "en-IN",
-    image: article.image || `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
+    image: article.image
+      ? {
+          "@type": "ImageObject",
+          url: article.image,
+          width: 1200,
+          height: 630,
+        }
+      : ORGANIZATION_LOGO,
     datePublished: article.datePublished,
     dateModified: article.dateModified,
     ...(article.category ? { articleSection: article.category } : {}),
@@ -225,6 +281,10 @@ export function articleSchema(article: ArticleSchemaInput) {
       ? { about: { "@id": `${SITE_URL}/services/${article.serviceSlug}/#service` } }
       : {}),
     ...(article.tags?.length ? { keywords: article.tags.join(", ") } : {}),
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "article section h2", "article section p:first-of-type"],
+    },
     author: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -317,8 +377,79 @@ export function personSchema(person?: PersonSchemaInput) {
       "@id": `${SITE_URL}/#organization`,
     },
     url: person?.url || `${SITE_URL}/about`,
-    image: person?.image || `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`,
+    image: person?.image || SITE_OG_IMAGE,
     sameAs: Object.values(BUSINESS_INFO.socialLinks),
+  };
+}
+
+// ─── AboutPage Schema ────────────────────────────────────────────────────────
+
+export function aboutPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${SITE_URL}/about/#aboutpage`,
+    name: `About ${SITE_NAME}`,
+    url: `${SITE_URL}/about`,
+    description: BUSINESS_INFO.description,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+    about: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+// ─── Pricing OfferCatalog Schema ─────────────────────────────────────────────
+
+export interface PricingOfferInput {
+  name: string;
+  description: string;
+  priceInr: number;
+  isStartingFrom?: boolean;
+}
+
+export function pricingOfferCatalogSchema(offers: PricingOfferInput[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/pricing/#pricingpage`,
+    name: `Website Development & Software Pricing — ${SITE_NAME}`,
+    url: `${SITE_URL}/pricing`,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+    mainEntity: {
+      "@type": "OfferCatalog",
+      name: `${SITE_NAME} Packages & Pricing`,
+      itemListElement: offers.map((offer) => ({
+        "@type": "Offer",
+        name: offer.name,
+        description: offer.description,
+        url: `${SITE_URL}/pricing`,
+        availability: "https://schema.org/InStock",
+        seller: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        priceSpecification: offer.isStartingFrom
+          ? {
+              "@type": "PriceSpecification",
+              minPrice: offer.priceInr,
+              priceCurrency: "INR",
+            }
+          : {
+              "@type": "PriceSpecification",
+              price: offer.priceInr,
+              priceCurrency: "INR",
+            },
+      })),
+    },
   };
 }
 

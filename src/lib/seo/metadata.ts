@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL, SITE_NAME } from "./constants";
+import { SITE_URL, SITE_NAME, SITE_OG_IMAGE } from "./constants";
 
 interface ArticleOpenGraphOptions {
   publishedTime: string;
@@ -21,7 +21,7 @@ interface BuildMetadataOptions {
 
 /**
  * Builds a consistent Metadata object for any page.
- * Uses the Next.js Metadata API format.
+ * Uses the Next.js Metadata API format with full Google & AI snippet controls.
  */
 export function buildMetadata({
   title,
@@ -33,7 +33,7 @@ export function buildMetadata({
   article,
 }: BuildMetadataOptions): Metadata {
   const url = `${SITE_URL}${path}`;
-  const image = ogImage || `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`;
+  const image = ogImage || SITE_OG_IMAGE;
 
   const openGraph: Metadata["openGraph"] =
     type === "article" && article
@@ -79,6 +79,13 @@ export function buildMetadata({
     description,
     alternates: {
       canonical: url,
+      languages: {
+        "en-IN": url,
+        "x-default": url,
+      },
+      types: {
+        "application/rss+xml": `${SITE_URL}/feed.xml`,
+      },
     },
     openGraph,
     twitter: {
@@ -88,7 +95,25 @@ export function buildMetadata({
       images: [image],
     },
     robots: noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+      ? {
+          index: false,
+          follow: false,
+          googleBot: {
+            index: false,
+            follow: false,
+            noimageindex: true,
+          },
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   };
 }

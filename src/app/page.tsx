@@ -17,6 +17,13 @@ export const metadata: Metadata = {
     "Craftly Studio is a website development & software company in Vapi, Gujarat. Custom websites, e-commerce, SEO company services & AI solutions for manufacturing, healthcare & local businesses.",
   alternates: {
     canonical: SITE_URL,
+    languages: {
+      "en-IN": SITE_URL,
+      "x-default": SITE_URL,
+    },
+    types: {
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
+    },
   },
 };
 

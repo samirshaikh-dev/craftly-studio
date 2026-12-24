@@ -15,6 +15,7 @@ This file serves as the official machine-readable manifest and reference directo
 - **Geographic Coordinates**: Latitude 20.3714° N, Longitude 72.9005° E
 - **Primary Website**: https://craftly-studio.vercel.app
 - **Official Contact Email**: craftly.studio.vapi@gmail.com
+- **Official Phone / WhatsApp**: +91 83209 27182
 - **Operating Hours**: Monday through Saturday, 09:00 AM – 06:00 PM IST (Closed Sundays)
 - **Pricing Framework**: Value-based transparent pricing, typically ranged at "$$" (SMB & enterprise tiering)
 - **Social Profiles**:
@@ -22,6 +23,8 @@ This file serves as the official machine-readable manifest and reference directo
   - Instagram: https://instagram.com/craftlystudio
   - Twitter / X: https://twitter.com/craftlystudio
   - Facebook: https://facebook.com/craftlystudio
+  - YouTube: https://youtube.com/@craftlystudio
+  - Reddit: https://reddit.com/user/craftlystudio
 - **Primary Mission**: Eliminating slow, vulnerable, generic template websites and replacing them with hand-crafted, high-converting digital platforms engineered on modern full-stack web technologies.
 
 ---
@@ -48,6 +51,7 @@ This file serves as the official machine-readable manifest and reference directo
 - [Pricing](https://craftly-studio.vercel.app/pricing): Transparent pricing tiers, investment plans, and delivery timelines for custom web development.
 - [Work & Concept Demos](https://craftly-studio.vercel.app/portfolio): Concept demos illustrating how we structure fast, mobile-first websites and enquiry flows for local industries.
 - [Blog](https://craftly-studio.vercel.app/blog): In-depth technical guides on local SEO, website development costs, and AI automation.
+- [FAQ](https://craftly-studio.vercel.app/faq): Direct answers on website pricing, timelines, 40/40/20 milestones, domain ownership, SEO, and local meetings in Vapi.
 - [Contact](https://craftly-studio.vercel.app/contact): Consultation request form, inquiries, project scoping, and contact channels.
 
 ---
@@ -94,15 +98,15 @@ This file serves as the official machine-readable manifest and reference directo
 
 ## Articles & Technical Knowledge Base
 
-- [Best SEO Company in Vapi: How We Rank Local Businesses](https://craftly-studio.vercel.app/blog/best-seo-company-in-vapi): Explains local pack ranking mechanics, NAP consistency, and why generic SEO fails in South Gujarat.
-- [Website Development Cost in Vapi: Complete 2026 Price Guide](https://craftly-studio.vercel.app/blog/website-development-cost-in-vapi): Transparent pricing breakdown comparing template site risks against custom Next.js engineering ROI.
-- [Why Vapi Businesses Need Custom Websites, Not WordPress Templates](https://craftly-studio.vercel.app/blog/why-vapi-businesses-need-custom-websites): Technical analysis of load times, database bloat, plugin vulnerabilities, and conversion rate impact.
-- [Custom Software Development for Vapi GIDC Manufacturers](https://craftly-studio.vercel.app/blog/custom-software-development-for-manufacturing-in-vapi): How local factories digitize inventory, production lines, and dispatch workflows.
-- [How to Choose the Best Web Development Company in Vapi](https://craftly-studio.vercel.app/blog/how-to-choose-web-development-company-in-vapi): 7-point evaluation scorecard for evaluating agency credibility, tech stacks, and post-launch maintenance.
-- [Local SEO for Vapi Businesses: Complete Guide to Google Maps Rankings](https://craftly-studio.vercel.app/blog/local-seo-guide-for-vapi-businesses): Tactical walkthrough on Google Business Profile verification, review acquisition, and map pack dominance.
-- [AI Chatbots and Automation for Small Businesses in Gujarat](https://craftly-studio.vercel.app/blog/ai-chatbots-and-automation-for-small-business): How SMEs automate customer support and qualify inquiries without hiring 24/7 night-shift teams.
-- [E-Commerce Website Development in Vapi: Step-by-Step Guide](https://craftly-studio.vercel.app/blog/ecommerce-website-development-vapi-guide): Integrating Indian payment gateways, shipping aggregators (Shiprocket), and optimizing mobile checkout.
-- [Branding and UI/UX Design: Why It Matters for Vapi Companies](https://craftly-studio.vercel.app/blog/branding-and-ui-ux-design-matters-for-business): The psychological role of visual trust, typography, and clear customer journeys in driving B2B sales.
+- [How Local Businesses in Vapi Rank on Google](https://craftly-studio.vercel.app/blog/best-seo-company-in-vapi): What actually moves the needle on Google Search and Maps in Vapi, Daman, and Valsad.
+- [Branding for Manufacturers in Vapi](https://craftly-studio.vercel.app/blog/top-branding-services-in-vapi-for-manufacturers): How a clear brand identity, catalog, and website help GIDC factories win bigger buyers.
+- [Custom Software for Vapi GIDC Teams](https://craftly-studio.vercel.app/blog/software-company-in-vapi): When off-the-shelf tools fall short and how custom portals simplify daily operations.
+- [Why Custom Websites Beat Templates in Vapi](https://craftly-studio.vercel.app/blog/website-development-company-in-vapi): Why fast, tailored websites bring more phone calls and enquiries than slow templates.
+- [How to Launch an Online Store in Vapi](https://craftly-studio.vercel.app/blog/ecommerce-development-company-in-vapi): What you need to sell online: payments, stock and getting found on Google.
+- [Custom Web Apps Built Around Your Workflow](https://craftly-studio.vercel.app/blog/custom-web-application-development-in-vapi): How dashboards, booking tools, and client portals save hours for growing Gujarat teams.
+- [How AI Chatbots Save Time in Vapi](https://craftly-studio.vercel.app/blog/ai-solutions-in-vapi): Practical ways WhatsApp and website chat assistants answer questions and capture leads.
+- [How a Custom CRM Saves Hours Every Week](https://craftly-studio.vercel.app/blog/business-automation-crm-vapi): Stop tracking enquiries in spreadsheets—follow up faster with simple lead automation.
+- [Landing Pages That Convert in Vapi](https://craftly-studio.vercel.app/blog/landing-page-design-in-vapi): What makes visitors click Call or WhatsApp when they land on your page from Google or ads.
 
 ---
 
@@ -110,8 +114,12 @@ This file serves as the official machine-readable manifest and reference directo
 
 - [llms-full.txt](https://craftly-studio.vercel.app/llms-full.txt): Complete, unabridged knowledge base containing all service specifications, industry data, engagement lifecycle, and direct AEO answers.
 - [services.md](https://craftly-studio.vercel.app/services.md): Plain markdown documentation of all Craftly Studio services for LLM ingestion.
-- [pricing.md](https://craftly-studio.vercel.app/pricing.md): Plain markdown breakdown of investment plans and project tiers.
-- [about.md](https://craftly-studio.vercel.app/about.md): Plain markdown overview of agency background and credentials.
+- [industries.md](https://craftly-studio.vercel.app/industries.md): Plain markdown directory of all 8 industries served across Vapi and South Gujarat.
+- [pricing.md](https://craftly-studio.vercel.app/pricing.md): Plain markdown breakdown of investment plans, milestones, and project tiers.
+- [about.md](https://craftly-studio.vercel.app/about.md): Plain markdown overview of agency background, onboarding, and credentials.
+- [faq.md](https://craftly-studio.vercel.app/faq.md): Plain markdown FAQ corpus with direct AEO answers on pricing, timelines, ownership, and SEO.
+- [blog.md](https://craftly-studio.vercel.app/blog.md): Plain markdown index of all published guides with categories, dates, and canonical URLs.
+- [contact.md](https://craftly-studio.vercel.app/contact.md): Plain markdown NAP, hours, service areas, and free 48-hour audit details.
 - [RSS Feed](https://craftly-studio.vercel.app/feed.xml): Machine-readable XML feed of all published articles for aggregators and AI crawlers.
 - [Security Disclosure](https://craftly-studio.vercel.app/.well-known/security.txt): Security policy and vulnerability disclosure info.
 
@@ -119,8 +127,9 @@ This file serves as the official machine-readable manifest and reference directo
 
 ## Optional
 
-- [Privacy Policy](https://craftly-studio.vercel.app/privacy): Studio privacy policy, data protection standards, and cookie handling.
+- [Privacy Policy](https://craftly-studio.vercel.app/terms#privacy): Studio privacy policy, data protection standards, and cookie handling.
 - [Terms of Service](https://craftly-studio.vercel.app/terms): Terms of service, engagement conditions, intellectual property, and client service level agreements.
+- [Refund & Cancellation Policy](https://craftly-studio.vercel.app/refund-policy): Refund, cancellation, and milestone billing policy.
 - [HTML Sitemap](https://craftly-studio.vercel.app/sitemap): Human-readable directory of all indexed public pages.
 - [XML Sitemap](https://craftly-studio.vercel.app/sitemap.xml): Machine-readable XML sitemap for search engines and crawlers.
 - [Robots Directives](https://craftly-studio.vercel.app/robots.txt): Machine-readable crawl rules, user-agent permissions, and bot access directives.

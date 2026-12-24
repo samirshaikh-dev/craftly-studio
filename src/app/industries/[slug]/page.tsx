@@ -457,19 +457,19 @@ export default async function IndustryPage({ params }: PageProps) {
             <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-7 max-w-2xl mx-auto">
               {industry.shortDescription}
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Link
                 href={`/contact?industry=${industry.slug}`}
-                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Book Free Audit
+                Get Free Audit
                 <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                View Concept Demos
+                View Selected Work
               </Link>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
@@ -517,7 +517,9 @@ export default async function IndustryPage({ params }: PageProps) {
                 <ul className="space-y-3.5">
                   {content.painPoints.map((point) => (
                     <li key={point} className="flex items-start gap-3">
-                      <AlertCircle className="w-5 h-5 text-accent-strong shrink-0 mt-0.5" />
+                      <span className="w-6 h-6 rounded-full bg-accent-soft text-accent-strong flex items-center justify-center shrink-0 mt-0.5">
+                        <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
                       <span className="text-sm md:text-base text-on-surface-variant leading-relaxed">
                         {point}
                       </span>
@@ -546,9 +548,9 @@ export default async function IndustryPage({ params }: PageProps) {
               {content.solutions.map((solution, index) => (
                 <div
                   key={solution.title}
-                  className="p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors"
+                  className="p-7 bg-[#fffdf9] rounded-2xl border border-outline hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.06)] transition-all duration-200"
                 >
-                  <span className="text-xs font-bold font-mono text-accent-strong block mb-2">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold mb-4">
                     0{index + 1}
                   </span>
                   <h3 className="font-display text-xl font-bold text-on-surface mb-2.5">
@@ -559,6 +561,54 @@ export default async function IndustryPage({ params }: PageProps) {
                   </p>
                 </div>
               ))}
+            </div>
+
+            {/* Win-Feel Next-Step Clarity */}
+            <div className="mt-10 rounded-3xl border border-outline bg-[#fffdf9] p-6 md:p-8 shadow-[0_4px_20px_rgba(28,25,23,0.03)]">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent-strong mb-5">
+                What Happens After You Reach Out
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold shrink-0">
+                    01
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-on-surface mb-1">
+                      Free 48-Hour Audit
+                    </h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      We review your current site or goals and send clear next steps plus a fixed quote within 48 hours.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold shrink-0">
+                    02
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-on-surface mb-1">
+                      Preview Before Launch
+                    </h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      Test your website on your own phone via a private preview link and approve it before the final milestone.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold shrink-0">
+                    03
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-on-surface mb-1">
+                      100% Yours After Launch
+                    </h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      Your website name, hosting, and files stay in your business name, backed by 30&ndash;60 days of free support.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -589,7 +639,7 @@ export default async function IndustryPage({ params }: PageProps) {
               <Link
                 key={service.id}
                 href={`/services/${service.slug}`}
-                className="p-6 bg-[#fffdf9] border border-outline rounded-2xl hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors group flex flex-col justify-between"
+                className="p-6 bg-[#fffdf9] border border-outline rounded-2xl hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-[0_12px_30px_rgba(28,25,23,0.06)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 group flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div>
                   <h3 className="font-bold text-lg text-on-surface mb-2 group-hover:text-accent-strong transition-colors">
@@ -679,7 +729,7 @@ export default async function IndustryPage({ params }: PageProps) {
         badge={industry.name}
         headline={`Need a website built for ${industry.name.toLowerCase()}?`}
         description={`Get a practical review of your current site and a clear plan to bring more ${industry.name.toLowerCase()} enquiries in Vapi.`}
-        ctaLabel="Book Free Audit"
+        ctaLabel="Get Free Audit"
         ctaHref={`/contact?industry=${industry.slug}`}
         secondaryLabel="View Pricing"
         secondaryHref="/pricing"

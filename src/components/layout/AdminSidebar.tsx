@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   FileText,
   Mail,
+  Briefcase,
   Layers,
   LogOut,
   X,
@@ -15,6 +16,7 @@ import { useAuth } from "@/hooks/useAuth";
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Blog", href: "/admin/blog", icon: FileText },
+  { label: "Case Studies", href: "/admin/work", icon: Briefcase },
   { label: "Inquiries", href: "/admin/inquiries", icon: Mail },
 ];
 

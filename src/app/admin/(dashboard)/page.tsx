@@ -1,140 +1,371 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import {
+  Plus,
+  MailOpen,
+  Mail,
+  FileText,
+  ArrowRight,
+  RotateCcw,
+} from "lucide-react";
 import { getBlogPosts } from "@/lib/firebase/blog";
-import { getLeadsCount, getNewLeadsCount } from "@/lib/firebase/lead";
-import { getTestimonialsCount } from "@/lib/firebase/testimonial";
+import { getLeads } from "@/lib/firebase/lead";
+import type { LeadRecord } from "@/types/lead";
+
+type MetricStatus = "loading" | "ready" | "error";
+
+interface MetricState {
+  status: MetricStatus;
+  value: number;
+}
+
+const REQUEST_TIMEOUT_MS = 10000;
+
+function withTimeout<T>(promise: Promise<T>, ms = REQUEST_TIMEOUT_MS): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Request timed out")), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
+function formatLeadDate(raw: unknown): string {
+  if (!raw) return "—";
+  let date: Date | null = null;
+
+  if (typeof raw === "object" && raw !== null) {
+    if ("toDate" in raw && typeof (raw as { toDate: unknown }).toDate === "function") {
+      date = (raw as { toDate: () => Date }).toDate();
+    } else if ("seconds" in raw && typeof (raw as { seconds: unknown }).seconds === "number") {
+      date = new Date((raw as { seconds: number }).seconds * 1000);
+    }
+  } else if (typeof raw === "string" || typeof raw === "number") {
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) date = parsed;
+  }
+
+  if (!date || Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+const STATUS_STYLES: Record<LeadRecord["status"], string> = {
+  new: "bg-orange-100 text-orange-800 border-orange-200",
+  contacted: "bg-blue-50 text-blue-700 border-blue-200",
+  converted: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  archived: "bg-stone-100 text-stone-600 border-stone-200",
+};
+
+const STATUS_LABELS: Record<LeadRecord["status"], string> = {
+  new: "New",
+  contacted: "Contacted",
+  converted: "Converted",
+  archived: "Archived",
+};
 
 export default function AdminDashboardPage() {
-  const [blogCount, setBlogCount] = useState<number | null>(null);
-  const [totalInquiries, setTotalInquiries] = useState<number | null>(null);
-  const [newInquiries, setNewInquiries] = useState<number | null>(null);
-  const [testimonialCount, setTestimonialCount] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [newLeads, setNewLeads] = useState<MetricState>({ status: "loading", value: 0 });
+  const [inquiries, setInquiries] = useState<MetricState>({ status: "loading", value: 0 });
+  const [blogCount, setBlogCount] = useState<MetricState>({ status: "loading", value: 0 });
+  const [recentLeads, setRecentLeads] = useState<LeadRecord[]>([]);
+  const [leadsStatus, setLeadsStatus] = useState<MetricStatus>("loading");
+
+  const loadLeads = useCallback(async () => {
+    setNewLeads({ status: "loading", value: 0 });
+    setInquiries({ status: "loading", value: 0 });
+    setLeadsStatus("loading");
+    try {
+      const leads = await withTimeout(getLeads());
+      setRecentLeads(leads.slice(0, 5));
+      setInquiries({ status: "ready", value: leads.length });
+      setNewLeads({
+        status: "ready",
+        value: leads.filter((l) => l.status === "new").length,
+      });
+      setLeadsStatus("ready");
+    } catch (err) {
+      console.error("Failed to load inquiries:", err);
+      setNewLeads({ status: "error", value: 0 });
+      setInquiries({ status: "error", value: 0 });
+      setLeadsStatus("error");
+    }
+  }, []);
+
+  const loadBlogs = useCallback(async () => {
+    setBlogCount({ status: "loading", value: 0 });
+    try {
+      const posts = await withTimeout(getBlogPosts());
+      setBlogCount({ status: "ready", value: posts.length });
+    } catch (err) {
+      console.error("Failed to load blog posts:", err);
+      setBlogCount({ status: "error", value: 0 });
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
-    const load = async () => {
-      try {
-        const [posts, inquiries, newLeads, testimonials] = await Promise.allSettled([
-          getBlogPosts(),
-          getLeadsCount(),
-          getNewLeadsCount(),
-          getTestimonialsCount(),
-        ]);
-        if (!cancelled) {
-          setBlogCount(posts.status === "fulfilled" ? posts.value.length : 0);
-          setTotalInquiries(inquiries.status === "fulfilled" ? inquiries.value : 0);
-          setNewInquiries(newLeads.status === "fulfilled" ? newLeads.value : 0);
-          setTestimonialCount(testimonials.status === "fulfilled" ? testimonials.value.published : 0);
-        }
-      } catch (err) {
-        console.error("Failed to load dashboard stats:", err);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
+    const init = async () => {
+      await Promise.allSettled([
+        withTimeout(getLeads()).then(
+          (leads) => {
+            if (cancelled) return;
+            setRecentLeads(leads.slice(0, 5));
+            setInquiries({ status: "ready", value: leads.length });
+            setNewLeads({
+              status: "ready",
+              value: leads.filter((l) => l.status === "new").length,
+            });
+            setLeadsStatus("ready");
+          },
+          (err) => {
+            if (cancelled) return;
+            console.error("Failed to load inquiries:", err);
+            setNewLeads({ status: "error", value: 0 });
+            setInquiries({ status: "error", value: 0 });
+            setLeadsStatus("error");
+          }
+        ),
+        withTimeout(getBlogPosts()).then(
+          (posts) => {
+            if (cancelled) return;
+            setBlogCount({ status: "ready", value: posts.length });
+          },
+          (err) => {
+            if (cancelled) return;
+            console.error("Failed to load blog posts:", err);
+            setBlogCount({ status: "error", value: 0 });
+          }
+        ),
+      ]);
     };
-    load();
+    void init();
     return () => {
       cancelled = true;
     };
   }, []);
 
   const statCards = [
-    { label: "Blog Posts", value: blogCount, icon: "article", live: true, highlight: false },
-    { label: "Total Inquiries", value: totalInquiries, icon: "mail", live: true, highlight: false },
     {
       label: "New Leads",
-      value: newInquiries,
-      icon: "mark_email_unread",
-      live: true,
-      highlight: (newInquiries ?? 0) > 0,
+      href: "/admin/inquiries",
+      icon: MailOpen,
+      metric: newLeads,
+      retry: loadLeads,
+      highlight: newLeads.status === "ready" && newLeads.value > 0,
+      secondary: false,
     },
     {
-      label: "Live Testimonials",
-      value: testimonialCount,
-      icon: "reviews",
-      live: true,
+      label: "Inquiries",
+      href: "/admin/inquiries",
+      icon: Mail,
+      metric: inquiries,
+      retry: loadLeads,
       highlight: false,
+      secondary: true,
+    },
+    {
+      label: "Blog Posts",
+      href: "/admin/blog",
+      icon: FileText,
+      metric: blogCount,
+      retry: loadBlogs,
+      highlight: false,
+      secondary: false,
     },
   ];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="font-display text-3xl font-bold">Dashboard</h1>
+    <div className="space-y-5">
+      {/* Header + primary quick action */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
+          Dashboard
+        </h1>
+        <Link
+          href="/admin/blog/new"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-orange-700 px-3.5 py-2 text-sm font-bold text-white hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2"
+        >
+          <Plus className="w-4 h-4" aria-hidden="true" />
+          <span>New Blog Post</span>
+        </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {statCards.map((stat) => (
-          <div
-            key={stat.label}
-            className={`bg-surface border rounded-2xl p-6 transition-all ${
-              stat.highlight ? "border-accent/40 shadow-sm" : "border-outline"
-            }`}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-on-surface-variant font-bold text-sm">{stat.label}</p>
-              <span
-                className={`material-symbols-outlined ${
-                  stat.highlight ? "text-accent" : "text-on-surface-variant"
-                }`}
-              >
-                {stat.icon}
-              </span>
-            </div>
-            {stat.live && loading ? (
-              <div className="w-12 h-8 bg-outline/30 rounded animate-pulse" />
-            ) : (
-              <div className="flex items-baseline gap-2">
-                <p className="font-display text-3xl font-bold">
-                  {typeof stat.value === "number" ? stat.value.toLocaleString() : stat.value}
+      {/* Compact stat cards: 2 per row on mobile, 3 per row on desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {statCards.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Link
+              key={stat.label}
+              href={stat.href}
+              className={`group block bg-surface border rounded-xl p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
+                stat.highlight
+                  ? "border-orange-700/50 hover:border-orange-700"
+                  : "border-outline hover:border-outline-variant"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <p
+                  className={`text-xs font-bold ${
+                    stat.secondary
+                      ? "text-on-surface-variant/80"
+                      : "text-on-surface-variant"
+                  }`}
+                >
+                  {stat.label}
                 </p>
-                {stat.highlight && (
-                  <span className="text-xs font-bold text-accent bg-accent/10 px-2 py-0.5 rounded-full">
-                    Action Needed
-                  </span>
-                )}
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${
+                    stat.highlight ? "text-orange-700" : "text-on-surface-variant"
+                  }`}
+                  aria-hidden="true"
+                />
               </div>
-            )}
-          </div>
-        ))}
+
+              {stat.metric.status === "loading" && (
+                <div
+                  className="w-10 h-7 bg-outline/50 rounded animate-pulse motion-reduce:animate-none"
+                  aria-label="Loading"
+                />
+              )}
+
+              {stat.metric.status === "error" && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    stat.retry();
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                  <span>Couldn&apos;t load · Retry</span>
+                </button>
+              )}
+
+              {stat.metric.status === "ready" && (
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <p
+                    className={`font-display text-2xl font-bold leading-none ${
+                      stat.secondary ? "text-on-surface/80" : "text-on-surface"
+                    }`}
+                  >
+                    {stat.metric.value.toLocaleString()}
+                  </p>
+                  {stat.highlight && (
+                    <span className="text-[11px] font-bold text-orange-800 bg-orange-100 px-2 py-0.5 rounded-full">
+                      Action Needed
+                    </span>
+                  )}
+                </div>
+              )}
+            </Link>
+          );
+        })}
       </div>
 
-      <div className="bg-surface border border-outline rounded-2xl p-6">
-        <h2 className="font-display text-xl font-bold mb-4">Quick Actions</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Recent inquiries */}
+      <section
+        aria-labelledby="recent-inquiries-heading"
+        className="bg-surface border border-outline rounded-2xl overflow-hidden"
+      >
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-outline">
+          <h2
+            id="recent-inquiries-heading"
+            className="font-display text-base sm:text-lg font-bold text-on-surface"
+          >
+            Recent inquiries
+          </h2>
           <Link
             href="/admin/inquiries"
-            className="flex items-center gap-3 p-4 rounded-xl border border-outline hover:border-accent hover:bg-accent/5 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-bold text-orange-700 hover:text-orange-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
           >
-            <span className="material-symbols-outlined text-accent">inbox</span>
-            <span className="font-bold text-sm">Review Inquiries</span>
-          </Link>
-          <Link
-            href="/admin/blog/new"
-            className="flex items-center gap-3 p-4 rounded-xl border border-outline hover:border-accent hover:bg-accent/5 transition-colors"
-          >
-            <span className="material-symbols-outlined text-accent">add</span>
-            <span className="font-bold text-sm">New Blog Post</span>
-          </Link>
-          <Link
-            href="/admin/testimonials"
-            className="flex items-center gap-3 p-4 rounded-xl border border-outline hover:border-accent hover:bg-accent/5 transition-colors"
-          >
-            <span className="material-symbols-outlined text-accent">star</span>
-            <span className="font-bold text-sm">Manage Testimonials</span>
-          </Link>
-          <Link
-            href="/admin/media"
-            className="flex items-center gap-3 p-4 rounded-xl border border-outline hover:border-accent hover:bg-accent/5 transition-colors"
-          >
-            <span className="material-symbols-outlined text-accent">upload</span>
-            <span className="font-bold text-sm">Upload Media</span>
+            <span>View all</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
-      </div>
+
+        {leadsStatus === "loading" && (
+          <div className="divide-y divide-outline">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <div className="h-3.5 w-36 bg-outline/60 rounded animate-pulse motion-reduce:animate-none" />
+                  <div className="h-3 w-24 bg-outline/40 rounded animate-pulse motion-reduce:animate-none" />
+                </div>
+                <div className="h-5 w-16 bg-outline/50 rounded-full animate-pulse motion-reduce:animate-none" />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {leadsStatus === "error" && (
+          <div className="px-4 sm:px-5 py-8 text-center">
+            <button
+              type="button"
+              onClick={loadLeads}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <span>Couldn&apos;t load · Retry</span>
+            </button>
+          </div>
+        )}
+
+        {leadsStatus === "ready" && recentLeads.length === 0 && (
+          <div className="px-4 sm:px-5 py-8 text-center">
+            <p className="text-sm text-on-surface-variant">No inquiries yet</p>
+          </div>
+        )}
+
+        {leadsStatus === "ready" && recentLeads.length > 0 && (
+          <ul className="divide-y divide-outline">
+            {recentLeads.map((lead) => (
+              <li key={lead.id}>
+                <Link
+                  href="/admin/inquiries"
+                  className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 px-4 sm:px-5 py-3 hover:bg-bg-primary/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold text-on-surface truncate">
+                      {lead.name}
+                    </p>
+                    <p className="text-xs text-on-surface-variant truncate">
+                      {lead.company || lead.email}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="text-xs text-on-surface-variant">
+                      {formatLeadDate(lead.createdAt)}
+                    </span>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                        STATUS_STYLES[lead.status] ?? STATUS_STYLES.new
+                      }`}
+                    >
+                      {STATUS_LABELS[lead.status] ?? lead.status}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

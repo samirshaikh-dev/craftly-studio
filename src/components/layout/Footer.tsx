@@ -23,8 +23,9 @@ export default function Footer() {
     : "/contact";
 
   return (
-    <footer className="bg-bg-inverse text-white pt-11 pb-8 md:pt-12 md:pb-10 border-t border-white/10">
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <footer className="relative overflow-hidden bg-bg-inverse text-white pt-11 pb-8 md:pt-12 md:pb-10 border-t border-white/10">
+      <div className="absolute -top-24 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         
         {/* Top Conversion CTA Band */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-7 mb-7 md:pb-8 md:mb-8 border-b border-white/10">
@@ -41,7 +42,7 @@ export default function Footer() {
               href={whatsappHref}
               target={cleanPhone ? "_blank" : undefined}
               rel={cleanPhone ? "noopener noreferrer" : undefined}
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white px-6 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 shadow-lg shadow-accent/20 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse min-h-[44px]"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] text-white px-6 py-3.5 rounded-full font-bold text-sm md:text-base transition-all duration-200 shadow-lg shadow-accent/20 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse min-h-[44px]"
             >
               {cleanPhone && <MessageCircle className="w-4 h-4" />}
               {cleanPhone ? "WhatsApp for Free Audit" : "Get Free Audit"}
@@ -63,7 +64,7 @@ export default function Footer() {
           {/* Brand Column (4 cols on lg, full width on md & mobile) */}
           <div className="col-span-2 md:col-span-6 lg:col-span-4 flex flex-col items-start">
             <div className="flex items-center gap-2.5 h-8 mb-5">
-              <span className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center text-white font-bold">C</span>
+              <span className="w-8 h-8 bg-accent-strong rounded-lg flex items-center justify-center text-white font-display font-extrabold">C</span>
               <span className="font-display font-extrabold text-xl tracking-tight text-white">Craftly Studio</span>
             </div>
             <p className="text-stone-300 text-sm md:text-base leading-relaxed mb-5 max-w-sm">
@@ -188,6 +189,11 @@ export default function Footer() {
               <li>
                 <Link href="/blog" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
                   Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+                  FAQ
                 </Link>
               </li>
             </ul>

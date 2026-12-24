@@ -33,6 +33,21 @@ export const updateLeadSchema = z.object({
   notes: z.string().trim().max(2000, "Notes cannot exceed 2000 characters").optional(),
 });
 
+export const createDashboardLeadSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
+  email: z.string().trim().min(1, "Email is required").email("Invalid email address"),
+  phone: z.string().trim().max(20, "Phone number is too long").optional().or(z.literal("")),
+  company: z.string().trim().max(100, "Company name is too long").optional().or(z.literal("")),
+  projectType: z.string().trim().max(100, "Project type is too long").optional().or(z.literal("")),
+  priorityLevel: z.string().trim().max(50, "Priority level is too long").optional().or(z.literal("")),
+  budgetRange: z.string().trim().max(50, "Budget range is too long").optional().or(z.literal("")),
+  timeline: z.string().trim().max(50, "Timeline is too long").optional().or(z.literal("")),
+  message: z.string().trim().min(1, "Message is required").max(5000, "Message is too long"),
+  source: z.string().trim().max(50, "Source is too long").optional().or(z.literal("")),
+  status: z.enum(["new", "contacted", "converted", "archived"]).optional(),
+  notes: z.string().trim().max(2000, "Notes cannot exceed 2000 characters").optional(),
+});
+
 export const testimonialSchema = z.object({
   author: z.string().trim().min(1, "Author name is required").max(100, "Author name is too long"),
   role: z.string().trim().min(1, "Role/Designation is required").max(150, "Role is too long"),

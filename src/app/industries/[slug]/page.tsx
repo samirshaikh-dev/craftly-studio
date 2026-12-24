@@ -434,36 +434,35 @@ export default async function IndustryPage({ params }: PageProps) {
       />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
 
-      {/* Hero */}
-      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+      {/* Compact Centred Hero */}
+      <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
           <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
         </div>
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-          <Breadcrumbs
-            items={[
-              { label: "Industries", href: "/industries" },
-              { label: industry.name, href: `/industries/${industry.slug}` },
-            ]}
-            variant="light"
-          />
-          <div className="max-w-4xl mt-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
-              {industry.name}
-            </p>
-            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 leading-tight text-balance">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+          <div className="flex justify-center">
+            <Breadcrumbs
+              items={[
+                { label: "Industries", href: "/industries" },
+                { label: industry.name, href: `/industries/${industry.slug}` },
+              ]}
+              variant="light"
+            />
+          </div>
+          <div className="max-w-3xl mx-auto mt-2">
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-5 leading-tight text-balance">
               {industry.h1}
             </h1>
-            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8 max-w-2xl">
+            <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-7 max-w-2xl mx-auto">
               {industry.shortDescription}
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href={`/contact?industry=${industry.slug}`}
                 className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Get Free Audit
+                Book Free Audit
                 <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
@@ -473,18 +472,18 @@ export default async function IndustryPage({ params }: PageProps) {
                 View Concept Demos
               </Link>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-accent" />
                 Tailored for {industry.name.toLowerCase()}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-accent" />
-                Fixed-scope quote in 48h
+                Quote in 48h
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-accent" />
-                Zero obligation
+                No obligation
               </span>
             </div>
           </div>

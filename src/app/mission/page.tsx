@@ -99,20 +99,23 @@ const futureGoals = [
 export default function MissionPage() {
   return (
     <>
-      {/* ─── Hero ───────────────────────────────────────────── */}
-      <section className="pt-48 pb-24 bg-bg-inverse text-white">
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <Breadcrumbs items={[{ label: "Mission & Vision", href: "/mission" }]} />
-          <div className="text-center">
-            <h1 className="font-display text-5xl md:text-7xl font-extrabold mb-8 text-balance">
+      {/* ─── Compact Centred Hero ───────────────────────────── */}
+      <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
+        </div>
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+          <div className="flex justify-center">
+            <Breadcrumbs items={[{ label: "Mission & Vision", href: "/mission" }]} variant="light" />
+          </div>
+          <div className="max-w-3xl mx-auto mt-2">
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-5 text-balance leading-tight">
               Our Mission, Vision,{" "}
-              <span className="text-accent">&amp; the Values</span> That Drive
-              Everything We Build
+              <span className="text-accent whitespace-nowrap">&amp; Values</span>
             </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              Craftly Studio exists to bridge the gap between world-class
-              digital engineering and the ambitious businesses of Vapi, Gujarat —
-              delivering technology that drives real growth, not just pageviews.
+            <p className="text-base md:text-xl text-stone-300 max-w-2xl mx-auto leading-relaxed">
+              Helping ambitious businesses in Vapi and South Gujarat grow with fast, trustworthy websites.
             </p>
           </div>
         </div>

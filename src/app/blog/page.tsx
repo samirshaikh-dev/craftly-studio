@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Rss } from "lucide-react";
+import { ArrowRight, CheckCircle2, Rss } from "lucide-react";
 import FaqSection from "@/components/sections/FaqSection";
 import FinalCta from "@/components/sections/FinalCta";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -79,21 +79,35 @@ export default function BlogPage() {
             <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-7 max-w-2xl mx-auto">
               Clear answers on website costs, Google Maps rankings, and getting more enquiries.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all duration-200 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
-                Book Free Audit
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                Get Free Audit
+                <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <a
                 href="/feed.xml"
-                className="inline-flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-6 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-7 py-4 rounded-full font-semibold text-base md:text-lg transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse"
               >
                 <Rss className="w-4 h-4 text-accent" />
                 RSS Feed
               </a>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Plain-English guides
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Vapi &amp; South Gujarat focus
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-accent" />
+                Free 48-hour site audit
+              </span>
             </div>
           </div>
         </div>
@@ -116,7 +130,7 @@ export default function BlogPage() {
         badge="Free Site Check"
         headline="Want us to check your website & Google listing?"
         description="Skip the guesswork. We'll review your speed, mobile layout, and local search visibility and send you clear next steps."
-        ctaLabel="Book Free Audit"
+        ctaLabel="Get Free Audit"
         ctaHref="/contact"
         secondaryLabel="View Pricing"
         secondaryHref="/pricing"

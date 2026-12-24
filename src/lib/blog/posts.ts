@@ -34,10 +34,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "best-seo-company-in-vapi",
     slug: "best-seo-company-in-vapi",
-    title: "Best SEO Company in Vapi: How We Rank Local Businesses on Google",
+    title: "How Local Businesses in Vapi Rank on Google",
     excerpt:
-      "Looking for the best SEO company in Vapi? Here's exactly how Craftly Studio ranks local businesses on Google and Google Maps — and how to outrank competitors in Vapi, Daman, Silvassa and Valsad.",
-    category: "SEO Services",
+      "What actually moves the needle on Google Search and Maps in Vapi, Daman, and Valsad.",
+    category: "Local SEO",
     serviceSlug: "seo-services",
     tags: ["SEO", "Local SEO", "Google Ranking", "Vapi", "Digital Marketing"],
     author: "Craftly Studio",
@@ -155,11 +155,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "top-branding-services-in-vapi-for-manufacturers",
     slug: "top-branding-services-in-vapi-for-manufacturers",
-    title:
-      "Top Branding Services in Vapi for Manufacturers: Build a Brand That Wins Deals",
+    title: "Branding for Manufacturers in Vapi",
     excerpt:
-      "Best branding services in Vapi for manufacturers, exporters and GIDC companies. How to build a brand identity that wins international and domestic buyers.",
-    category: "Branding & UI/UX",
+      "How a clear brand identity, catalog, and website help GIDC factories win bigger buyers.",
+    category: "Branding",
     serviceSlug: "branding-ui-ux",
     tags: ["Branding", "Brand Identity", "Logo Design", "Manufacturers", "B2B"],
     author: "Craftly Studio",
@@ -256,10 +255,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "software-company-in-vapi",
     slug: "software-company-in-vapi",
-    title: "Software Company in Vapi: Custom Software for Vapi GIDC Businesses",
+    title: "Custom Software for Vapi GIDC Teams",
     excerpt:
-      "Searching for a software company in Vapi or near me? How Craftly Studio builds custom CRMs, ERPs and business applications for Vapi GIDC companies.",
-    category: "Software Development",
+      "When off-the-shelf tools fall short and how custom portals simplify daily operations.",
+    category: "Software",
     serviceSlug: "software-development",
     tags: ["Software", "CRM", "ERP", "Vapi GIDC", "Custom Development"],
     author: "Craftly Studio",
@@ -355,10 +354,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "website-development-company-in-vapi",
     slug: "website-development-company-in-vapi",
-    title: "Website Development Company in Vapi: Custom Websites That Beat Templates",
+    title: "Why Custom Websites Beat Templates in Vapi",
     excerpt:
-      "The best website development company in Vapi for custom, fast and SEO-friendly websites. Why Vapi businesses choose custom development over WordPress templates.",
-    category: "Website Development",
+      "Why fast, tailored websites bring more phone calls and enquiries than slow templates.",
+    category: "Websites",
     serviceSlug: "website-development",
     tags: ["Web Development", "Website Design", "Next.js", "Vapi", "Small Business"],
     author: "Craftly Studio",
@@ -453,10 +452,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "ecommerce-development-company-in-vapi",
     slug: "ecommerce-development-company-in-vapi",
-    title: "E-commerce Development in Vapi: How to Launch an Online Store That Sells",
+    title: "How to Launch an Online Store in Vapi",
     excerpt:
-      "E-commerce development company in Vapi. Build a custom online store with Indian payment gateways, inventory management and SEO-optimized product pages.",
-    category: "E-commerce Development",
+      "What you need to sell online: payments, stock and getting found on Google.",
+    category: "E-commerce",
     serviceSlug: "ecommerce-development",
     tags: ["E-commerce", "Online Store", "Payment Gateway", "Vapi", "Razorpay"],
     author: "Craftly Studio",
@@ -551,10 +550,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "custom-web-application-development-in-vapi",
     slug: "custom-web-application-development-in-vapi",
-    title: "Custom Web Application Development in Vapi: Software Built Around Your Workflow",
+    title: "Custom Web Apps Built Around Your Workflow",
     excerpt:
-      "Custom web application development in Vapi. CRMs, dashboards, portals and booking systems built with modern full-stack technology for Gujarat businesses.",
-    category: "Custom Web Applications",
+      "How dashboards, booking tools, and client portals save hours for growing Gujarat teams.",
+    category: "Web Apps",
     serviceSlug: "custom-web-applications",
     tags: ["Web Applications", "CRM", "Dashboard", "Portals", "Vapi"],
     author: "Craftly Studio",
@@ -651,10 +650,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "ai-solutions-in-vapi",
     slug: "ai-solutions-in-vapi",
-    title: "AI Solutions in Vapi: How AI Chatbots Automate Your Business",
+    title: "How AI Chatbots Save Time in Vapi",
     excerpt:
-      "AI solutions in Vapi for manufacturers and local businesses. How AI chatbots, automation and content generation reduce manual work by up to 70%.",
-    category: "AI Solutions",
+      "Practical ways WhatsApp and website chat assistants answer questions and capture leads.",
+    category: "AI Tools",
     serviceSlug: "ai-solutions",
     tags: ["AI", "Chatbot", "Automation", "ChatGPT", "Vapi"],
     author: "Craftly Studio",
@@ -753,10 +752,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "business-automation-crm-vapi",
     slug: "business-automation-crm-vapi",
-    title: "Business Automation in Vapi: How a Custom CRM Saves Hours Every Week",
+    title: "How a Custom CRM Saves Hours Every Week",
     excerpt:
-      "Business automation in Vapi. How custom CRM systems and workflow automation digitize processes for manufacturing, trading and service businesses in Gujarat.",
-    category: "Business Automation",
+      "Stop tracking enquiries in spreadsheets—follow up faster with simple lead automation.",
+    category: "Automation",
     serviceSlug: "business-automation",
     tags: ["Automation", "CRM", "Workflow", "Digitization", "Vapi"],
     author: "Craftly Studio",
@@ -846,10 +845,10 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: "landing-page-design-in-vapi",
     slug: "landing-page-design-in-vapi",
-    title: "Landing Page Design in Vapi: How to Build Pages That Convert",
+    title: "Landing Pages That Convert in Vapi",
     excerpt:
-      "Landing page design in Vapi for ads and campaigns. How high-converting landing pages and portfolio websites turn visitors into leads and clients.",
-    category: "Landing Pages & Portfolios",
+      "What makes visitors click Call or WhatsApp when they land on your page from Google or ads.",
+    category: "Landing Pages",
     serviceSlug: "landing-pages-portfolio",
     tags: ["Landing Pages", "Conversion", "Portfolio", "Google Ads", "Vapi"],
     author: "Craftly Studio",

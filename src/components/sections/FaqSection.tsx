@@ -75,7 +75,7 @@ export default function FaqSection({
 
   return (
     <section className="pt-8 pb-16 md:pt-10 md:pb-20 bg-bg-primary border-t border-outline/60">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 items-start">
+      <div className="max-w-container-max mx-auto grid gap-10 px-margin-mobile md:px-margin-desktop lg:grid-cols-12 items-start">
         {/* Left Column: Heading, Intro & Direct Question Link */}
         <div className="lg:col-span-4 text-left">
           <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-3">

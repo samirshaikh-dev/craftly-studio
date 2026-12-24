@@ -12,7 +12,7 @@ export default function Navbar() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
   // Select responsive width for the floating state
-  const widthVal = isDesktop ? "80%" : "92%";
+  const widthVal = isDesktop ? "85%" : "92%";
 
   // Framer Motion variants interpolating visual properties smoothly during scroll
   const navVariants = {
@@ -33,7 +33,7 @@ export default function Navbar() {
     },
     scrolled: {
       width: widthVal,
-      maxWidth: "1280px", // max-w-7xl limit
+      maxWidth: "85vw",
       top: "20px",
       borderRadius: "20px",
       backgroundColor: "rgba(253, 251, 247, 0.88)",

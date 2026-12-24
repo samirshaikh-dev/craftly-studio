@@ -23,6 +23,7 @@ const mainPages = [
   { label: "Mission", href: "/mission" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/faq" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Refund & Cancellation Policy", href: "/refund-policy" },

@@ -62,6 +62,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_URL}/faq`,
+      lastModified: STABLE_RELEASE_DATE,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${SITE_URL}/sitemap`,
       lastModified: STABLE_RELEASE_DATE,
       changeFrequency: "monthly",

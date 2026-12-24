@@ -29,8 +29,10 @@ export const BUSINESS_INFO = {
   socialLinks: {
     linkedin: "https://linkedin.com/company/craftlystudio",
     instagram: "https://instagram.com/craftlystudio",
-    twitter: "https://twitter.com/craftlystudio",
+    reddit: "https://reddit.com/user/craftlystudio",
+    youtube: "https://youtube.com/@craftlystudio",
     facebook: "https://facebook.com/craftlystudio",
+    twitter: "https://twitter.com/craftlystudio",
   },
   priceRange: "$$",
 } as const;

@@ -16,6 +16,62 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  );
+}
+
+function RedditIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M14.238 15.348c.085.084.085.221 0 .306-.465.462-1.194.687-2.238.687-1.044 0-1.773-.225-2.238-.687a.216.216 0 0 1 0-.306c.085-.084.222-.084.307 0 .379.378 1.008.562 1.931.562.924 0 1.552-.184 1.931-.562a.217.217 0 0 1 .307 0zm-3.797-2.346c0-.597-.484-1.081-1.081-1.081-.597 0-1.081.484-1.081 1.081 0 .597.484 1.081 1.081 1.081.597 0 1.081-.484 1.081-1.081zm4.199-1.081c-.597 0-1.081.484-1.081 1.081 0 .597.484 1.081 1.081 1.081.597 0 1.081-.484 1.081-1.081 0-.597-.484-1.081-1.081-1.081zM24 12c0 6.627-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0s12 5.373 12 12zm-4.236-.534c0-.99-.802-1.793-1.793-1.793-.482 0-.919.191-1.242.5-1.227-.883-2.924-1.454-4.803-1.519l.82-3.854 2.671.567a1.268 1.268 0 0 0 1.258 1.118c.7 0 1.268-.568 1.268-1.268s-.568-1.268-1.268-1.268c-.501 0-.933.29-1.139.711l-2.987-.635a.352.352 0 0 0-.417.27l-.913 4.294c-1.915.052-3.643.627-4.892 1.524a1.787 1.787 0 0 0-1.248-.506c-.99 0-1.793.803-1.793 1.793 0 .729.435 1.356 1.06 1.637a3.27 3.27 0 0 0-.046.53c0 2.759 3.214 4.996 7.179 4.996 3.965 0 7.179-2.237 7.179-4.996 0-.184-.015-.364-.042-.542a1.794 1.794 0 0 0 1.033-1.625z" />
+    </svg>
+  );
+}
+
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+  );
+}
+
 export default function Footer() {
   const cleanPhone = BUSINESS_INFO.phone.replace(/\D/g, "");
   const whatsappHref = cleanPhone
@@ -95,15 +151,53 @@ export default function Footer() {
                 </a>
               </p>
             </address>
-            <Link
-              href={BUSINESS_INFO.socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white text-stone-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              aria-label="Craftly Studio on LinkedIn"
-            >
-              <LinkedInIcon className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href={BUSINESS_INFO.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:bg-accent-strong hover:border-accent-strong hover:text-white text-stone-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Craftly Studio on LinkedIn"
+              >
+                <LinkedInIcon className="w-4 h-4" />
+              </Link>
+              <Link
+                href={BUSINESS_INFO.socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:bg-accent-strong hover:border-accent-strong hover:text-white text-stone-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Craftly Studio on Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </Link>
+              <Link
+                href={BUSINESS_INFO.socialLinks.reddit}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:bg-accent-strong hover:border-accent-strong hover:text-white text-stone-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Craftly Studio on Reddit"
+              >
+                <RedditIcon className="w-4 h-4" />
+              </Link>
+              <Link
+                href={BUSINESS_INFO.socialLinks.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:bg-accent-strong hover:border-accent-strong hover:text-white text-stone-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Craftly Studio on YouTube"
+              >
+                <YouTubeIcon className="w-4 h-4" />
+              </Link>
+              <Link
+                href={BUSINESS_INFO.socialLinks.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:bg-accent-strong hover:border-accent-strong hover:text-white text-stone-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                aria-label="Craftly Studio on Facebook"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           {/* Services Column (3 cols on lg) */}

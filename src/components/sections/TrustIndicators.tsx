@@ -1,83 +1,59 @@
-"use client";
+import { KeyRound, MapPin, ShieldCheck, Zap } from "lucide-react";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { ShieldCheck, Cpu, Box, Truck, BarChart3, Pill } from "lucide-react";
-
-const LOGOS = [
-  { name: "Vapi Steel", type: "Manufacturing", icon: Box },
-  { name: "Daman Tech", type: "Software", icon: Cpu },
-  { name: "Gujarat Polymers", type: "Chemicals", icon: ShieldCheck },
-  { name: "Silvassa Logistics", type: "Supply Chain", icon: Truck },
-  { name: "Mehta Industrial", type: "B2B Solutions", icon: BarChart3 },
-  { name: "Western Pharma", type: "Healthcare", icon: Pill },
+const PROOF_ITEMS = [
+  {
+    title: "Everything Is 100% Yours",
+    detail: "Your website name, hosting account, and files belong to you—zero lock-in.",
+    icon: KeyRound,
+  },
+  {
+    title: "Pay as You See Progress",
+    detail: "40% to start, 40% when you approve the preview, and 20% at launch.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Meet Us in Person in Vapi",
+    detail: "Based right here in Vapi—always happy to visit your office or clinic.",
+    icon: MapPin,
+  },
+  {
+    title: "Fast & Reliable on Every Phone",
+    detail: "Built clean from scratch so your site stays quick and easy to use.",
+    icon: Zap,
+  },
 ];
 
 export default function TrustIndicators() {
-  const prefersReducedMotion = useReducedMotion();
-  // Duplicate the array to create a seamless infinite marquee effect
-  const marqueeLogos = [...LOGOS, ...LOGOS, ...LOGOS];
-
-  const renderCard = (logo: (typeof LOGOS)[number], index: number) => {
-    const Icon = logo.icon;
-    return (
-      <div
-        key={index}
-        className="flex items-center gap-3.5 bg-[#fffdf9] border border-outline rounded-2xl px-6 py-4.5 shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:border-accent/30 hover:shadow-[0_8px_20px_rgba(255,106,61,0.07)] hover:-translate-y-0.5 transition-all duration-300 group cursor-default"
-      >
-        {/* Brand Logo Icon */}
-        <div className="w-9 h-9 rounded-lg bg-surface text-on-surface-variant group-hover:text-accent group-hover:bg-accent-soft flex items-center justify-center transition-all duration-300">
-          <Icon className="w-5 h-5" />
-        </div>
-        
-        {/* Brand Text */}
-        <div className="text-left">
-          <p className="text-sm font-bold text-on-surface transition-colors">
-            {logo.name}
-          </p>
-          <p className="text-[10px] font-semibold text-on-surface-variant/80 uppercase tracking-wider">
-            {logo.type}
-          </p>
-        </div>
-      </div>
-    );
-  };
-
   return (
-    <section className="py-10 md:py-12 bg-surface border-y border-outline overflow-hidden relative">
-      {/* Visual fading masks at the edges of the marquee */}
-      {!prefersReducedMotion && (
-        <>
-          <div className="absolute inset-y-0 left-0 w-24 md:w-48 bg-gradient-to-r from-surface to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-24 md:w-48 bg-gradient-to-l from-surface to-transparent z-10 pointer-events-none" />
-        </>
-      )}
-
-      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-6 text-center">
-        <p className="text-[10px] md:text-xs font-bold text-on-surface-variant uppercase tracking-[0.2em] mb-2">
-          Trusted by Vapi &amp; Gujarat&apos;s Leading Enterprises
-        </p>
+    <section
+      aria-label="What we guarantee"
+      className="py-8 md:py-10 bg-surface border-y border-outline"
+    >
+      <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {PROOF_ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="flex items-start gap-3.5 bg-[#fffdf9] border border-outline rounded-2xl p-4 shadow-[0_2px_10px_rgba(28,25,23,0.03)]"
+              >
+                <div className="w-9 h-9 rounded-lg bg-accent-soft text-accent-strong flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-on-surface leading-snug">
+                    {item.title}
+                  </p>
+                  <p className="text-xs text-on-surface-variant leading-relaxed mt-0.5">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
-
-      {/* Marquee Track Wrapper */}
-      {prefersReducedMotion ? (
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap justify-center gap-4">
-          {LOGOS.map((logo, index) => renderCard(logo, index))}
-        </div>
-      ) : (
-        <div className="flex w-full select-none overflow-hidden">
-          <motion.div
-            animate={{ x: [0, "-50%"] }}
-            transition={{
-              ease: "linear",
-              duration: 25,
-              repeat: Infinity,
-            }}
-            className="flex gap-6 pr-6 w-max whitespace-nowrap"
-          >
-            {marqueeLogos.map((logo, index) => renderCard(logo, index))}
-          </motion.div>
-        </div>
-      )}
     </section>
   );
 }

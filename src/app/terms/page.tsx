@@ -1,1261 +1,640 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo/metadata";
-import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { BUSINESS_INFO } from "@/lib/seo/constants";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Terms & Policies — Web Development Agency Vapi, Gujarat",
+  title: "Terms of Service — Craftly Studio",
   description:
-    "Read the Terms of Service, Privacy Policy, Cookie Policy, Refund Policy, Payment Terms, and Intellectual Property rights for Craftly Studio — a web development and digital solutions agency in Vapi, Gujarat, India.",
+    "Read the Terms of Service for Craftly Studio — a web development and digital solutions agency in Vapi, Gujarat, India.",
   path: "/terms",
   noIndex: false,
   keywords: [
     "Craftly Studio terms of service",
-    "Craftly Studio privacy policy",
+    "Craftly Studio terms and conditions",
     "web development agency Vapi terms",
     "digital agency Gujarat terms and conditions",
-    "website development company Vapi policy",
     "Craftly Studio refund policy",
-    "Craftly Studio payment terms",
-    "web design company Vapi Gujarat terms",
+    "Craftly Studio governing law India",
   ],
 });
 
-const lastUpdated = "July 15, 2025";
+const lastUpdated = "December 2026";
 
 export default function TermsPage() {
   return (
-    <div className="pt-48 pb-24 max-w-4xl mx-auto px-6">
-      <Breadcrumbs
-        items={[{ label: "Terms & Policies", href: "/terms" }]}
-      />
-
-      {/* H1 + Intro */}
-      <h1 className="font-display text-4xl font-bold mb-4">
-        Terms &amp; Policies
+    <div className="pt-32 md:pt-40 pb-24 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <h1 className="font-display text-4xl md:text-5xl font-semibold text-on-surface mb-3 tracking-tight">
+        Terms of Service
       </h1>
-      <p className="text-on-surface-variant mb-4">
+      <p className="text-base font-medium text-on-surface mb-8">
         Last updated: {lastUpdated}
       </p>
-      <p className="text-on-surface-variant leading-relaxed mb-10">
-        Welcome to Craftly Studio. These Terms &amp; Policies govern your use of
-        our website at{" "}
-        <strong>craftly-studio.vercel.app</strong> and all digital services
-        provided by Craftly Studio, a web development and digital solutions
-        agency based in{" "}
-        <strong>Vapi, Gujarat, India</strong>. By accessing our website,
-        submitting an inquiry, or engaging our services for{" "}
-        <Link href="/services" className="text-accent hover:underline">
-          website development
-        </Link>
-        ,{" "}
-        <Link
-          href="/services/ecommerce-development"
-          className="text-accent hover:underline"
-        >
-          e-commerce solutions
-        </Link>
-        ,{" "}
-        <Link
-          href="/services/seo-services"
-          className="text-accent hover:underline"
-        >
-          SEO services
-        </Link>
-        ,{" "}
-        <Link
-          href="/services/ai-solutions"
-          className="text-accent hover:underline"
-        >
-          AI-powered solutions
-        </Link>
-        ,{" "}
-        <Link
-          href="/services/business-automation"
-          className="text-accent hover:underline"
-        >
-          business automation
-        </Link>
-        , or{" "}
-        <Link
-          href="/services/branding-ui-ux"
-          className="text-accent hover:underline"
-        >
-          branding &amp; UI/UX design
-        </Link>
-        , you agree to be bound by the terms outlined below.
-      </p>
 
-      {/* Table of Contents */}
-      <nav className="bg-surface p-6 rounded-2xl border border-outline mb-12">
-        <h2 className="font-display text-lg font-bold mb-4">
-          Table of Contents
-        </h2>
-        <ol className="list-decimal pl-6 space-y-2 text-on-surface-variant text-sm columns-1 md:columns-2 gap-x-8">
-          <li>
-            <a href="#definitions" className="hover:text-accent transition-colors">
-              Definitions
-            </a>
-          </li>
-          <li>
-            <a href="#services" className="hover:text-accent transition-colors">
-              Services and Scope of Work
-            </a>
-          </li>
-          <li>
-            <a href="#payment" className="hover:text-accent transition-colors">
-              Payment Terms and Pricing
-            </a>
-          </li>
-          <li>
-            <a href="#refund" className="hover:text-accent transition-colors">
-              Refund and Cancellation Policy
-            </a>
-          </li>
-          <li>
-            <a href="#delivery" className="hover:text-accent transition-colors">
-              Project Delivery and Timelines
-            </a>
-          </li>
-          <li>
-            <a href="#user-responsibilities" className="hover:text-accent transition-colors">
-              User Responsibilities
-            </a>
-          </li>
-          <li>
-            <a href="#ip" className="hover:text-accent transition-colors">
-              Intellectual Property
-            </a>
-          </li>
-          <li>
-            <a href="#privacy" className="hover:text-accent transition-colors">
+      <div className="space-y-8 text-on-surface-variant text-sm md:text-base leading-relaxed">
+        {/* 1. Introduction */}
+        <section id="introduction">
+          <h2 className="font-display text-2xl md:text-3xl font-medium text-on-surface mb-3">
+            1. Introduction
+          </h2>
+          <p className="mb-4">
+            These terms of service (&ldquo;Terms&rdquo;) as mentioned hereinabove
+            govern the use of products and services provided by{" "}
+            <strong className="text-on-surface">{BUSINESS_INFO.legalName}</strong>{" "}
+            and its affiliates/group companies. All the applications, files,
+            links, texts, contents and associated information as uploaded, saved
+            or downloaded through the website of{" "}
+            <Link href="/" className="underline text-on-surface hover:text-accent">
+              {BUSINESS_INFO.legalName}
+            </Link>{" "}
+            are subject to the terms of service.
+          </p>
+          <p className="mb-4">
+            Our{" "}
+            <Link href="/privacy" className="underline text-on-surface hover:text-accent">
               Privacy Policy
-            </a>
-          </li>
-          <li>
-            <a href="#cookies" className="hover:text-accent transition-colors">
-              Cookie Policy
-            </a>
-          </li>
-          <li>
-            <a href="#seo-disclaimer" className="hover:text-accent transition-colors">
-              SEO and Performance Disclaimer
-            </a>
-          </li>
-          <li>
-            <a href="#ai-disclaimer" className="hover:text-accent transition-colors">
-              AI Solutions Disclaimer
-            </a>
-          </li>
-          <li>
-            <a href="#limitation" className="hover:text-accent transition-colors">
-              Limitation of Liability
-            </a>
-          </li>
-          <li>
-            <a href="#warranty" className="hover:text-accent transition-colors">
-              Warranty and Disclaimer
-            </a>
-          </li>
-          <li>
-            <a href="#indemnification" className="hover:text-accent transition-colors">
-              Indemnification
-            </a>
-          </li>
-          <li>
-            <a href="#confidentiality" className="hover:text-accent transition-colors">
-              Confidentiality
-            </a>
-          </li>
-          <li>
-            <a href="#termination" className="hover:text-accent transition-colors">
-              Termination
-            </a>
-          </li>
-          <li>
-            <a href="#governing-law" className="hover:text-accent transition-colors">
-              Governing Law and Dispute Resolution
-            </a>
-          </li>
-          <li>
-            <a href="#force-majeure" className="hover:text-accent transition-colors">
-              Force Majeure
-            </a>
-          </li>
-          <li>
-            <a href="#severability" className="hover:text-accent transition-colors">
-              Severability
-            </a>
-          </li>
-          <li>
-            <a href="#changes" className="hover:text-accent transition-colors">
-              Changes to These Policies
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className="hover:text-accent transition-colors">
-              Contact Information
-            </a>
-          </li>
-        </ol>
-      </nav>
-
-      {/* Main Content */}
-      <div className="prose prose-gray max-w-none space-y-12">
-        {/* ========== 1. DEFINITIONS ========== */}
-        <section id="definitions">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            1. Definitions
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Throughout these Terms &amp; Policies, the following definitions apply:
+            </Link>{" "}
+            also governs your use of our Service and explains how we collect,
+            safeguard and disclose information that results from your use of our
+            web pages.
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              <strong>&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
-              &ldquo;our&rdquo;</strong> refers to{" "}
-              <strong>Craftly Studio</strong>, a digital agency registered in
-              Vapi, Gujarat, India, providing web development, e-commerce
-              development, custom web applications, SEO services, AI solutions,
-              business automation, branding &amp; UI/UX design, and landing page
-              development services.
-            </li>
-            <li>
-              <strong>&ldquo;Client,&rdquo; &ldquo;you,&rdquo; or
-              &ldquo;your&rdquo;</strong> refers to any individual, business
-              entity, or organization that accesses our website or engages our
-              digital services.
-            </li>
-            <li>
-              <strong>&ldquo;Website&rdquo;</strong> refers to{" "}
-              <strong>craftly-studio.vercel.app</strong> and all associated
-              pages, subdomains, and digital properties operated by Craftly
-              Studio.
-            </li>
-            <li>
-              <strong>&ldquo;Services&rdquo;</strong> refers to all digital
-              solutions offered by Craftly Studio, including custom website
-              development, e-commerce development, custom web applications, SEO
-              optimization, AI-powered solutions, business automation, branding
-              &amp; UI/UX design, landing pages, portfolio websites, and
-              ongoing website maintenance.
-            </li>
-            <li>
-              <strong>&ldquo;Project&rdquo;</strong> refers to any individual
-              engagement, deliverable, or scope of work agreed upon between
-              Craftly Studio and the Client through a written proposal,
-              quotation, or contract.
-            </li>
-            <li>
-              <strong>&ldquo;Deliverables&rdquo;</strong> refers to all work
-              products, designs, source code, content, documentation, and
-              materials produced as part of a Project.
-            </li>
-            <li>
-              <strong>&ldquo;Client Materials&rdquo;</strong> refers to all
-              content, data, images, branding assets, and information provided
-              by the Client for use in a Project.
-            </li>
-          </ul>
-        </section>
-
-        {/* ========== 2. SERVICES AND SCOPE OF WORK ========== */}
-        <section id="services">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            2. Services and Scope of Work
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio provides professional digital solutions tailored to
-            businesses across industries including manufacturing, healthcare,
-            hospitality, real estate, education, CA firms, interior design, and
-            professional services throughout{" "}
-            <strong>Vapi, Daman, Silvassa, Valsad, Dadra and Nagar
-            Haveli</strong>, and surrounding regions in Gujarat, India. Our
-            core service offerings include:
+          <p className="mb-4">
+            Your agreement with us includes these Terms and our Privacy Policy
+            (&ldquo;Agreements&rdquo;). You acknowledge that you have read and
+            understood Agreements, and agree to be bound of them.
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              <strong>
-                <Link
-                  href="/services/website-development"
-                  className="text-accent hover:underline"
-                >
-                  Website Development
-                </Link>
-              </strong>{" "}
-              — Custom websites built with React, Next.js, and TypeScript for
-              businesses in Vapi and Gujarat
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/ecommerce-development"
-                  className="text-accent hover:underline"
-                >
-                  E-commerce Development
-                </Link>
-              </strong>{" "}
-              — Online stores with secure payment gateway integration,
-              inventory management, and mobile-first design
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/custom-web-applications"
-                  className="text-accent hover:underline"
-                >
-                  Custom Web Applications
-                </Link>
-              </strong>{" "}
-              — CRM systems, business dashboards, client portals, and
-              workflow management tools
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/seo-services"
-                  className="text-accent hover:underline"
-                >
-                  SEO Services
-                </Link>
-              </strong>{" "}
-              — Local SEO, technical SEO, on-page optimization, and content
-              structuring to improve Google rankings for businesses in
-              Gujarat
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/ai-solutions"
-                  className="text-accent hover:underline"
-                >
-                  AI Solutions
-                </Link>
-              </strong>{" "}
-              — AI-powered chatbots, content generation, workflow automation,
-              and intelligent business solutions
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/business-automation"
-                  className="text-accent hover:underline"
-                >
-                  Business Automation
-                </Link>
-              </strong>{" "}
-              — Custom CRM development, process digitization, and automated
-              workflow systems
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/branding-ui-ux"
-                  className="text-accent hover:underline"
-                >
-                  Branding &amp; UI/UX Design
-                </Link>
-              </strong>{" "}
-              — Strategic branding, logo design, wireframing, prototyping,
-              and conversion-focused user experience design
-            </li>
-            <li>
-              <strong>
-                <Link
-                  href="/services/landing-pages-portfolio"
-                  className="text-accent hover:underline"
-                >
-                  Landing Pages &amp; Portfolio Websites
-                </Link>
-              </strong>{" "}
-              — High-converting landing pages and stunning portfolio sites
-              for professionals, freelancers, and agencies
-            </li>
-          </ul>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            The specific scope, deliverables, timeline, and pricing for each
-            Project will be defined in a written proposal or quotation provided
-            to the Client prior to the commencement of work. Any work requested
-            beyond the agreed scope will be treated as additional work and billed
-            separately. For details on how we work, visit our{" "}
-            <Link href="/about" className="text-accent hover:underline">
-              About page
-            </Link>
-            .
+          <p>
+            These Terms apply to all visitors, users and others who wish to
+            access or use Service.
           </p>
         </section>
 
-        {/* ========== 3. PAYMENT TERMS AND PRICING ========== */}
-        <section id="payment">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            3. Payment Terms and Pricing
+        {/* 2. Communications */}
+        <section id="communications">
+          <h2 className="font-display text-2xl md:text-3xl font-medium text-on-surface mb-3">
+            2. Communications
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            All quotations provided by Craftly Studio are valid for a period of
-            fifteen (15) calendar days from the date of issue, unless otherwise
-            stated in writing. Pricing is based on the scope of work defined in
-            the quotation and is subject to change if the scope is modified.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            3.1 Payment Schedule
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Unless otherwise agreed upon in writing, the standard payment
-            schedule for web development and digital services is:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-2">
-            <li>
-              <strong>50% advance</strong> — Due upon acceptance of the
-              quotation and prior to commencement of work on the website,
-              e-commerce store, web application, or any digital project.
-            </li>
-            <li>
-              <strong>50% on completion</strong> — Due upon delivery of the
-              final deliverables and prior to the handover of source code,
-              credentials, or deployment of the project to the Client&apos;s
-              hosting environment.
-            </li>
-          </ul>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            For larger Projects exceeding ₹1,00,000 (Indian Rupees One Lakh),
-            a milestone-based payment schedule may be agreed upon. For ongoing
-            website maintenance, SEO retainer services, and business automation
-            subscriptions, payment is due at the beginning of each billing
-            cycle.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            3.2 Payment Methods
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Payments can be made via bank transfer (NEFT/RTGS/IMPS), UPI, or
-            any other method mutually agreed upon. All payments shall be made in
-            Indian Rupees (INR) unless explicitly agreed otherwise in writing.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            3.3 Late Payments
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Invoices not paid within the agreed timeframe will incur a late fee
-            of 1.5% per month on the outstanding amount. Craftly Studio reserves
-            the right to suspend work on any Project where payment is overdue by
-            more than fifteen (15) calendar days until all outstanding dues are
-            cleared. This applies to all services including website development,
-            SEO campaigns, and AI solution deployments.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            3.4 Taxes
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Unless otherwise stated, all prices quoted are exclusive of
-            applicable taxes including Goods and Services Tax (GST). GST will be
-            charged at the prevailing rate as required by Indian law and will be
-            added to all invoices for digital services provided from our Vapi,
-            Gujarat office.
-          </p>
-        </section>
-
-        {/* ========== 4. REFUND AND CANCELLATION POLICY ========== */}
-        <section id="refund">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            4. Refund and Cancellation Policy
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            We understand that business needs change. The following refund and
-            cancellation terms apply to all digital services provided by
-            Craftly Studio, including website development, e-commerce projects,
-            custom web applications, SEO services, and AI solutions.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            4.1 Cancellation by the Client
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            The Client may cancel a Project at any time by providing written
-            notice to Craftly Studio. Upon cancellation, the following terms
-            apply:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-2">
-            <li>
-              <strong>Cancellation before work begins:</strong> A full refund of
-              the advance payment will be issued, minus any non-recoverable
-              third-party costs already incurred (such as domain registration,
-              hosting setup, premium software licenses, or stock asset
-              purchases).
-            </li>
-            <li>
-              <strong>Cancellation after work has begun:</strong> The Client
-              will be invoiced for the percentage of work completed up to the
-              date of cancellation, calculated proportionally against the total
-              project cost. Any advance payment in excess of the work completed
-              will be refunded.
-            </li>
-            <li>
-              <strong>Cancellation after delivery:</strong> No refund will be
-              issued once the final deliverables have been delivered and accepted
-              by the Client.
-            </li>
-            <li>
-              <strong>SEO and retainer cancellations:</strong> For ongoing SEO
-              services, business automation subscriptions, or website
-              maintenance plans, the Client may cancel with fifteen (15) days&apos;
-              written notice. No refund will be issued for the current billing
-              cycle, but no further charges will be incurred.
-            </li>
-          </ul>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            4.2 Cancellation by Craftly Studio
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio reserves the right to cancel a Project if the Client
-            breaches any material term of these Policies, fails to provide
-            required Client Materials within a reasonable timeframe, or engages
-            in conduct that makes the continuation of the Project impractical.
-            In such cases, the Client will be billed for work completed to date,
-            and any advance payment in excess of that amount will be refunded.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            4.3 Refund Processing
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Refunds, where applicable, will be processed within fifteen (15)
-            business days from the date of cancellation approval. Refunds will
-            be made to the original payment method or via bank transfer to the
-            Client&apos;s designated account. No refund will be issued for work
-            that has been completed and delivered, or for third-party costs
-            (domain names, hosting fees, stock images, premium software
-            licenses, API subscriptions) procured on the Client&apos;s behalf.
-          </p>
-        </section>
-
-        {/* ========== 5. PROJECT DELIVERY AND TIMELINES ========== */}
-        <section id="delivery">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            5. Project Delivery and Timelines
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Estimated project timelines are communicated in the initial
-            quotation and may vary depending on the complexity and scope. As a
-            general guideline for our web development services in Vapi and
-            Gujarat:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              <strong>Standard business websites:</strong> 2 to 4 weeks
-            </li>
-            <li>
-              <strong>E-commerce websites:</strong> 3 to 6 weeks
-            </li>
-            <li>
-              <strong>Custom web applications:</strong> 4 to 12 weeks
-            </li>
-            <li>
-              <strong>SEO campaigns:</strong> Ongoing monthly engagement; initial
-              audit and strategy delivered within the first two weeks
-            </li>
-            <li>
-              <strong>AI solutions and automation:</strong> 2 to 8 weeks depending
-              on integration complexity
-            </li>
-          </ul>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Timelines are contingent upon timely receipt of all Client Materials,
-            feedback, and approvals; timely payments as per the agreed schedule;
-            a reasonable number of revision rounds as defined in the project
-            scope; and no significant changes to the project scope after work
-            has commenced.
-          </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Delays caused by the Client, including delayed feedback, delayed
-            content delivery, or scope changes, will result in corresponding
-            extensions to the project timeline. Craftly Studio will communicate
-            any such delays promptly and agree on revised timelines.
-          </p>
-        </section>
-
-        {/* ========== 6. USER RESPONSIBILITIES ========== */}
-        <section id="user-responsibilities">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            6. User Responsibilities
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            When you engage Craftly Studio for website development, SEO
-            services, AI solutions, or any digital service, the Client agrees
-            to:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              Provide all necessary Client Materials (content, images, branding
-              assets, access credentials) in a timely manner to avoid project
-              delays.
-            </li>
-            <li>
-              Designate a primary point of contact with decision-making
-              authority for the Project.
-            </li>
-            <li>
-              Review and provide constructive feedback on deliverables within a
-              reasonable timeframe (typically five to seven business days).
-            </li>
-            <li>
-              Ensure that all Client Materials provided do not infringe upon the
-              intellectual property rights of any third party.
-            </li>
-            <li>
-              Obtain and maintain all necessary licenses, permits, and consents
-              required for their business operations and online presence.
-            </li>
-            <li>
-              Maintain the confidentiality of all login credentials, API keys,
-              and access information shared by Craftly Studio during the course
-              of a Project.
-            </li>
-            <li>
-              Use the Website and services in compliance with all applicable
-              local, state, and national laws of India.
-            </li>
-          </ul>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            For more information about how we work with clients, visit our{" "}
-            <Link href="/about" className="text-accent hover:underline">
-              About page
-            </Link>
-            . If you have any questions, feel free to{" "}
-            <Link href="/contact" className="text-accent hover:underline">
-              contact us
-            </Link>
-            .
-          </p>
-        </section>
-
-        {/* ========== 7. INTELLECTUAL PROPERTY ========== */}
-        <section id="ip">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            7. Intellectual Property
-          </h2>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            7.1 Client Ownership
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Upon full and final payment of all invoiced amounts, the Client
-            receives full ownership of the Deliverables, including all custom
-            designs, source code, and content created specifically for the
-            Project. Craftly Studio assigns all rights, title, and interest in
-            the Deliverables to the Client. This applies to all custom website
-            development, e-commerce stores, web applications, landing pages,
-            and branding work completed for businesses in Vapi, Gujarat, and
-            surrounding areas.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            7.2 Third-Party Components
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Deliverables may incorporate third-party libraries, frameworks,
-            plugins, stock images, fonts, or other materials subject to their
-            own licenses. The Client acknowledges that such components are
-            governed by their respective license terms and Craftly Studio makes
-            no ownership claims over third-party materials.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            7.3 Portfolio and Marketing Rights
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Unless explicitly restricted in writing, Craftly Studio reserves
-            the right to showcase completed Projects in its{" "}
-            <Link href="/portfolio" className="text-accent hover:underline">
-              portfolio
-            </Link>
-            , case studies, marketing materials, and on social media platforms.
-            Client names and logos may be used for promotional purposes. If the
-            Client wishes to restrict this right, they must notify Craftly
-            Studio in writing before the commencement of the Project.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            7.4 Pre-Existing Intellectual Property
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Each party retains ownership of its pre-existing intellectual
-            property. Any pre-existing materials, frameworks, tools, or
-            methodologies owned by Craftly Studio that are used in a Project
-            remain the property of Craftly Studio, and a non-exclusive license
-            is granted to the Client for use as part of the Deliverables.
-          </p>
-        </section>
-
-        {/* ========== 8. PRIVACY POLICY ========== */}
-        <section id="privacy">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            8. Privacy Policy
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio is committed to protecting the privacy and security
-            of your personal information. This section outlines how we collect,
-            use, store, share, and protect data when you visit our website or
-            engage our digital services.
-          </p>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.1 Information We Collect
-          </h3>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant">
-            <li>
-              <strong>Contact Information:</strong> Name, email address, phone
-              number, company name, and business address when you submit an
-              inquiry through our{" "}
-              <Link href="/contact" className="text-accent hover:underline">
-                contact form
-              </Link>
-              , request a consultation, or communicate with us.
-            </li>
-            <li>
-              <strong>Project Information:</strong> Business details, project
-              requirements, branding assets, content, and other materials you
-              provide for website development, e-commerce, or custom web
-              application projects.
-            </li>
-            <li>
-              <strong>Payment Information:</strong> Billing name, billing
-              address, and transaction details. We do not store credit card or
-              debit card numbers on our servers; payment processing is handled
-              by secure third-party payment processors.
-            </li>
-            <li>
-              <strong>Usage Data:</strong> Pages visited, time spent on pages,
-              navigation paths, referral sources, browser type, operating
-              system, device type, and language preferences collected
-              automatically through cookies and analytics tools.
-            </li>
-            <li>
-              <strong>Log Data:</strong> IP address, access times, referrer
-              URLs, and error logs.
-            </li>
-          </ul>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.2 How We Use Your Information
-          </h3>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant">
-            <li>
-              To provide, operate, and maintain our digital services including
-              website development, SEO, AI solutions, branding, and business
-              automation
-            </li>
-            <li>
-              To respond to your inquiries, provide consultation, and send
-              project updates
-            </li>
-            <li>
-              To manage ongoing projects, deliver milestones, and coordinate
-              feedback
-            </li>
-            <li>
-              To process invoices, collect payments, and maintain financial
-              records
-            </li>
-            <li>
-              To analyze usage patterns, optimize website performance, and
-              improve user experience
-            </li>
-            <li>
-              To send newsletters, growth tips, and promotional content about
-              our services (you may opt out at any time)
-            </li>
-            <li>
-              To detect, prevent, and address unauthorized access, fraud, and
-              security threats
-            </li>
-            <li>
-              To comply with applicable laws, regulations, and legal processes
-              in India
-            </li>
-          </ul>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.3 How We Share Your Information
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            We do not sell, rent, or trade your personal information to third
-            parties for their marketing purposes. We may share your information
-            with trusted service providers (hosting via Vercel, database via
-            Firebase, payment processors, email delivery, analytics) who have
-            access only as needed to perform their services and are
-            contractually obligated to protect your data. We may also disclose
-            information when required by law or in connection with a business
-            transfer.
-          </p>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.4 Data Storage and Security
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Your information is stored on secure servers provided by Firebase
-            (Google Cloud Platform) and is protected by industry-standard
-            security measures including TLS/SSL encryption, Firebase
-            Authentication with role-based access control, secure database
-            rules, and limited access by authorized personnel only. While we
-            implement robust security measures, no method of electronic
-            transmission or storage is 100% secure.
-          </p>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.5 Data Retention
-          </h3>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant">
-            <li>
-              <strong>Inquiry Data:</strong> Up to two (2) years from last
-              communication
-            </li>
-            <li>
-              <strong>Project Data:</strong> Duration of business relationship
-              plus five (5) years for legal and accounting purposes
-            </li>
-            <li>
-              <strong>Analytics Data:</strong> Aggregated and anonymized after
-              twenty-six (26) months
-            </li>
-            <li>
-              <strong>Admin CMS Accounts:</strong> Deleted within thirty (30)
-              days of account deactivation
-            </li>
-          </ul>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.6 Your Rights
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            You have the right to access, correct, delete, or restrict
-            processing of your personal information. You may also object to
-            direct marketing and request data portability. To exercise any of
-            these rights, contact us at{" "}
+          <p>
+            By using our Service, you agree to subscribe to newsletters, marketing
+            or promotional materials and other information we may send. However,
+            you may opt out of receiving any, or all, of these communications from
+            us by following the unsubscribe link or by emailing at{" "}
             <a
-              href="mailto:craftly.studio.vapi@gmail.com"
+              href={`mailto:${BUSINESS_INFO.email}`}
+              className="underline text-on-surface hover:text-accent"
+            >
+              {BUSINESS_INFO.email}
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* 3. Purchases */}
+        <section id="purchases">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            3. Purchases
+          </h2>
+          <p className="mb-4">
+            If you wish to purchase any product or service made available through
+            Service (&ldquo;Purchase&rdquo;), you may be asked to supply certain
+            information relevant to your Purchase including, without limitation,
+            your business details, billing address, contact information, and
+            payment details.
+          </p>
+          <p className="mb-4">
+            You represent and warrant that: (i) you have the legal right to use
+            any payment method(s) in connection with any Purchase; and that (ii)
+            the information you supply to us is true, correct and complete.
+          </p>
+          <p className="mb-4">
+            We may employ the use of third-party services for the purpose of
+            facilitating payment and the completion of Purchases. By submitting your
+            information, you grant us the right to provide the information to
+            these third parties subject to our Privacy Policy.
+          </p>
+          <p>
+            We reserve the right to refuse or cancel your order or project
+            engagement at any time for reasons including but not limited to:
+            service availability, errors in the description or price of the
+            service, error in your order, or other reasons including suspected
+            fraud or unauthorized transactions.
+          </p>
+        </section>
+
+        {/* 4. Contests, Sweepstakes and Promotions */}
+        <section id="promotions">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            4. Contests, Sweepstakes and Promotions
+          </h2>
+          <p>
+            Any contests, sweepstakes or other promotions (collectively,
+            &ldquo;Promotions&rdquo;) made available through Service may be
+            governed by rules that are separate from these Terms of Service. If
+            you participate in any Promotions, please review the applicable rules
+            as well as our Privacy Policy. If the rules for a Promotion conflict
+            with these Terms of Service, Promotion rules will apply.
+          </p>
+        </section>
+
+        {/* 5. Refunds */}
+        <section id="refunds">
+          <h2 className="font-display text-2xl md:text-3xl font-medium text-on-surface mb-3">
+            5. Refunds
+          </h2>
+          <p>
+            Refunds and cancellations for our services are governed by our{" "}
+            <Link
+              href="/refund-policy"
+              className="underline text-on-surface hover:text-accent"
+            >
+              Refund &amp; Cancellation Policy
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* 6. Content */}
+        <section id="content">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            6. Content
+          </h2>
+          <p className="mb-4">
+            Our Service allows you to post, link, store, share and otherwise make
+            available certain information, text, graphics, videos, or other
+            material (&ldquo;Content&rdquo;). You are responsible for Content that
+            you post on or through Service, including its legality, reliability,
+            and appropriateness.
+          </p>
+          <p className="mb-4">
+            By posting or providing Content on or through Service, you represent
+            and warrant that: (i) Content is yours (you own it) and/or you have
+            the right to use it and the right to grant us the rights and license
+            as provided in these Terms, and (ii) that the posting of your Content
+            on or through Service does not violate the privacy rights, publicity
+            rights, copyrights, contract rights or any other rights of any person
+            or entity. We reserve the right to terminate the account or engagement
+            of anyone found to be infringing on a copyright.
+          </p>
+          <p className="mb-4">
+            You retain any and all of your rights to any Content you submit, post
+            or display on or through Service and you are responsible for
+            protecting those rights. We take no responsibility and assume no
+            liability for Content you or any third party posts on or through
+            Service.
+          </p>
+          <p>
+            {BUSINESS_INFO.name} has the right but not the obligation to monitor
+            and edit all Content provided by users. Content found on or through
+            this Service are the property of {BUSINESS_INFO.name} or used with
+            permission. You may not distribute, modify, transmit, reuse, download,
+            repost, copy, or use said Content, whether in whole or in part, for
+            commercial purposes or for personal gain, without express advance
+            written permission from us.
+          </p>
+        </section>
+
+        {/* 7. Prohibited Uses */}
+        <section id="prohibited-uses">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            7. Prohibited Uses
+          </h2>
+          <p className="mb-4">
+            You may use Service only for lawful purposes and in accordance with
+            Terms. You agree not to use Service:
+          </p>
+          <ul className="list-disc pl-6 space-y-2 mb-6">
+            <li>
+              In any way that violates any applicable national or international
+              law or regulation.
+            </li>
+            <li>
+              For the purpose of exploiting, harming, or attempting to exploit or
+              harm minors in any way by exposing them to inappropriate content or
+              otherwise.
+            </li>
+            <li>
+              To transmit, or procure the sending of, any advertising or
+              promotional material, including any &ldquo;junk mail&rdquo;,
+              &ldquo;chain letter,&rdquo; &ldquo;spam,&rdquo; or any other similar
+              solicitation.
+            </li>
+            <li>
+              To impersonate or attempt to impersonate Company, a Company
+              employee, another user, or any other person or entity.
+            </li>
+            <li>
+              In any way that infringes upon the rights of others, or in any way
+              is illegal, threatening, fraudulent, or harmful, or in connection
+              with any unlawful, illegal, fraudulent, or harmful purpose or
+              activity.
+            </li>
+            <li>
+              To engage in any other conduct that restricts or inhibits
+              anyone&apos;s use or enjoyment of Service, or which, as determined
+              by us, may harm or offend Company or users of Service or expose them
+              to liability.
+            </li>
+          </ul>
+          <p className="mb-4">Additionally, you agree not to:</p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li>
+              Use Service in any manner that could disable, overburden, damage, or
+              impair Service or interfere with any other party&apos;s use of
+              Service, including their ability to engage in real-time activities
+              through Service.
+            </li>
+            <li>
+              Use any robot, spider, or other automatic device, process, or means
+              to access Service for any purpose, including monitoring or copying
+              any of the material on Service.
+            </li>
+            <li>
+              Use any manual process to monitor or copy any of the material on
+              Service or for any other unauthorized purpose without our prior
+              written consent.
+            </li>
+            <li>
+              Use any device, software, or routine that interferes with the proper
+              working of Service.
+            </li>
+            <li>
+              Introduce any viruses, trojan horses, worms, logic bombs, or other
+              material which is malicious or technologically harmful.
+            </li>
+            <li>
+              Attempt to gain unauthorized access to, interfere with, damage, or
+              disrupt any parts of Service, the server on which Service is stored,
+              or any server, computer, or database connected to Service.
+            </li>
+            <li>
+              Attack Service via a denial-of-service attack or a distributed
+              denial-of-service attack.
+            </li>
+            <li>
+              Take any action that may damage or falsify Company rating or
+              reputation.
+            </li>
+            <li>
+              Otherwise attempt to interfere with the proper working of Service.
+            </li>
+          </ul>
+        </section>
+
+        {/* 8. Analytics */}
+        <section id="analytics">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            8. Analytics
+          </h2>
+          <p>
+            We may use third-party Service Providers to monitor and analyze the
+            use of our Service.
+          </p>
+        </section>
+
+        {/* 9. No Use By Minors */}
+        <section id="no-use-by-minors">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            9. No Use By Minors
+          </h2>
+          <p>
+            Service is intended only for access and use by individuals at least
+            eighteen (18) years old. By accessing or using Service, you warrant
+            and represent that you are at least eighteen (18) years of age and
+            with the full authority, right, and capacity to enter into this
+            agreement and abide by all of the terms and conditions of Terms. If
+            you are not at least eighteen (18) years old, you are prohibited from
+            both the access and usage of Service.
+          </p>
+        </section>
+
+        {/* 10. Accounts */}
+        <section id="accounts">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            10. Accounts
+          </h2>
+          <p className="mb-4">
+            When you create an account or portal profile with us, you guarantee
+            that the information you provide us is accurate, complete, and
+            current at all times. Inaccurate, incomplete, or obsolete
+            information may result in the immediate termination of your account
+            on Service.
+          </p>
+          <p className="mb-4">
+            You are responsible for maintaining the confidentiality of your
+            account and password, including but not limited to the restriction of
+            access to your computer and/or account. You agree to accept
+            responsibility for any and all activities or actions that occur under
+            your account and/or password, whether your password is with our
+            Service or a third-party service. You must notify us immediately upon
+            becoming aware of any breach of security or unauthorized use of your
+            account.
+          </p>
+          <p>
+            You may not use as a username the name of another person or entity or
+            that is not lawfully available for use, a name or trademark that is
+            subject to any rights of another person or entity other than you,
+            without appropriate authorization. We reserve the right to refuse
+            service, terminate accounts, remove or edit content, or cancel orders
+            in our sole discretion.
+          </p>
+        </section>
+
+        {/* 11. Intellectual Property */}
+        <section id="intellectual-property">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            11. Intellectual Property
+          </h2>
+          <p className="mb-4">
+            Service and its original content (excluding Content provided by
+            users), features and functionality are and will remain the exclusive
+            property of <strong>{BUSINESS_INFO.legalName}</strong> and its
+            licensors. Service is protected by copyright, trademark, and other
+            laws of India and foreign countries. Our trademarks may not be used in
+            connection with any product or service without the prior written
+            consent of {BUSINESS_INFO.legalName}.
+          </p>
+          <p>
+            Ownership of custom client deliverables created under a paid project
+            agreement is governed by the applicable project proposal or statement
+            of work upon receipt of full payment.
+          </p>
+        </section>
+
+        {/* 12. Copyright Policy */}
+        <section id="copyright-policy">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            12. Copyright Policy
+          </h2>
+          <p className="mb-4">
+            We respect the intellectual property rights of others. It is our
+            policy to respond to any claim that Content posted on Service
+            infringes on the copyright or other intellectual property rights
+            (&ldquo;Infringement&rdquo;) of any person or entity.
+          </p>
+          <p className="mb-4">
+            If you are a copyright owner, or authorized on behalf of one, and you
+            believe that the copyrighted work has been copied in a way that
+            constitutes copyright infringement, please submit your claim via
+            email to{" "}
+            <a
+              href={`mailto:${BUSINESS_INFO.email}`}
               className="text-accent hover:underline"
             >
-              craftly.studio.vapi@gmail.com
+              {BUSINESS_INFO.email}
             </a>
-            . We will respond within thirty (30) calendar days.
+            , with the subject line: &ldquo;Copyright Infringement&rdquo; and
+            include in your claim a detailed description of the alleged
+            Infringement.
           </p>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.7 Children&apos;s Privacy
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Our website and services are not directed at individuals under the
-            age of eighteen (18). We do not knowingly collect personal
-            information from children.
-          </p>
-
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            8.8 International Data Transfers
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio is based in Vapi, Gujarat, India. Our service
-            providers may operate data centers globally. By using our website or
-            services, you consent to the transfer of your information to
-            countries other than your own. We take appropriate steps to ensure
-            your data receives adequate protection through contractual
-            safeguards.
+          <p>
+            You may be held accountable for damages (including costs and
+            attorneys&apos; fees) for misrepresentation or bad-faith claims on the
+            infringement of any Content found on and/or through Service on your
+            copyright.
           </p>
         </section>
 
-        {/* ========== 9. COOKIE POLICY ========== */}
-        <section id="cookies">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            9. Cookie Policy
+        {/* 13. Error Reporting and Feedback */}
+        <section id="error-reporting">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            13. Error Reporting and Feedback
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Our website uses cookies to enhance your browsing experience. Cookies
-            are small text files placed on your device when you visit a website.
-            We use the following types of cookies:
+          <p className="mb-4">
+            You may provide us either directly at{" "}
+            <a
+              href={`mailto:${BUSINESS_INFO.email}`}
+              className="text-accent hover:underline"
+            >
+              {BUSINESS_INFO.email}
+            </a>{" "}
+            or via third-party sites and tools with information and feedback
+            concerning errors, suggestions for improvements, ideas, problems,
+            complaints, and other matters related to our Service
+            (&ldquo;Feedback&rdquo;).
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              <strong>Essential Cookies:</strong> Required for the website to
-              function correctly (session management, security tokens). These
-              cannot be disabled.
-            </li>
-            <li>
-              <strong>Analytics Cookies:</strong> Help us understand how
-              visitors interact with our website by collecting anonymous usage
-              data. We use Google Analytics for this purpose.
-            </li>
-            <li>
-              <strong>Preference Cookies:</strong> Remember your settings and
-              preferences (language, region) to provide a personalized
-              experience.
-            </li>
-          </ul>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            You can control and manage cookies through your browser settings.
-            Disabling essential cookies may impair the functionality of the
-            website. For more information on managing cookies, consult your
-            browser&apos;s help documentation.
+          <p>
+            You acknowledge and agree that: (i) you shall not retain, acquire or
+            assert any intellectual property right or other right, title or
+            interest in or to the Feedback; (ii) Company may have development
+            ideas similar to the Feedback; (iii) Feedback does not contain
+            confidential information or proprietary information from you or any
+            third party; and (iv) Company is not under any obligation of
+            confidentiality with respect to the Feedback. In the event the
+            transfer of the ownership to the Feedback is not possible due to
+            applicable mandatory laws, you grant Company and its affiliates an
+            exclusive, transferable, irrevocable, free-of-charge, sub-licensable,
+            unlimited and perpetual right to use (including copy, modify, create
+            derivative works, publish, distribute and commercialize) Feedback in
+            any manner and for any purpose.
           </p>
         </section>
 
-        {/* ========== 10. SEO AND PERFORMANCE DISCLAIMER ========== */}
-        <section id="seo-disclaimer">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            10. SEO and Performance Disclaimer
+        {/* 14. Links To Other Web Sites */}
+        <section id="links-to-other-websites">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            14. Links To Other Web Sites
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio implements industry-standard best practices for
-            search engine optimization, including technical SEO, on-page
-            optimization, local SEO, and content structuring. Our SEO services
-            are designed to improve online visibility for businesses in{" "}
-            <strong>Vapi, Gujarat</strong>, and surrounding areas including{" "}
-            <strong>Daman, Silvassa, Valsad, and Dadra and Nagar
-            Haveli</strong>.
+          <p className="mb-4">
+            Our Service may contain links to third-party web sites or services
+            that are not owned or controlled by {BUSINESS_INFO.name}.
           </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            However, search engine rankings are influenced by numerous factors
-            outside our control, including competition, market conditions,
-            search engine algorithm changes, and the Client&apos;s own business
-            activities. <strong>Craftly Studio does not guarantee specific
-            search engine rankings, positions, or traffic levels.</strong> Any
-            references to past performance or results achieved for other clients
-            are illustrative and should not be interpreted as a guarantee of
-            future outcomes.
+          <p className="mb-4">
+            {BUSINESS_INFO.name} has no control over, and assumes no
+            responsibility for the content, privacy policies, or practices of any
+            third-party web sites or services. We do not warrant the offerings of
+            any of these entities/individuals or their websites.
+          </p>
+          <p>
+            YOU ACKNOWLEDGE AND AGREE THAT COMPANY SHALL NOT BE RESPONSIBLE OR
+            LIABLE, DIRECTLY OR INDIRECTLY, FOR ANY DAMAGE OR LOSS CAUSED OR
+            ALLEGED TO BE CAUSED BY OR IN CONNECTION WITH USE OF OR RELIANCE ON
+            ANY SUCH CONTENT, GOODS OR SERVICES AVAILABLE ON OR THROUGH ANY SUCH
+            THIRD-PARTY WEB SITES OR SERVICES. WE STRONGLY ADVISE YOU TO READ THE
+            TERMS OF SERVICE AND PRIVACY POLICIES OF ANY THIRD-PARTY WEB SITES OR
+            SERVICES THAT YOU VISIT.
           </p>
         </section>
 
-        {/* ========== 11. AI SOLUTIONS DISCLAIMER ========== */}
-        <section id="ai-disclaimer">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            11. AI Solutions Disclaimer
+        {/* 15. Disclaimer Of Warranty */}
+        <section id="disclaimer-of-warranty">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            15. Disclaimer Of Warranty
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio offers AI-powered solutions including chatbots,
-            content generation tools, workflow automation, and intelligent
-            business solutions. The Client acknowledges that:
+          <p className="mb-4">
+            THESE SERVICES ARE PROVIDED BY COMPANY ON AN &ldquo;AS IS&rdquo; AND
+            &ldquo;AS AVAILABLE&rdquo; BASIS. COMPANY MAKES NO REPRESENTATIONS OR
+            WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, AS TO THE OPERATION OF
+            THEIR SERVICES, OR THE INFORMATION, CONTENT OR MATERIALS INCLUDED
+            THEREIN. YOU EXPRESSLY AGREE THAT YOUR USE OF THESE SERVICES, THEIR
+            CONTENT, AND ANY SERVICES OR ITEMS OBTAINED FROM US IS AT YOUR SOLE
+            RISK.
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              AI-generated content may require human review for accuracy, tone,
-              and compliance with applicable laws.
-            </li>
-            <li>
-              AI model outputs are probabilistic and may not always be perfectly
-              accurate or appropriate.
-            </li>
-            <li>
-              Integration with third-party AI services (such as OpenAI, Google
-              Gemini, or other providers) is subject to the terms and
-              limitations of those providers.
-            </li>
-            <li>
-              The Client is responsible for ensuring that the use of AI-generated
-              content and automated communications complies with applicable laws
-              and regulations in their jurisdiction.
-            </li>
-          </ul>
+          <p className="mb-4">
+            NEITHER COMPANY NOR ANY PERSON ASSOCIATED WITH COMPANY MAKES ANY
+            WARRANTY OR REPRESENTATION WITH RESPECT TO THE COMPLETENESS,
+            SECURITY, RELIABILITY, QUALITY, ACCURACY, OR AVAILABILITY OF THE
+            SERVICES. WITHOUT LIMITING THE FOREGOING, NEITHER COMPANY NOR ANYONE
+            ASSOCIATED WITH COMPANY REPRESENTS OR WARRANTS THAT THE SERVICES,
+            THEIR CONTENT, OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE SERVICES
+            WILL BE ACCURATE, RELIABLE, ERROR-FREE, OR UNINTERRUPTED, THAT DEFECTS
+            WILL BE CORRECTED, THAT THE SERVICES OR THE SERVER THAT MAKES IT
+            AVAILABLE ARE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS OR THAT THE
+            SERVICES OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE SERVICES WILL
+            OTHERWISE MEET YOUR NEEDS OR EXPECTATIONS.
+          </p>
+          <p>
+            COMPANY HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS
+            OR IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO ANY
+            WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT, AND FITNESS FOR
+            PARTICULAR PURPOSE. THE FOREGOING DOES NOT AFFECT ANY WARRANTIES WHICH
+            CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.
+          </p>
         </section>
 
-        {/* ========== 12. LIMITATION OF LIABILITY ========== */}
-        <section id="limitation">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            12. Limitation of Liability
+        {/* 16. Limitation Of Liability */}
+        <section id="limitation-of-liability">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            16. Limitation Of Liability
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            To the maximum extent permitted by applicable law, Craftly Studio
-            shall not be liable for any indirect, incidental, special,
-            consequential, or punitive damages arising out of or related to the
-            use of the website or the services, including but not limited to
-            loss of profits, data, business opportunities, or goodwill.
-          </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Craftly Studio&apos;s total aggregate liability for any claims
-            arising out of or related to any single Project shall not exceed
-            the total amount paid by the Client to Craftly Studio for that
-            specific Project.
-          </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Craftly Studio is not responsible for:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-2">
-            <li>
-              Downtime or interruptions caused by third-party hosting providers
-              or infrastructure.
-            </li>
-            <li>
-              Loss of data resulting from hardware failure, software bugs, or
-              malicious attacks beyond our reasonable control.
-            </li>
-            <li>
-              Actions or omissions of third-party service providers integrated
-              into the Deliverables.
-            </li>
-            <li>
-              Business losses resulting from website downtime, search engine
-              algorithm changes, or market conditions.
-            </li>
-          </ul>
-        </section>
-
-        {/* ========== 13. WARRANTY AND DISCLAIMER ========== */}
-        <section id="warranty">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            13. Warranty and Disclaimer
-          </h2>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            13.1 Workmanship Warranty
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio warrants that all Deliverables will be free from
-            material defects in workmanship and will conform to the
-            specifications defined in the project proposal for a period of
-            thirty (30) calendar days following final delivery. During this
-            period, Craftly Studio will rectify, at no additional cost, any
-            defects attributable to our work on the website, e-commerce store,
-            web application, or any other digital deliverable.
-          </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            13.2 General Disclaimer
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            Except as expressly stated in Section 13.1, the website and all
-            services are provided on an &ldquo;as is&rdquo; and &ldquo;as
-            available&rdquo; basis without warranties of any kind, whether
-            express or implied, including but not limited to implied warranties
-            of merchantability, fitness for a particular purpose, and
-            non-infringement. Craftly Studio does not warrant that the website
-            will be uninterrupted, error-free, or free from harmful components.
+          <p>
+            EXCEPT AS PROHIBITED BY LAW, YOU WILL HOLD US AND OUR OFFICERS,
+            DIRECTORS, EMPLOYEES, AND AGENTS HARMLESS FOR ANY INDIRECT, PUNITIVE,
+            SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGE, HOWEVER IT ARISES
+            (INCLUDING ATTORNEYS&apos; FEES AND ALL RELATED COSTS AND EXPENSES OF
+            LITIGATION AND ARBITRATION, OR AT TRIAL OR ON APPEAL, IF ANY, WHETHER
+            OR NOT LITIGATION OR ARBITRATION IS INSTITUTED), WHETHER IN AN ACTION
+            OF CONTRACT, NEGLIGENCE, OR OTHER TORTIOUS ACTION, OR ARISING OUT OF
+            OR IN CONNECTION WITH THIS AGREEMENT, INCLUDING WITHOUT LIMITATION ANY
+            CLAIM FOR PERSONAL INJURY OR PROPERTY DAMAGE, ARISING FROM THIS
+            AGREEMENT AND ANY VIOLATION BY YOU OF ANY FEDERAL, STATE, OR LOCAL
+            LAWS, STATUTES, RULES, OR REGULATIONS, EVEN IF COMPANY HAS BEEN
+            PREVIOUSLY ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. IF THERE IS
+            LIABILITY FOUND ON THE PART OF COMPANY, IT WILL BE LIMITED TO THE
+            AMOUNT PAID FOR THE PRODUCTS AND/OR SERVICES, AND UNDER NO
+            CIRCUMSTANCES WILL THERE BE CONSEQUENTIAL OR PUNITIVE DAMAGES.
           </p>
         </section>
 
-        {/* ========== 14. INDEMNIFICATION ========== */}
-        <section id="indemnification">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            14. Indemnification
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            The Client agrees to indemnify, defend, and hold harmless Craftly
-            Studio, its owners, employees, and affiliates from and against any
-            and all claims, losses, liabilities, damages, costs, and expenses
-            (including reasonable attorney fees) arising out of or related to:
-          </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>The Client&apos;s use of the website or services.</li>
-            <li>
-              Any Client Materials that infringe the intellectual property
-              rights of third parties.
-            </li>
-            <li>
-              The Client&apos;s violation of any applicable law or regulation.
-            </li>
-            <li>
-              Any dispute between the Client and a third party arising from the
-              Client&apos;s business operations or online presence.
-            </li>
-          </ul>
-        </section>
-
-        {/* ========== 15. CONFIDENTIALITY ========== */}
-        <section id="confidentiality">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            15. Confidentiality
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Both parties agree to keep confidential all non-public information
-            received from the other party in connection with a Project,
-            including business strategies, proprietary data, login credentials,
-            API keys, and technical details. This obligation survives the
-            termination of the business relationship for a period of two (2)
-            years.
-          </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Neither party will disclose the other party&apos;s confidential
-            information to any third party without prior written consent, except
-            as required by law or to employees and contractors who have a need
-            to know and are bound by equivalent confidentiality obligations.
-          </p>
-        </section>
-
-        {/* ========== 16. TERMINATION ========== */}
+        {/* 17. Termination */}
         <section id="termination">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            16. Termination
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            17. Termination
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Either party may terminate the business relationship under the
-            following circumstances:
+          <p className="mb-4">
+            We may terminate or suspend your account and bar access to Service
+            immediately, without prior notice or liability, under our sole
+            discretion, for any reason whatsoever and without limitation,
+            including but not limited to a breach of Terms.
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-on-surface-variant mt-4">
-            <li>
-              <strong>For cause:</strong> Either party may terminate immediately
-              upon written notice if the other party materially breaches these
-              Terms and fails to cure such breach within fifteen (15) calendar
-              days of receiving written notice thereof.
-            </li>
-            <li>
-              <strong>For convenience:</strong> Either party may terminate with
-              thirty (30) calendar days&apos; written notice. In such cases,
-              the Client will be billed for all work completed to date, and any
-              excess advance payment will be refunded as per Section 4.
-            </li>
-          </ul>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Upon termination, all completed Deliverables for which payment has
-            been received will be transferred to the Client. Craftly Studio
-            will cooperate in good faith to ensure a smooth transition of
-            website files, source code, hosting credentials, and any other
-            project assets.
+          <p className="mb-4">
+            If you wish to terminate your account, you may simply discontinue
+            using Service.
+          </p>
+          <p>
+            All provisions of Terms which by their nature should survive
+            termination shall survive termination, including, without limitation,
+            ownership provisions, warranty disclaimers, indemnity and limitations
+            of liability.
           </p>
         </section>
 
-        {/* ========== 17. GOVERNING LAW AND DISPUTE RESOLUTION ========== */}
+        {/* 18. Governing Law */}
         <section id="governing-law">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            17. Governing Law and Dispute Resolution
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            18. Governing Law
           </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            These Terms &amp; Policies shall be governed by and construed in
-            accordance with the laws of India, specifically the Indian Contract
-            Act, 1872, the Information Technology Act, 2000, the Digital
-            Personal Data Protection Act, 2023, and other applicable central
-            and state legislation.
+          <p>
+            These Terms shall be governed and construed in accordance with the laws
+            of <strong>India</strong>, without regard to its conflict of law
+            provisions. Any disputes arising under these Terms shall be subject
+            to the exclusive jurisdiction of the courts in Valsad / Vapi,
+            Gujarat, India. These Terms constitute the entire agreement between
+            us regarding our Service and supersede any prior agreements.
           </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            In the event of any dispute arising out of or relating to these
-            Policies or the Services, the parties shall first attempt to resolve
-            the dispute through good-faith negotiation. If the dispute cannot be
-            resolved through negotiation within thirty (30) calendar days, either
-            party may submit the dispute to arbitration in accordance with the
-            Arbitration and Conciliation Act, 1996. The seat of arbitration
-            shall be <strong>Vapi, Gujarat, India</strong>, and the proceedings
-            shall be conducted in English.
+        </section>
+
+        {/* 19. Changes To Service */}
+        <section id="changes-to-service">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            19. Changes To Service
+          </h2>
+          <p>
+            We reserve the right to withdraw or amend our Service, and any service
+            or material we provide via Service, in our sole discretion without
+            notice. We will not be liable if for any reason all or any part of
+            Service is unavailable at any time or for any period. From time to
+            time, we may restrict access to some parts of Service, or the entire
+            Service, to users, including registered users.
           </p>
-          <h3 className="font-display text-lg font-bold mt-6 mb-3">
-            17.1 Grievance Officer
-          </h3>
-          <p className="text-on-surface-variant leading-relaxed">
-            In accordance with the Information Technology Act, 2000 and the
-            Information Technology (Reasonable Security Practices and Procedures
-            and Sensitive Personal Data or Information) Rules, 2011, the
-            designated Grievance Officer for Craftly Studio can be contacted at{" "}
+        </section>
+
+        {/* 20. Amendments To Terms */}
+        <section id="amendments-to-terms">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            20. Amendments To Terms
+          </h2>
+          <p className="mb-4">
+            We may amend Terms at any time by posting the amended terms on this
+            site. It is your responsibility to review these Terms periodically.
+          </p>
+          <p>
+            Your continued use of the Platform following the posting of revised
+            Terms means that you accept and agree to the changes. You are expected
+            to check this page frequently so you are aware of any changes, as
+            they are binding on you. By continuing to access or use our Service
+            after any revisions become effective, you agree to be bound by the
+            revised terms. If you do not agree to the new terms, you are no longer
+            authorized to use Service.
+          </p>
+        </section>
+
+        {/* 21. Waiver And Severability */}
+        <section id="waiver-and-severability">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            21. Waiver And Severability
+          </h2>
+          <p className="mb-4">
+            No waiver by Company of any term or condition set forth in Terms shall
+            be deemed a further or continuing waiver of such term or condition or
+            a waiver of any other term or condition, and any failure of Company to
+            assert a right or provision under Terms shall not constitute a waiver
+            of such right or provision.
+          </p>
+          <p>
+            If any provision of Terms is held by a court or other tribunal of
+            competent jurisdiction to be invalid, illegal or unenforceable for any
+            reason, such provision shall be eliminated or limited to the minimum
+            extent such that the remaining provisions of Terms will continue in
+            full force and effect.
+          </p>
+        </section>
+
+        {/* 22. Acknowledgement */}
+        <section id="acknowledgement">
+          <h2 className="font-display text-2xl font-bold text-on-surface mb-4">
+            22. Acknowledgement
+          </h2>
+          <p>
+            BY USING SERVICE OR OTHER SERVICES PROVIDED BY US, YOU ACKNOWLEDGE
+            THAT YOU HAVE READ THESE TERMS OF SERVICE AND AGREE TO BE BOUND BY
+            THEM.
+          </p>
+        </section>
+
+        {/* 23. Contact Us */}
+        <section id="contact-us">
+          <h2 className="font-display text-2xl md:text-3xl font-medium text-on-surface mb-3">
+            23. Contact Us
+          </h2>
+          <p>
+            Please send your feedback, comments, requests for technical support
+            by email:{" "}
             <a
-              href="mailto:craftly.studio.vapi@gmail.com"
-              className="text-accent hover:underline"
+              href={`mailto:${BUSINESS_INFO.email}`}
+              className="underline text-on-surface hover:text-accent"
             >
-              craftly.studio.vapi@gmail.com
+              {BUSINESS_INFO.email}
             </a>
-            . We will endeavor to resolve your grievance within thirty (30)
-            calendar days.
-          </p>
-        </section>
-
-        {/* ========== 18. FORCE MAJEURE ========== */}
-        <section id="force-majeure">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            18. Force Majeure
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Neither party shall be liable for any delay or failure in
-            performance resulting from causes beyond its reasonable control,
-            including but not limited to natural disasters, acts of government,
-            power failures, internet outages, pandemics, labor disputes, or acts
-            of terrorism. The affected party shall promptly notify the other
-            party and take reasonable steps to mitigate the impact of the force
-            majeure event.
-          </p>
-        </section>
-
-        {/* ========== 19. SEVERABILITY ========== */}
-        <section id="severability">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            19. Severability
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            If any provision of these Terms &amp; Policies is held to be
-            invalid, illegal, or unenforceable by a court of competent
-            jurisdiction, the remaining provisions shall continue in full force
-            and effect. The invalid provision will be modified to the minimum
-            extent necessary to make it valid and enforceable while preserving
-            the original intent of the parties.
-          </p>
-        </section>
-
-        {/* ========== 20. CHANGES TO THESE POLICIES ========== */}
-        <section id="changes">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            20. Changes to These Policies
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            Craftly Studio reserves the right to modify these Terms &amp;
-            Policies at any time to reflect changes in our practices,
-            technology, legal requirements, or business operations. When we make
-            material changes, we will update the &ldquo;Last updated&rdquo; date
-            at the top of this page and, where appropriate, notify you via
-            email or a prominent notice on the website.
-          </p>
-          <p className="text-on-surface-variant leading-relaxed mt-4">
-            Your continued use of the website or services after any such
-            modifications constitutes your acceptance of the revised Policies.
-            We encourage you to review this page periodically. These Policies,
-            together with any project proposal, quotation, or written agreement
-            signed by both parties, constitute the entire agreement between
-            Craftly Studio and the Client regarding the subject matter herein
-            and supersede all prior and contemporaneous agreements,
-            representations, and understandings, whether written or oral.
-          </p>
-        </section>
-
-        {/* ========== 21. CONTACT INFORMATION ========== */}
-        <section id="contact">
-          <h2 className="font-display text-2xl font-bold mb-4">
-            21. Contact Information
-          </h2>
-          <p className="text-on-surface-variant leading-relaxed">
-            If you have any questions, concerns, or requests regarding these
-            Terms &amp; Policies, our privacy practices, or any of our digital
-            services — whether it&apos;s website development, e-commerce
-            solutions, SEO services, AI-powered tools, business automation, or
-            branding &amp; UI/UX design — please reach out to us:
-          </p>
-          <div className="bg-surface p-6 rounded-2xl border border-outline mt-4">
-            <p className="text-on-surface-variant">
-              <strong>Craftly Studio</strong>
-            </p>
-            <p className="text-on-surface-variant">
-              Vapi, Gujarat, India — 396191
-            </p>
-            <p className="text-on-surface-variant">
-              Email:{" "}
-              <a
-                href="mailto:craftly.studio.vapi@gmail.com"
-                className="text-accent hover:underline"
-              >
-                craftly.studio.vapi@gmail.com
-              </a>
-            </p>
-
-            <p className="text-on-surface-variant mt-4">
-              <Link
-                href="/contact"
-                className="text-accent hover:underline font-medium"
-              >
-                Visit our Contact Page &rarr;
-              </Link>
-            </p>
-          </div>
-          <p className="text-on-surface-variant leading-relaxed mt-6 text-sm">
-            This document is provided for informational purposes and does not
-            constitute legal advice. Craftly Studio recommends consulting with
-            a qualified legal professional for advice specific to your business
-            needs. For more about our company, visit our{" "}
-            <Link href="/about" className="text-accent hover:underline">
-              About page
-            </Link>
-            , or explore our{" "}
-            <Link href="/services" className="text-accent hover:underline">
-              services
-            </Link>
-            ,{" "}
-            <Link href="/portfolio" className="text-accent hover:underline">
-              portfolio
-            </Link>
-            , and{" "}
-            <Link href="/blog" className="text-accent hover:underline">
-              blog
-            </Link>
             .
           </p>
         </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { 
   Zap, Search, Cpu, Sliders, 
   Layers, MessageSquare, Shield, TrendingUp 
@@ -14,75 +14,77 @@ interface FeatureItem {
 
 const features: FeatureItem[] = [
   {
-    title: "Fast Performance",
+    title: "Fast on Every Phone",
     icon: Zap,
-    description: "Sub-2-second load times. We achieve perfect Core Web Vitals to keep visitors engaged and reduce bounce rates."
+    description: "Pages open quickly on mobile data so busy local customers don't get frustrated and leave."
   },
   {
-    title: "SEO-First Development",
+    title: "Built to Rank Locally",
     icon: Search,
-    description: "Semantic HTML layouts, JSON-LD structured schemas, and clean code paths engineered to rank highly on search engines."
+    description: "Structured cleanly so customers searching in Vapi, Daman, Silvassa, and Valsad find you on Google."
   },
   {
-    title: "Modern Technologies",
+    title: "Clean, Reliable Setup",
     icon: Cpu,
-    description: "Built with Next.js App Router, React 19, Tailwind CSS v4, and TypeScript. No legacy bulk or heavy dependencies."
+    description: "No bloated themes or fragile plugins that break during updates—just a dependable site."
   },
   {
-    title: "Custom Solutions",
+    title: "Tailored to Your Business",
     icon: Sliders,
-    description: "Zero templates. Every design and workflow module is crafted from scratch to align perfectly with your operations."
+    description: "Zero generic templates. Every page is shaped around what you sell and how buyers enquire."
   },
   {
-    title: "Scalable Architecture",
+    title: "Ready to Grow With You",
     icon: Layers,
-    description: "Modular coding principles and decoupled server services that support sudden traffic hikes and expand seamlessly."
+    description: "Start with a core website today and easily add catalogs, booking, or online payments later."
   },
   {
-    title: "Transparent Communication",
+    title: "Clear WhatsApp Updates",
     icon: MessageSquare,
-    description: "Direct slack channels, regular project updates on staging servers, and honest consultation. Zero hidden costs."
+    description: "Direct communication on WhatsApp or phone, live preview links, and zero hidden fees."
   },
   {
-    title: "Long-Term Support",
+    title: "30–60 Days Free Care",
     icon: Shield,
-    description: "Uptime tracking, daily backups, prompt patches, and technical advice to keep your systems operating smoothly."
+    description: "Post-launch fixes, backups, and guidance included so you never feel left on your own."
   },
   {
-    title: "Business-Focused Results",
+    title: "Focused on Enquiries",
     icon: TrendingUp,
-    description: "We focus on user conversion rates, qualified lead captures, and sales growth. Technical performance that aids ROI."
+    description: "Every layout makes calling, messaging on WhatsApp, or requesting a quote effortless."
   }
 ];
 
 export default function WhyChoose() {
+  const prefersReducedMotion = useReducedMotion();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.08 }
+      transition: { staggerChildren: prefersReducedMotion ? 0 : 0.06 }
     }
   } as const;
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 25 },
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 20 },
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 0.5, ease: "easeOut" as const }
+      transition: { duration: 0.4, ease: "easeOut" as const }
     }
   } as const;
 
   return (
-    <section className="py-14 md:py-20 bg-surface relative overflow-hidden">
+    <section className="py-14 md:py-20 bg-surface border-t border-outline/60 relative overflow-hidden">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-accent uppercase tracking-widest font-bold text-xs">Our Core Values</span>
-          <h2 className="font-display text-4xl md:text-5xl font-extrabold mt-3 mb-6">
-            Why Choose Craftly Studio
+          <span className="text-accent-strong uppercase tracking-widest font-bold text-xs">Why Craftly Studio</span>
+          <h2 className="font-display text-3xl md:text-4xl font-extrabold text-on-surface mt-3 mb-4">
+            Built for Peace of Mind &amp; Real Enquiries
           </h2>
-          <p className="text-lg text-on-surface-variant">
-            We merge premium aesthetics with solid engineering to build web assets that perform and generate actual business growth.
+          <p className="text-base md:text-lg text-on-surface-variant">
+            Warm, straightforward service paired with fast websites your customers actually enjoy using.
           </p>
         </div>
 

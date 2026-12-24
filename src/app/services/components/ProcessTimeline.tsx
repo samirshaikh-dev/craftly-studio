@@ -2,17 +2,17 @@ const steps = [
   {
     title: "Plan",
     text: "We learn what you sell and who your customers are.",
-    result: "A fixed scope and quote",
+    result: "A fixed scope and quote within 48 hours",
   },
   {
-    title: "Build",
-    text: "We design and build your site. You approve it before launch.",
-    result: "A fast, mobile-friendly website",
+    title: "Preview & Approve",
+    text: "We design and build your site. You test it on your phone before launch.",
+    result: "A fast, mobile-friendly website you love",
   },
   {
-    title: "Grow",
-    text: "We set up Google indexing and keep your site updated and backed up.",
-    result: "A monthly report on visits and enquiries",
+    title: "Launch & Grow",
+    text: "We set up Google visibility and keep your site updated and backed up.",
+    result: "100% ownership plus post-launch support",
   },
 ];
 
@@ -36,12 +36,12 @@ export default function ProcessTimeline() {
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="flex flex-col rounded-2xl border border-outline bg-[#fffdf9] p-6 md:p-7 shadow-[0_4px_20px_rgba(28,25,23,0.03)]"
+              className="flex flex-col rounded-2xl border border-outline hover:border-accent/40 bg-[#fffdf9] p-6 md:p-7 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-[0_10px_28px_rgba(28,25,23,0.06)] transition-all duration-200"
             >
-              <span className="text-sm font-bold text-accent-strong font-mono">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-soft text-accent-strong text-xs font-bold">
                 0{index + 1}
               </span>
-              <h3 className="font-display mt-2 text-xl font-bold text-on-surface">
+              <h3 className="font-display mt-3 text-xl font-bold text-on-surface">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm md:text-base text-on-surface-variant leading-relaxed">

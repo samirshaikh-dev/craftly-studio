@@ -16,9 +16,19 @@
   --font-display: var(--font-display-family), sans-serif;
 
   --spacing-section-gap: 128px;
-  --spacing-margin-desktop: 80px;
+  --spacing-margin-desktop: 32px;
   --spacing-margin-mobile: 20px;
-  --spacing-container-max: 1280px;
+  --spacing-container-max: var(--container-max);
+}
+
+:root {
+  --container-max: 100%;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-max: 85vw;
+  }
 }
 
 html {

@@ -43,75 +43,59 @@ This design system is part of the **Craftly Studio** repository. AI agents and d
 
 ---
 
-## 2. Design Philosophy
+## 2. Design Philosophy — Warm, Client-Friendly & Win-Feel UI
 
-Craftly Studio's site follows a **premium, editorial, boutique-agency** aesthetic — the visual opposite of a template marketplace.
+Craftly Studio's site follows a **warm, approachable, high-trust** aesthetic built for local business owners in Vapi and South Gujarat—the opposite of cold corporate templates or developer-heavy jargon.
 
-- **Brand promise:** "Not another template website. A digital experience crafted for your business." Every screen must visually earn that line.
-- **Fewer, larger sections** over dense feature grids. Whitespace is a design decision, not empty space.
-- **Outcome-first copy** — services and portfolio entries describe business results, not tech stack.
-- **Dark, confident hero/footer** bookending **soft, readable content sections** — this contrast *is* the brand's visual signature.
-- Decoration is functional: animation communicates state (load, hover, transition) rather than existing for its own sake.
-- Mobile-first by default. Design mobile layouts first, then layer `md:` / `lg:` / `xl:` overrides.
+- **Warmth & Visual Contrast:** Deep espresso-dark hero and footer (`#110f0e`) bookend warm alabaster (`#fdfbf7`), soft sand (`#f6f1ea`), and warm ivory card (`#fffdf9`) sections with terracotta-orange accents (`#ff6a3d` / `#d9481a`).
+- **Client-Friendly, Plain-English Copy:** Write for clinic owners, factory directors, and shopkeepers—not engineers. Speak in clear outcomes, timelines, and guarantees (*"Everything Is 100% Yours"*, *"Pay as You See Progress"*), never developer jargon (*"Next.js architecture"*, *"source code"*).
+- **Win-Feel Conversion Psychology:**
+  - Reduce uncertainty before asking for action: show predictable next steps (*"We'll review your website and send next steps within 48 hours"*), 40 / 40 / 20 milestone transparency, and zero-obligation language.
+  - **Verifiable proof only:** Never invent client logos, fake counters, or unverified metrics. Every trust signal must be provable.
+  - **Single spotlight:** Highlight one recommended option (`Most Popular` / `Popular`) with warm elevation and an instant `Selected` state when clicked.
+  - **Zero dark patterns:** No fake countdowns, hidden fees, or forced popups.
+- **Mobile-First & Fast:** Design mobile layouts first (`44px` minimum touch targets, full-width stacked mobile CTAs), then layer `md:` / `lg:` / `xl:` overrides.
 
 ---
 
 ## 3. Color System
 
-All colors are CSS custom properties defined in `app/globals.css` and mapped into the Tailwind v4 theme via `@theme {}`. Never hardcode raw hex values in components — always use the token.
+All colors are defined in `src/app/globals.css` inside `@theme inline`. Always use the Tailwind v4 semantic tokens rather than cold grays (`#ffffff`, `#000000`, `gray-200`).
 
-### 3.1 CSS Custom Properties
+### 3.1 Active Warm Palette (`src/app/globals.css`)
 
 ```css
-:root {
-  /* Base */
-  --bg-primary:        #ffffff;   /* content section background */
-  --bg-inverse:         #0a0a0a;  /* hero / footer / premium sections */
-  --text-primary:       #0a0a0a;  /* headings on light bg */
-  --text-inverse:       #f5f5f5;  /* headings on dark bg */
-  --text-secondary:     #374151;  /* gray-700 — body copy */
-  --text-muted:         #6b7280;  /* gray-500 — captions, meta */
-  --text-muted-inverse: #9ca3af;  /* gray-400 — captions on dark bg */
-
-  /* Surfaces */
-  --surface-card:       #ffffff;
-  --surface-soft:       #f7f7f5;  /* neutral warm-gray section bg */
-  --border-primary:     #e5e7eb;  /* gray-200 — card borders */
-  --border-inverse:     rgba(255,255,255,0.12);
-
-  /* Nav */
-  --nav-bg:             rgba(255,255,255,0.8);  /* frosted glass */
-  --nav-border:         transparent;
-
-  /* Brand accent — "creative technology highlight" */
-  --accent:             #ff6a3d;  /* warm amber-orange — CTAs, highlights */
-  --accent-hover:       #e6552a;
-  --accent-foreground:  #0a0a0a;  /* text on accent bg */
-
-  /* Semantic */
-  --success:            #22c55e;
-  --error:              #ef4444;
+@theme inline {
+  --color-accent: #ff6a3d;             /* warm coral-orange — primary dark-bg CTAs, highlights */
+  --color-accent-strong: #d9481a;      /* deeper terracotta-orange — AA-safe text & light-bg CTAs */
+  --color-accent-soft: #fff1eb;        /* warm peach tint — badges, selected pills, table highlights */
+  --color-bg-primary: #fdfbf7;         /* warm alabaster — default page background */
+  --color-bg-inverse: #110f0e;         /* deep warm espresso — hero, footer, dark sections */
+  --color-surface: #f6f1ea;            /* warm sand — alternating section & pill surface */
+  --color-on-surface: #1c1917;         /* warm charcoal-stone — primary headings & body */
+  --color-on-surface-variant: #57534e; /* warm stone — secondary copy & captions */
+  --color-outline: #e7e0d6;            /* warm sand border */
+  --color-outline-variant: #d6cdc0;    /* stronger warm border */
 }
 ```
 
-> **Note on accent color:** Deliberately warm (amber/orange), not blue. Design spec explicitly flags "corporate blue-only" as a failure mode — the accent should feel human and craft-driven, not generic SaaS.
+> **Note on warmth & contrast:** Use `#fffdf9` for elevated cards on `bg-surface` / `bg-bg-primary`. Use `bg-accent-strong` / `text-accent-strong` (`#d9481a`) on light backgrounds for WCAG AA contrast, and `bg-accent` / `text-accent` (`#ff6a3d`) on dark backgrounds (`bg-bg-inverse`).
 
 ### 3.2 Tailwind Color Tokens
 
 | Token | Maps to | Use |
 |---|---|---|
-| `bg-background` | `--bg-primary` | Default page/content background |
-| `bg-inverse` | `--bg-inverse` | Hero, footer, premium/dark sections |
-| `text-foreground` | `--text-primary` | Headings on light background |
-| `text-inverse` | `--text-inverse` | Headings on dark background |
-| `text-secondary` | `--text-secondary` | Body copy |
-| `text-muted` | `--text-muted` | Captions, labels, meta text |
-| `bg-surface-soft` | `--surface-soft` | Alternating section backgrounds |
-| `border-primary` | `--border-primary` | Card borders (light sections) |
-| `border-inverse` | `--border-inverse` | Card borders (dark sections) |
-| `bg-accent` / `text-accent` | `--accent` | Primary CTA, key highlights only |
+| `bg-bg-primary` | `--color-bg-primary` | Default warm page background |
+| `bg-bg-inverse` | `--color-bg-inverse` | Hero, footer, dark sections |
+| `bg-surface` | `--color-surface` | Alternating soft warm sections & subtle pills |
+| `text-on-surface` | `--color-on-surface` | Headings and primary text on light bg |
+| `text-on-surface-variant` | `--color-on-surface-variant` | Body copy and captions on light bg |
+| `border-outline` | `--color-outline` | Card & divider borders (light sections) |
+| `bg-accent` / `text-accent` | `--color-accent` | Highlights & CTAs on dark surfaces |
+| `bg-accent-strong` / `text-accent-strong` | `--color-accent-strong` | Primary CTAs, links & badges on light surfaces |
+| `bg-accent-soft` | `--color-accent-soft` | Soft warm tints for badges, icons & selected states |
 
-> **Rule:** Accent color is reserved for conversion moments (primary CTA buttons, active nav indicator, key stat highlight). Do not use it decoratively — spec explicitly prohibits "excessive gradients" and visual noise.
+> **Rule:** Reserve accent colors for conversion moments (primary CTA buttons, active states, recommended plan highlights, and key trust icons). Avoid generic corporate blues or cold gray surfaces.
 
 ---
 
@@ -261,11 +245,11 @@ Used for scroll-triggered section reveals (via `IntersectionObserver` or a light
 }
 ```
 
-### 7.3 Rules
+### 7.3 Win-Feel & Reduced-Motion Rules
 
-- Micro-interactions only: hover states, fade-ins, one page-load entrance per section.
-- **No** scroll-jacking, parallax, or multi-second loading animations — spec explicitly says avoid "long loading animations" and "excessive movement."
-- Card hover = shadow + border color shift only. Do not use `scale` or `translateY` transforms on cards (keeps the "premium, calm" feel rather than "bouncy SaaS demo" feel).
+- **Keep interactions snappy (`≤ 400ms`):** Tactile tap press (`active:scale-[0.98]`), subtle hover lift (`hover:-translate-y-0.5`), and clear selection states (`Selected` badge with `aria-live="polite"`) give immediate, rewarding feedback.
+- **Native scrolling:** Use `scroll-behavior: auto`—never install smooth-scroll hijacking libraries (such as Lenis) or multi-second loading screens.
+- **Reduced-motion safe:** Always gate Framer Motion animations with `useReducedMotion()` and animate only `transform` and `opacity`.
 
 ---
 
@@ -317,7 +301,7 @@ className="border border-border-inverse text-inverse px-6 py-3 rounded-full font
   hover:bg-white/5 transition-colors duration-200"
 ```
 
-Copy: `"Start Your Project"` (primary site-wide CTA), `"Get Free Website Audit"` (lead-gen secondary CTA on Contact/Services pages).
+Copy: `"Get Free Audit"` (primary site-wide CTA across Header, Hero, and Footer fallback), `"WhatsApp for Free Audit"` (when a phone/WhatsApp number is active in the Footer). One action should have one name across the site.
 
 ### 8.4 Service Card
 
@@ -378,9 +362,10 @@ Never a bare screenshot + title. Always structured as problem → solution → r
 
 ### 8.7 Footer
 
-- `bg-inverse text-inverse border-t border-border-inverse`
-- Columns: Logo + tagline | Services | Company (About/Blog) | Contact. Bottom bar: copyright + social icons.
-- Footer links: `text-sm text-muted-inverse hover:text-inverse transition-colors`.
+- `bg-bg-inverse text-white border-t border-white/10`
+- Top conversion band with plain-English headline, 48-hour audit subtext, and primary + email CTAs (stacked full-width on mobile).
+- Columns: Brand (logo, short description, address, phone/WhatsApp, email, LinkedIn) | Services (5 + `View all →`) | Industries (5 + `View all →`) | Company (Work, About, Pricing, Contact, Blog).
+- Bottom bar: copyright left; `Privacy`, `Terms`, `Refund Policy`, `Sitemap` right (no dot separators).
 
 ---
 
@@ -506,13 +491,12 @@ Do not mix icon libraries (no `react-icons` + `lucide-react` in the same view) �
 
 | ✅ DO | ❌ DON'T |
 |---|---|
-| Use `bg-inverse` / `text-inverse` tokens for hero/footer | Hardcode `bg-black text-white` |
-| Use `border border-border-primary` on all cards | Use `border-2` or heavy borders |
-| Reserve `--accent` for CTAs and key highlights | Use accent color decoratively across a page |
-| Use `rounded-2xl` for content cards, `rounded-full` for buttons | Mix border radii inconsistently across similar components |
-| Use `hover:shadow-lg transition-shadow` for card hover | Use `hover:scale-105` or `translateY` on cards |
+| Use warm tokens (`bg-bg-primary`, `bg-surface`, `bg-bg-inverse`, `#fffdf9`) | Hardcode cold `#ffffff` / `#000000` / `gray-*` |
+| Write warm, plain-English copy for local business owners | Use developer jargon in public-facing trust strips |
+| Show only verifiable proof (40/40/20 billing, 100% ownership, Vapi meetings) | Invent client logos, fake counters, or unverified metrics |
+| Use `border border-outline` and subtle warm shadows (`rgba(28,25,23,0.03)`) | Use `border-2` or heavy drop shadows |
+| Add tactile win-feel feedback (`active:scale-[0.98]`, `Selected` pill, `44px` targets) | Use dark patterns, fake scarcity, or smooth-scroll hijacking |
+| Respect `useReducedMotion()` across all animated components | Ship un-gated motion or animate layout properties |
+| Keep CTA naming consistent (`Get Free Audit` / `WhatsApp for Free Audit`) | Mix different CTA labels for the same action across Header, Hero, and Footer |
 | Structure portfolio entries as Challenge → Solution → Result | Show a bare screenshot + title |
-| Write service copy as outcomes ("Help customers discover your business") | Write service copy as tech features ("SEO meta tag optimization") |
-| Keep homepage to the fixed 10-section order | Add extra sections without revisiting "less sections, more impact" |
-| Use stock-free visuals: mockups, browser previews, device shots | Use generic office/stock business photography |
 | Style the admin CMS as a distinct "SaaS dashboard" surface | Bleed marketing-page dark/editorial styling into `/admin/*` |

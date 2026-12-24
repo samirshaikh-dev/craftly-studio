@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faqSchema, type FaqItem } from "@/lib/seo/schemas";
 import PricingCards, { type PricingPlan } from "./components/PricingCards";
+import PlanComparison from "./components/PlanComparison";
 
 export const metadata: Metadata = buildMetadata({
   title: "Website Development & Software Pricing in Vapi, Gujarat",
@@ -118,25 +119,24 @@ export default function PricingPage() {
     <>
       <JsonLd data={faqSchema(PRICING_FAQS)} />
 
-      {/* Hero */}
-      <section className="pt-28 pb-16 md:pt-36 md:pb-20 bg-bg-inverse text-white relative overflow-hidden">
+      {/* Compact Centred Hero */}
+      <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
           <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
         </div>
 
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-          <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} variant="light" />
-          <div className="text-center max-w-3xl mx-auto mt-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-3">
-              Transparent Pricing
-            </p>
-            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-6 text-balance leading-tight">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+          <div className="flex justify-center">
+            <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} variant="light" />
+          </div>
+          <div className="max-w-3xl mx-auto mt-2">
+            <h1 className="font-display text-4xl md:text-6xl font-extrabold mb-5 text-balance leading-tight">
               Clear pricing for websites that{" "}
-              <span className="text-accent">bring enquiries</span>.
+              <span className="text-accent whitespace-nowrap">bring enquiries</span>.
             </h1>
-            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8">
-              Fixed-scope packages built for Vapi and South Gujarat businesses. No hidden plugin fees, no surprise add-ons.
+            <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-7 max-w-2xl mx-auto">
+              Fixed-scope packages built for Vapi and South Gujarat businesses with zero hidden fees.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-stone-400 font-medium">
               <span className="inline-flex items-center gap-1.5">
@@ -149,7 +149,7 @@ export default function PricingPage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-accent" />
-                Free 15-min audit before you commit
+                Free 15-min audit
               </span>
             </div>
           </div>
@@ -159,6 +159,9 @@ export default function PricingPage() {
       {/* Interactive Pricing Cards */}
       <PricingCards plans={PRICING_PLANS} />
 
+      {/* Warm Plan Comparison ("Best fit for you") */}
+      <PlanComparison />
+
       {/* FAQs (2-column layout) */}
       <FaqSection
         title="Pricing Questions"
@@ -166,7 +169,16 @@ export default function PricingPage() {
         faqs={PRICING_FAQS}
       />
 
-      <FinalCta />
+      <FinalCta
+        badge="Not Sure Which Plan Fits?"
+        headline="Get a fixed quote before you commit."
+        description="Tell us what you need on a quick 15-minute call or WhatsApp chat. We'll recommend the right package and share an exact timeline."
+        ctaLabel="Request a Fixed Quote"
+        ctaHref="/contact"
+        secondaryLabel="View Concept Demos"
+        secondaryHref="/portfolio"
+        trustItems={["40 / 40 / 20 Milestone Billing", "100% Ownership", "No Hidden Fees"]}
+      />
     </>
   );
 }

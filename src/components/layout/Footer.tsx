@@ -23,33 +23,33 @@ export default function Footer() {
     : "/contact";
 
   return (
-    <footer className="bg-bg-inverse text-white pt-16 pb-12 md:pt-18 md:pb-14 border-t border-white/10">
+    <footer className="bg-bg-inverse text-white pt-11 pb-8 md:pt-12 md:pb-10 border-t border-white/10">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         
         {/* Top Conversion CTA Band */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 mb-12 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-7 mb-7 md:pb-8 md:mb-8 border-b border-white/10">
           <div>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight mb-2">
               Want more enquiries from your website?
             </h2>
             <p className="text-sm md:text-base text-stone-300">
-              Get a free website audit &mdash; clear scope and next steps within 48 hours.
+              We&apos;ll review your website and send next steps within 48 hours.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto shrink-0">
             <Link
               href={whatsappHref}
               target={cleanPhone ? "_blank" : undefined}
               rel={cleanPhone ? "noopener noreferrer" : undefined}
-              className="group inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white px-6 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 shadow-lg shadow-accent/20 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse min-h-[44px]"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white px-6 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 shadow-lg shadow-accent/20 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse min-h-[44px]"
             >
-              <MessageCircle className="w-4 h-4" />
-              {cleanPhone ? "WhatsApp for Free Audit" : "Get a Free Website Audit"}
+              {cleanPhone && <MessageCircle className="w-4 h-4" />}
+              {cleanPhone ? "WhatsApp for Free Audit" : "Get Free Audit"}
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <a
               href={`mailto:${BUSINESS_INFO.email}`}
-              className="inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-5 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse min-h-[44px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-stone-100 border border-white/15 hover:border-white/25 px-5 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-inverse min-h-[44px]"
             >
               <Mail className="w-4 h-4" />
               Email us
@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
 
         {/* Main 12-Column Grid (4 / 3 / 3 / 2 on desktop, 32px gap) */}
-        <div className="grid grid-cols-2 md:grid-cols-6 lg:grid-cols-12 gap-8 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-6 lg:grid-cols-12 gap-8 mb-7 md:mb-8">
           
           {/* Brand Column (4 cols on lg, full width on md & mobile) */}
           <div className="col-span-2 md:col-span-6 lg:col-span-4 flex flex-col items-start">
@@ -148,6 +148,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/industries"
+                  className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors font-semibold text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                >
+                  View all &rarr;
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -188,13 +196,18 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-stone-300">
+        <div className="pt-5 md:pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-stone-300">
           <p>&copy; {new Date().getFullYear()} Craftly Studio. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="/privacy" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+              Privacy
+            </Link>
             <Link href="/terms" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
               Terms
             </Link>
-            <span aria-hidden="true" className="text-stone-500">&middot;</span>
+            <Link href="/refund-policy" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+              Refund Policy
+            </Link>
             <Link href="/sitemap" className="min-h-[44px] md:min-h-0 inline-flex items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
               Sitemap
             </Link>

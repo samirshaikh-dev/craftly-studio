@@ -3,7 +3,6 @@ import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 
 import PublicShell from "@/components/layout/PublicShell";
-import SmoothScroll from "@/components/layout/SmoothScroll";
 import Analytics from "@/lib/analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import JsonLd from "@/components/seo/JsonLd";
@@ -92,7 +91,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-bg-primary text-on-surface font-body">
         <VercelAnalytics />
-        <SmoothScroll />
         <PublicShell>{children}</PublicShell>
       </body>
     </html>

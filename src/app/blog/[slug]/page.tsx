@@ -10,6 +10,7 @@ import { articleSchema, faqSchema } from "@/lib/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { INDUSTRIES } from "@/lib/seo/constants";
 import { BLOG_POSTS, getBlogPost, getRelatedPosts } from "@/lib/blog/posts";
+import { BlogCover } from "../components/BlogGrid";
 
 // ─── Static Params ───────────────────────────────────────────────────────────
 
@@ -78,24 +79,26 @@ export default async function BlogPostPage({ params }: PageProps) {
       />
       {post.faqs.length > 0 && <JsonLd data={faqSchema(post.faqs)} />}
 
-      {/* Article Hero */}
-      <section className="pt-28 pb-14 md:pt-36 md:pb-16 bg-bg-inverse text-white relative overflow-hidden">
+      {/* Compact Centred Article Hero */}
+      <section className="pt-24 pb-12 md:pt-28 md:pb-14 bg-bg-inverse text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 right-0 w-96 h-96 bg-accent/15 rounded-full blur-[120px]" />
           <div className="absolute -bottom-24 left-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px]" />
         </div>
 
-        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
-          <Breadcrumbs
-            items={[
-              { label: "Blog", href: "/blog" },
-              { label: post.title, href: `/blog/${post.slug}` },
-            ]}
-            variant="light"
-          />
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-center">
+          <div className="flex justify-center">
+            <Breadcrumbs
+              items={[
+                { label: "Blog", href: "/blog" },
+                { label: post.title, href: `/blog/${post.slug}` },
+              ]}
+              variant="light"
+            />
+          </div>
 
-          <div className="max-w-3xl mx-auto mt-6">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold mb-6">
+          <div className="max-w-3xl mx-auto mt-3">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold mb-5">
               <Link
                 href={`/services/${post.serviceSlug}`}
                 className="px-3 py-1 rounded-full bg-accent/20 text-accent hover:bg-accent/30 uppercase tracking-wider font-bold transition-colors"
@@ -113,16 +116,16 @@ export default async function BlogPostPage({ params }: PageProps) {
               </span>
             </div>
 
-            <h1 className="font-display text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight text-balance">
+            <h1 className="font-display text-3xl md:text-5xl font-extrabold text-white mb-5 leading-tight text-balance">
               {post.title}
             </h1>
 
-            <p className="text-lg md:text-xl text-stone-300 leading-relaxed mb-8">
+            <p className="text-base md:text-xl text-stone-300 leading-relaxed mb-6 max-w-2xl mx-auto">
               {post.excerpt}
             </p>
 
             {post.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap justify-center gap-2">
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
@@ -205,17 +208,17 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <p className="text-sm md:text-base text-on-surface-variant mb-7 max-w-xl mx-auto leading-relaxed">
                   Tell us about your business and we&apos;ll send you a practical review of what will bring more enquiries &mdash; with a clear, fixed quote.
                 </p>
-                <div className="flex flex-wrap justify-center gap-3">
+                <div className="flex flex-col sm:flex-row justify-center gap-3">
                   <Link
                     href="/contact"
-                    className="group inline-flex items-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base transition-all duration-200 shadow-md shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="group w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base transition-all duration-200 shadow-md shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     Get Free Audit
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                   <Link
                     href={`/services/${post.serviceSlug}`}
-                    className="inline-flex items-center justify-center bg-[#fffdf9] border border-outline hover:border-accent/40 text-on-surface px-7 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center bg-[#fffdf9] border border-outline hover:border-accent/40 text-on-surface px-7 py-3.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     Explore {post.category}
                   </Link>
@@ -322,7 +325,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </p>
                 <Link
                   href="/contact"
-                  className="group w-full inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-5 py-3 rounded-full font-bold text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  className="group w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent-strong hover:bg-[#bf3d14] active:scale-[0.98] text-white px-5 py-3 rounded-full font-bold text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
                   Get Free Audit
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -356,41 +359,60 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedPosts.map((related) => (
-                <Link
-                  key={related.id}
-                  href={`/blog/${related.slug}`}
-                  className="group flex flex-col justify-between bg-[#fffdf9] border border-outline rounded-2xl p-6 hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                      <span className="px-2.5 py-1 rounded-full bg-accent-soft text-accent-strong text-xs font-bold">
+              {relatedPosts.map((related) => {
+                const relatedDate = new Date(related.datePublished).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                });
+                return (
+                  <Link
+                    key={related.id}
+                    href={`/blog/${related.slug}`}
+                    className="group flex flex-col justify-between bg-[#fffdf9] border border-outline rounded-2xl p-5 md:p-6 hover:border-accent/40 shadow-[0_4px_20px_rgba(28,25,23,0.03)] hover:shadow-[0_12px_30px_rgba(28,25,23,0.06)] hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <div>
+                      <BlogCover category={related.category} />
+
+                      <span className="inline-block px-2.5 py-1 rounded-full bg-accent-soft text-accent-strong text-xs font-bold mb-3">
                         {related.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant">
-                        <Clock className="w-3.5 h-3.5" />
-                        {related.readTime} min read
+
+                      <h3 className="font-display text-lg md:text-xl font-bold text-on-surface leading-snug mb-2.5 group-hover:text-accent-strong transition-colors">
+                        {related.title}
+                      </h3>
+
+                      <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
+                        {related.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="mt-auto flex items-center justify-between gap-4 pt-4 border-t border-outline/70">
+                      <span className="text-xs font-medium text-on-surface-variant">
+                        {relatedDate} &middot; {related.readTime} min
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong">
+                        Read
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-on-surface leading-snug mb-3 group-hover:text-accent-strong transition-colors">
-                      {related.title}
-                    </h3>
-                    <p className="text-sm text-on-surface-variant line-clamp-3 mb-5 leading-relaxed">
-                      {related.excerpt}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-strong">
-                    Read article
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
-      <FinalCta />
+      <FinalCta
+        badge={post.category}
+        headline={`Ready to put this ${post.category.toLowerCase()} guide into action?`}
+        description="Let us review your current website and show you what will bring more enquiries in Vapi."
+        ctaLabel="Get Free Audit"
+        ctaHref={`/contact?service=${post.serviceSlug}`}
+        secondaryLabel={`Explore ${post.category}`}
+        secondaryHref={`/services/${post.serviceSlug}`}
+      />
     </>
   );
 }

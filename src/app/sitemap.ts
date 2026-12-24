@@ -62,6 +62,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_URL}/faq`,
+      lastModified: STABLE_RELEASE_DATE,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${SITE_URL}/sitemap`,
       lastModified: STABLE_RELEASE_DATE,
       changeFrequency: "monthly",
@@ -69,6 +75,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/terms`,
+      lastModified: STABLE_RELEASE_DATE,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: STABLE_RELEASE_DATE,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/refund-policy`,
       lastModified: STABLE_RELEASE_DATE,
       changeFrequency: "yearly",
       priority: 0.3,

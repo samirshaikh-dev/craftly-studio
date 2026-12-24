@@ -1,13 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, AlertTriangle, ArrowUpRight, Sparkles } from "lucide-react";
 
 export default function ProblemStatement() {
+  const prefersReducedMotion = useReducedMotion();
   const points = [
-    "Millisecond load times for better user retention",
-    "Localized SEO to dominate Vapi search results",
-    "User-centric design that builds immediate trust",
+    "Loads quickly on mobile data so visitors don't leave",
+    "Shows up clearly when local buyers search on Google",
+    "One-tap WhatsApp and call buttons so enquiries are easy",
   ];
 
   return (
@@ -20,20 +21,20 @@ export default function ProblemStatement() {
         {/* Left Content */}
         <div className="lg:col-span-6 text-left">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-4">
-              The Hard Truth
+            <span className="text-xs font-bold text-accent-strong uppercase tracking-widest block mb-4">
+              Why Most Websites Struggle
             </span>
-            <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight mb-8">
-              Most websites are just digital business cards. <br />
-              <span className="text-accent">We build digital engines.</span>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-on-surface leading-tight mb-6">
+              Most websites just sit there. <br />
+              <span className="text-accent-strong">Yours should bring enquiries.</span>
             </h2>
-            <p className="text-lg text-on-surface-variant mb-10 leading-relaxed">
-              In Vapi&apos;s competitive market, a slow, generic website is costing you customers every single day. You don&apos;t just need a &quot;site&quot;—you need a high-performance marketing machine engineered to convert local searchers into paying clients.
+            <p className="text-base md:text-lg text-on-surface-variant mb-8 leading-relaxed">
+              When a local buyer in Vapi checks your business on their phone, a slow or confusing site costs you the call. Your website should make it effortless to trust you and reach out.
             </p>
           </motion.div>
 
@@ -41,14 +42,14 @@ export default function ProblemStatement() {
             {points.map((point, index) => (
               <motion.li
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
+                transition={{ duration: 0.4, delay: prefersReducedMotion ? 0 : index * 0.1 }}
                 className="flex items-start gap-3 text-base text-on-surface font-medium"
               >
-                <div className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4 text-accent" />
+                <div className="w-6 h-6 rounded-full bg-accent-soft flex items-center justify-center shrink-0 mt-0.5">
+                  <CheckCircle2 className="w-4 h-4 text-accent-strong" />
                 </div>
                 <span>{point}</span>
               </motion.li>

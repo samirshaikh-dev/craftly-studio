@@ -38,7 +38,7 @@ export default function FinalCta({
   badge = "Free Website Review",
   headline = "Want a website that brings more enquiries?",
   description = "Tell us about your business and what you sell. We'll review your current site and send you a clear plan and fixed quote.",
-  ctaLabel = "Book Free Audit",
+  ctaLabel = "Get Free Audit",
   ctaHref = "/contact",
   secondaryLabel,
   secondaryHref,

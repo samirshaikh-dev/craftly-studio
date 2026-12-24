@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 export default function HeroSection() {
@@ -156,7 +156,7 @@ export default function HeroSection() {
               variants={itemVariants}
               className="font-body text-lg md:text-xl text-stone-300 max-w-2xl mb-12 leading-relaxed text-center"
             >
-              We engineer custom, blazing-fast Next.js websites and AI-powered automation tailored for local businesses in Vapi, Gujarat. Turn web traffic into actual paying customers.
+              We build fast, mobile-friendly websites and simple enquiry automation for local businesses in Vapi, Gujarat—so visitors actually call or message you.
             </motion.p>
 
             {/* CTAs */}

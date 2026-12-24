@@ -5,7 +5,7 @@ const services: ServiceItem[] = [
   {
     id: "web-dev",
     title: "Website Development",
-    description: "High-performance React, Next.js and custom web applications engineered for speed, SEO and scalability.",
+    description: "Custom business websites built to load fast on phones and turn visitors into calls and WhatsApp enquiries.",
     icon: "laptop",
     isFeatured: true,
     gridClass: "col-span-6 md:col-span-3 lg:col-span-3",
@@ -14,7 +14,7 @@ const services: ServiceItem[] = [
   {
     id: "ai-auto",
     title: "AI Automation",
-    description: "AI-powered workflows, chatbots and business automation that eliminate repetitive work.",
+    description: "Smart WhatsApp and website chat replies that answer common questions and capture leads 24/7.",
     icon: "bot",
     isFeatured: true,
     gridClass: "col-span-6 md:col-span-3 lg:col-span-3",
@@ -23,7 +23,7 @@ const services: ServiceItem[] = [
   {
     id: "local-seo",
     title: "Local SEO",
-    description: "Dominate local search results and attract high-intent customers with technical SEO and local optimization.",
+    description: "Show up on Google and Maps when local customers in Vapi, Daman, and Valsad search for your services.",
     icon: "search",
     isFeatured: false,
     gridClass: "col-span-6 md:col-span-3 lg:col-span-2",
@@ -32,7 +32,7 @@ const services: ServiceItem[] = [
   {
     id: "web-redesign",
     title: "Website Redesign",
-    description: "Transform outdated websites into modern, conversion-focused digital experiences.",
+    description: "Turn an outdated, slow website into a clean, trustworthy site that works smoothly on every phone.",
     icon: "palette",
     isFeatured: false,
     gridClass: "col-span-6 md:col-span-3 lg:col-span-2",
@@ -40,8 +40,8 @@ const services: ServiceItem[] = [
   },
   {
     id: "sys-maintenance",
-    title: "System Maintenance",
-    description: "Security updates, monitoring, backups and continuous improvements to keep your website running smoothly.",
+    title: "Website Maintenance",
+    description: "Regular backups, security checks, and quick text or photo updates so you stay worry-free after launch.",
     icon: "shield",
     isFeatured: false,
     gridClass: "col-span-6 md:col-span-6 lg:col-span-2",
@@ -54,11 +54,15 @@ export default function ServicesSection() {
     <section className="py-14 md:py-20 bg-bg-primary">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="max-w-3xl mb-10 md:mb-12">
-          <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-3">
+          <span className="text-xs font-bold text-accent-strong uppercase tracking-widest block mb-3">
             What We Build
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">Outcome-First Solutions</h2>
-          <p className="text-lg text-on-surface-variant">We don&apos;t sell hours. We deliver measurable growth through clear scope, fast execution, and technical craft.</p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-on-surface mb-4">
+            Solutions Built for Enquiries
+          </h2>
+          <p className="text-base md:text-lg text-on-surface-variant">
+            Clear scope, honest pricing, and websites built around what helps your business grow.
+          </p>
         </div>
         <div className="grid grid-cols-6 gap-8">
           {services.map((service) => (

@@ -5,10 +5,28 @@ import Link from "next/link";
 import { getBlogPosts, deleteBlogPost } from "@/lib/firebase/blog";
 import type { BlogPost } from "@/types/blog";
 
+interface FetchErrorInfo {
+  message: string;
+  detail?: string;
+}
+
+function getErrorDetail(err: unknown): string | undefined {
+  if (!err) return undefined;
+  if (typeof err === "object" && err !== null) {
+    const code = "code" in err && typeof (err as { code: unknown }).code === "string"
+      ? (err as { code: string }).code
+      : undefined;
+    const message = err instanceof Error ? err.message : undefined;
+    const parts = [code, message].filter(Boolean);
+    return parts.length > 0 ? parts.join(" · ") : undefined;
+  }
+  return undefined;
+}
+
 export default function AdminBlogPage() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [fetchError, setFetchError] = useState<FetchErrorInfo | null>(null);
   const [filter, setFilter] = useState<"all" | "published" | "draft">("all");
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -20,7 +38,10 @@ export default function AdminBlogPage() {
       setPosts(data);
     } catch (err) {
       console.error("Failed to fetch blog posts:", err);
-      setFetchError("We couldn't load your blog posts right now. Please check your connection and try again.");
+      setFetchError({
+        message: "The server couldn't return your blog posts.",
+        detail: getErrorDetail(err),
+      });
     } finally {
       setLoading(false);
     }
@@ -37,7 +58,10 @@ export default function AdminBlogPage() {
       .catch((err) => {
         console.error("Failed to fetch blog posts:", err);
         if (!cancelled) {
-          setFetchError("We couldn't load your blog posts right now. Please check your connection and try again.");
+          setFetchError({
+            message: "The server couldn't return your blog posts.",
+            detail: getErrorDetail(err),
+          });
         }
       })
       .finally(() => {
@@ -47,6 +71,8 @@ export default function AdminBlogPage() {
       cancelled = true;
     };
   }, [filter]);
+
+  const controlsDisabled = loading || Boolean(fetchError);
 
   const handleFilterChange = (nextFilter: "all" | "published" | "draft") => {
     if (nextFilter === filter) return;
@@ -104,8 +130,9 @@ export default function AdminBlogPage() {
           <button
             key={f}
             type="button"
+            disabled={controlsDisabled}
             onClick={() => handleFilterChange(f)}
-            className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
+            className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
               filter === f
                 ? "bg-orange-700 text-white"
                 : "bg-surface border border-outline text-on-surface-variant hover:text-on-surface"
@@ -149,22 +176,27 @@ export default function AdminBlogPage() {
       ) : fetchError ? (
         <div
           role="alert"
-          className="bg-surface border border-red-200 rounded-2xl p-12 text-center space-y-3"
+          className="bg-surface border border-outline rounded-2xl px-6 py-8 text-center space-y-2.5"
         >
-          <span className="material-symbols-outlined text-5xl text-red-600" aria-hidden="true">
+          <span className="material-symbols-outlined text-4xl text-red-600" aria-hidden="true">
             cloud_off
           </span>
-          <h2 className="font-display text-xl font-bold text-on-surface">
+          <h2 className="font-display text-lg font-bold text-on-surface">
             Couldn&apos;t load blog posts
           </h2>
           <p className="text-on-surface-variant text-sm max-w-md mx-auto">
-            {fetchError}
+            {fetchError.message}
           </p>
-          <div className="pt-2">
+          {fetchError.detail && (
+            <p className="text-xs font-mono text-on-surface-variant/80">
+              {fetchError.detail}
+            </p>
+          )}
+          <div className="pt-1.5">
             <button
               type="button"
               onClick={() => void loadPosts(filter)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-700 text-white text-sm font-bold hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-700 text-white text-sm font-bold hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 cursor-pointer"
             >
               <span className="material-symbols-outlined text-base" aria-hidden="true">
                 refresh

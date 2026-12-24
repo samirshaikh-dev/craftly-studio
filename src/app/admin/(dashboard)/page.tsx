@@ -39,27 +39,57 @@ function withTimeout<T>(promise: Promise<T>, ms = REQUEST_TIMEOUT_MS): Promise<T
   });
 }
 
-function formatLeadDate(raw: unknown): string {
-  if (!raw) return "—";
-  let date: Date | null = null;
+function getErrorDetail(err: unknown): string | undefined {
+  if (!err) return undefined;
+  if (typeof err === "object" && err !== null) {
+    const code = "code" in err && typeof (err as { code: unknown }).code === "string"
+      ? (err as { code: string }).code
+      : undefined;
+    const message = err instanceof Error ? err.message : undefined;
+    const parts = [code, message].filter(Boolean);
+    return parts.length > 0 ? parts.join(" · ") : undefined;
+  }
+  return undefined;
+}
 
+function parseLeadTimestampMs(raw: unknown): number | null {
+  if (!raw) return null;
   if (typeof raw === "object" && raw !== null) {
     if ("toDate" in raw && typeof (raw as { toDate: unknown }).toDate === "function") {
-      date = (raw as { toDate: () => Date }).toDate();
-    } else if ("seconds" in raw && typeof (raw as { seconds: unknown }).seconds === "number") {
-      date = new Date((raw as { seconds: number }).seconds * 1000);
+      const ms = (raw as { toDate: () => Date }).toDate().getTime();
+      return Number.isNaN(ms) ? null : ms;
+    }
+    if ("seconds" in raw && typeof (raw as { seconds: unknown }).seconds === "number") {
+      return (raw as { seconds: number }).seconds * 1000;
     }
   } else if (typeof raw === "string" || typeof raw === "number") {
-    const parsed = new Date(raw);
-    if (!Number.isNaN(parsed.getTime())) date = parsed;
+    const ms = new Date(raw).getTime();
+    return Number.isNaN(ms) ? null : ms;
   }
+  return null;
+}
 
-  if (!date || Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-IN", {
+function formatLeadDate(raw: unknown): string {
+  const ms = parseLeadTimestampMs(raw);
+  if (ms === null) return "—";
+  return new Date(ms).toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
     year: "numeric",
   });
+}
+
+function formatWaitingTime(raw: unknown, nowMs: number | null): string | null {
+  if (nowMs === null) return null;
+  const ms = parseLeadTimestampMs(raw);
+  if (ms === null) return null;
+  const diffMs = nowMs - ms;
+  if (diffMs < 0) return null;
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 60) return `${Math.max(1, mins)}m waiting`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h waiting`;
+  return `${Math.floor(hours / 24)}d waiting`;
 }
 
 const STATUS_STYLES: Record<LeadRecord["status"], string> = {
@@ -82,11 +112,14 @@ export default function AdminDashboardPage() {
   const [blogCount, setBlogCount] = useState<MetricState>({ status: "loading", value: 0 });
   const [recentLeads, setRecentLeads] = useState<LeadRecord[]>([]);
   const [leadsStatus, setLeadsStatus] = useState<MetricStatus>("loading");
+  const [leadsErrorDetail, setLeadsErrorDetail] = useState<string | undefined>(undefined);
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   const loadLeads = useCallback(async () => {
     setNewLeads({ status: "loading", value: 0 });
     setInquiries({ status: "loading", value: 0 });
     setLeadsStatus("loading");
+    setLeadsErrorDetail(undefined);
     try {
       const leads = await withTimeout(getLeads());
       setRecentLeads(leads.slice(0, 5));
@@ -95,11 +128,13 @@ export default function AdminDashboardPage() {
         status: "ready",
         value: leads.filter((l) => l.status === "new").length,
       });
+      setNowMs(Date.now());
       setLeadsStatus("ready");
     } catch (err) {
       console.error("Failed to load inquiries:", err);
       setNewLeads({ status: "error", value: 0 });
       setInquiries({ status: "error", value: 0 });
+      setLeadsErrorDetail(getErrorDetail(err));
       setLeadsStatus("error");
     }
   }, []);
@@ -128,6 +163,8 @@ export default function AdminDashboardPage() {
               status: "ready",
               value: leads.filter((l) => l.status === "new").length,
             });
+            setNowMs(Date.now());
+            setLeadsErrorDetail(undefined);
             setLeadsStatus("ready");
           },
           (err) => {
@@ -135,6 +172,7 @@ export default function AdminDashboardPage() {
             console.error("Failed to load inquiries:", err);
             setNewLeads({ status: "error", value: 0 });
             setInquiries({ status: "error", value: 0 });
+            setLeadsErrorDetail(getErrorDetail(err));
             setLeadsStatus("error");
           }
         ),
@@ -325,15 +363,28 @@ export default function AdminDashboardPage() {
         )}
 
         {leadsStatus === "error" && (
-          <div className="px-4 sm:px-5 py-8 text-center">
-            <button
-              type="button"
-              onClick={loadLeads}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
-              <span>Couldn&apos;t load · Retry</span>
-            </button>
+          <div role="alert" className="px-4 sm:px-5 py-7 text-center space-y-2">
+            <p className="text-sm font-bold text-on-surface">
+              Couldn&apos;t load inquiries
+            </p>
+            <p className="text-xs text-on-surface-variant">
+              The server couldn&apos;t return your inquiries.
+            </p>
+            {leadsErrorDetail && (
+              <p className="text-[11px] font-mono text-on-surface-variant/80">
+                {leadsErrorDetail}
+              </p>
+            )}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={loadLeads}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-orange-700 text-white text-xs font-bold hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Try again</span>
+              </button>
+            </div>
           </div>
         )}
 
@@ -345,35 +396,60 @@ export default function AdminDashboardPage() {
 
         {leadsStatus === "ready" && recentLeads.length > 0 && (
           <ul className="divide-y divide-outline">
-            {recentLeads.map((lead) => (
-              <li key={lead.id}>
-                <Link
-                  href="/admin/inquiries"
-                  className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 px-4 sm:px-5 py-3 hover:bg-bg-primary/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-on-surface truncate">
-                      {lead.name}
-                    </p>
-                    <p className="text-xs text-on-surface-variant truncate">
-                      {lead.company || lead.email}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-xs text-on-surface-variant">
-                      {formatLeadDate(lead.createdAt)}
-                    </span>
-                    <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
-                        STATUS_STYLES[lead.status] ?? STATUS_STYLES.new
-                      }`}
-                    >
-                      {STATUS_LABELS[lead.status] ?? lead.status}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
+            {recentLeads.map((lead) => {
+              const waiting =
+                lead.status === "new" ? formatWaitingTime(lead.createdAt, nowMs) : null;
+              return (
+                <li key={lead.id}>
+                  <Link
+                    href="/admin/inquiries"
+                    className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 px-4 sm:px-5 py-3 hover:bg-bg-primary/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700 ${
+                      lead.status === "new" ? "bg-orange-50/40" : ""
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        {lead.status === "new" && (
+                          <span
+                            className="w-2 h-2 rounded-full bg-orange-700 shrink-0"
+                            aria-label="Unread inquiry"
+                          />
+                        )}
+                        <p
+                          className={`text-sm ${
+                            lead.status === "new" ? "font-extrabold" : "font-bold"
+                          } text-on-surface truncate`}
+                        >
+                          {lead.name}
+                        </p>
+                      </div>
+                      <p className="text-xs text-on-surface-variant truncate pl-4">
+                        {lead.company || lead.email}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="text-right">
+                        <span className="text-xs text-on-surface-variant block">
+                          {formatLeadDate(lead.createdAt)}
+                        </span>
+                        {waiting && (
+                          <span className="text-[11px] font-semibold text-orange-700 block">
+                            {waiting}
+                          </span>
+                        )}
+                      </div>
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                          STATUS_STYLES[lead.status] ?? STATUS_STYLES.new
+                        }`}
+                      >
+                        {STATUS_LABELS[lead.status] ?? lead.status}
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

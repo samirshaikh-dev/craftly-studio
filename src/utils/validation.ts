@@ -33,6 +33,21 @@ export const updateLeadSchema = z.object({
   notes: z.string().trim().max(2000, "Notes cannot exceed 2000 characters").optional(),
 });
 
+export const createDashboardLeadSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
+  email: z.string().trim().min(1, "Email is required").email("Invalid email address"),
+  phone: z.string().trim().max(20, "Phone number is too long").optional().or(z.literal("")),
+  company: z.string().trim().max(100, "Company name is too long").optional().or(z.literal("")),
+  projectType: z.string().trim().max(100, "Project type is too long").optional().or(z.literal("")),
+  priorityLevel: z.string().trim().max(50, "Priority level is too long").optional().or(z.literal("")),
+  budgetRange: z.string().trim().max(50, "Budget range is too long").optional().or(z.literal("")),
+  timeline: z.string().trim().max(50, "Timeline is too long").optional().or(z.literal("")),
+  message: z.string().trim().min(1, "Message is required").max(5000, "Message is too long"),
+  source: z.string().trim().max(50, "Source is too long").optional().or(z.literal("")),
+  status: z.enum(["new", "contacted", "converted", "archived"]).optional(),
+  notes: z.string().trim().max(2000, "Notes cannot exceed 2000 characters").optional(),
+});
+
 export const testimonialSchema = z.object({
   author: z.string().trim().min(1, "Author name is required").max(100, "Author name is too long"),
   role: z.string().trim().min(1, "Role/Designation is required").max(150, "Role is too long"),
@@ -45,5 +60,29 @@ export const testimonialSchema = z.object({
   status: z.enum(["draft", "published"]),
   featured: z.boolean(),
   order: z.number(),
+});
+
+export const caseStudySchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(150, "Title is too long"),
+  slug: z
+    .string()
+    .trim()
+    .min(1, "Slug is required")
+    .max(150, "Slug is too long")
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase with hyphens only"),
+  badge: z.string().trim().min(1, "Badge is required").max(80, "Badge is too long"),
+  problem: z.string().trim().min(10, "Problem description must be at least 10 characters").max(1000, "Problem description is too long"),
+  approach: z.string().trim().min(10, "Approach description must be at least 10 characters").max(1000, "Approach description is too long"),
+  highlights: z
+    .array(z.string().trim().min(1, "Highlight cannot be empty").max(150, "Highlight is too long"))
+    .max(10, "Maximum 10 highlights allowed"),
+  tags: z
+    .array(z.string().trim().min(1, "Tag cannot be empty").max(50, "Tag is too long"))
+    .max(10, "Maximum 10 tags allowed"),
+  image: z.string().trim().url("Image must be a valid URL").or(z.literal("")),
+  ctaHref: z.string().trim().max(250, "CTA link is too long").optional().or(z.literal("")),
+  status: z.enum(["draft", "published"]),
+  featured: z.boolean().optional(),
+  order: z.number().finite().int().min(0).optional(),
 });
 

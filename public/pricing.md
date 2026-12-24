@@ -1,9 +1,10 @@
 # Craftly Studio — Pricing & Investment Guide
 
-> Transparent, fixed-scope pricing for custom websites, online stores, and business software in Vapi, Gujarat.
+> Transparent, fixed-scope pricing for custom websites, online stores, and business software in Vapi, Gujarat. No hidden fees.
 
-Official Website: https://craftly-studio.vercel.app/pricing
-Contact: craftly.studio.vapi@gmail.com
+- **Official Page**: https://craftly-studio.vercel.app/pricing
+- **Email**: craftly.studio.vapi@gmail.com
+- **Phone / WhatsApp**: +91 83209 27182
 
 ---
 
@@ -18,7 +19,7 @@ Contact: craftly.studio.vapi@gmail.com
   - Setup so local customers find you on Google & Maps.
   - 30 days of free help and fixes after launch.
 
-## 2. Growth & Business Hub — ₹45,000 (One-Time)
+## 2. Growth & Business Hub — ₹45,000 (One-Time) *(Most Popular)*
 - **Best for**: Vapi GIDC manufacturers, multi-service clinics, and growing regional brands.
 - **Typical Delivery**: 2 to 4 weeks.
 - **Included**:
@@ -43,13 +44,16 @@ Contact: craftly.studio.vapi@gmail.com
 ---
 
 ## Payment Milestones & Ownership
-- **Payment schedule**: 40% to kick off, 40% upon approving the design and live preview, and 20% only when your website goes live.
+- **Payment schedule**: 40 / 40 / 20 — 40% to kick off, 40% when you approve the design and staging preview, and the final 20% only when your website goes live.
 - **Ownership**: You own 100% of your domain, hosting account, and source code.
-- **Hidden fees**: None. Monthly maintenance plans are completely optional.
+- **Hidden fees**: None. Standard hosting has zero markup, and monthly maintenance plans are completely optional.
 
 ---
 
 ## Frequently Asked Questions
+
+### How much does a website cost in Vapi, Gujarat?
+Starter business websites begin at ₹15,000. Multi-page corporate and manufacturing websites with a CMS start at ₹45,000, while e-commerce stores and custom web applications start at ₹95,000 depending on scope.
 
 ### Why choose a custom build over a ₹5,000 template?
 Cheap templates rely on heavy plugins that load slowly on mobile, break during updates, and struggle to rank on Google. We build clean, fast websites tailored to your business so visitors actually stay and enquire.
@@ -57,5 +61,17 @@ Cheap templates rely on heavy plugins that load slowly on mobile, break during u
 ### Are there any hidden recurring fees?
 No. You own your domain, hosting account, and source code 100%. Standard hosting has zero markup from us, and monthly maintenance plans are completely optional.
 
+### How do payment milestones work?
+Every project follows a simple 40 / 40 / 20 schedule: 40% to kick off, 40% when you approve the design and staging preview, and the final 20% only when your website goes live.
+
 ### Do you meet in person in Vapi GIDC?
 Yes. We regularly meet business owners and clinic teams in person across Vapi GIDC, Daman, Silvassa, and Valsad.
+
+---
+
+## Related Documentation
+- [Services](https://craftly-studio.vercel.app/services.md)
+- [Industries](https://craftly-studio.vercel.app/industries.md)
+- [About](https://craftly-studio.vercel.app/about.md)
+- [FAQ](https://craftly-studio.vercel.app/faq.md)
+- [Contact](https://craftly-studio.vercel.app/contact.md)

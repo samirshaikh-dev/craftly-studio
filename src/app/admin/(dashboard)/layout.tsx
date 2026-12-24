@@ -1,6 +1,5 @@
-import AdminSidebar from "@/components/layout/AdminSidebar";
-import AdminTopbar from "@/components/layout/AdminTopbar";
 import AuthGuard from "@/components/auth/AuthGuard";
+import AdminShell from "@/components/layout/AdminShell";
 
 export const metadata = {
   title: "Admin Dashboard | Craftly Studio",
@@ -16,15 +15,9 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen bg-bg-primary overflow-hidden">
+    <div className="flex h-dvh bg-bg-primary overflow-hidden">
       <AuthGuard>
-        <AdminSidebar />
-        <div className="flex-1 flex flex-col h-full overflow-hidden">
-          <AdminTopbar />
-          <main className="flex-1 overflow-y-auto p-6 lg:p-8">
-            {children}
-          </main>
-        </div>
+        <AdminShell>{children}</AdminShell>
       </AuthGuard>
     </div>
   );

@@ -3,8 +3,8 @@ function getFirebaseConfig() {
   let authDomain = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "";
   let storageBucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "";
   let messagingSenderId = process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "";
-  let appId = process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "";
-  let apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
+  const appId = process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "";
+  const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
 
   if (process.env.FIREBASE_CONSOLE) {
     try {

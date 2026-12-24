@@ -3,6 +3,39 @@
 export const SITE_URL = "https://craftly-studio.vercel.app";
 export const SITE_NAME = "Craftly Studio";
 export const SITE_TAGLINE = "Digital Experiences Crafted for Business";
+export const SITE_RELEASE_DATE = "2026-12-23T00:00:00Z";
+export const SITE_OG_IMAGE = `${SITE_URL}/craftly-studio-digital-agency-vapi-gujarat.jpg`;
+
+export const SERVICE_TYPE_MAP: Record<string, string> = {
+  "website-development": "Custom Website Development",
+  "ecommerce-development": "E-commerce Development",
+  "custom-web-applications": "Custom Web Application Development",
+  "seo-services": "Search Engine Optimization (SEO) & Local SEO",
+  "ai-solutions": "AI Solutions & Automation",
+  "business-automation": "Business Process Automation & CRM Development",
+  "branding-ui-ux": "Branding & UI/UX Design",
+  "landing-pages-portfolio": "Landing Page & Portfolio Design",
+  "software-development": "Custom Software Development",
+};
+
+export const AGENCY_KNOWS_ABOUT = [
+  "Web Development",
+  "Next.js",
+  "React",
+  "TypeScript",
+  "E-commerce Development",
+  "Custom Web Applications",
+  "Software Development",
+  "Search Engine Optimization (SEO)",
+  "Local SEO",
+  "Answer Engine Optimization (AEO)",
+  "Generative Engine Optimization (GEO)",
+  "Structured Data (JSON-LD)",
+  "AI Solutions & Chatbots",
+  "Business Process Automation",
+  "UI/UX Design",
+  "Core Web Vitals",
+] as const;
 
 export const BUSINESS_INFO = {
   name: "Craftly Studio",
@@ -12,7 +45,7 @@ export const BUSINESS_INFO = {
   shortDescription:
     "We design and develop custom websites that help businesses build trust, attract customers, and grow online.",
   email: "craftly.studio.vapi@gmail.com",
-  phone: "" as string,
+  phone: "+91 83209 27182" as string,
   foundingYear: 2024,
   address: {
     streetAddress: "Vapi",
@@ -29,8 +62,10 @@ export const BUSINESS_INFO = {
   socialLinks: {
     linkedin: "https://linkedin.com/company/craftlystudio",
     instagram: "https://instagram.com/craftlystudio",
-    twitter: "https://twitter.com/craftlystudio",
+    reddit: "https://reddit.com/user/craftlystudio",
+    youtube: "https://youtube.com/@craftlystudio",
     facebook: "https://facebook.com/craftlystudio",
+    twitter: "https://twitter.com/craftlystudio",
   },
   priceRange: "$$",
 } as const;

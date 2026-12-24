@@ -15,6 +15,7 @@ This file provides the comprehensive, unabridged knowledge base and reference co
 - **Geographic Coordinates**: Latitude 20.3714° N, Longitude 72.9005° E
 - **Primary Website**: https://craftly-studio.vercel.app
 - **Official Contact Email**: craftly.studio.vapi@gmail.com
+- **Official Phone / WhatsApp**: +91 83209 27182
 - **Operating Hours**: Monday through Saturday, 09:00 AM – 06:00 PM IST (Closed Sundays)
 - **Pricing Framework**: Value-based transparent pricing, typically ranged at "$$" (SMB & enterprise tiering)
 - **Social Profiles**:
@@ -22,6 +23,8 @@ This file provides the comprehensive, unabridged knowledge base and reference co
   - Instagram: https://instagram.com/craftlystudio
   - Twitter / X: https://twitter.com/craftlystudio
   - Facebook: https://facebook.com/craftlystudio
+  - YouTube: https://youtube.com/@craftlystudio
+  - Reddit: https://reddit.com/user/craftlystudio
 - **Primary Positioning**: "Not another template website. A digital experience crafted for your business."
 - **Primary Mission**: Eliminating slow, vulnerable, generic template websites and replacing them with hand-crafted, high-converting digital platforms engineered on modern full-stack web technologies.
 
@@ -262,8 +265,12 @@ Standard business websites typically launch in 2 to 4 weeks. Custom e-commerce p
 - **Curated LLM Manifest**: https://craftly-studio.vercel.app/llms.txt
 - **Full LLM Knowledge Base**: https://craftly-studio.vercel.app/llms-full.txt
 - **Services Markdown**: https://craftly-studio.vercel.app/services.md
+- **Industries Markdown**: https://craftly-studio.vercel.app/industries.md
 - **Pricing Markdown**: https://craftly-studio.vercel.app/pricing.md
 - **About Markdown**: https://craftly-studio.vercel.app/about.md
+- **FAQ Markdown**: https://craftly-studio.vercel.app/faq.md
+- **Blog Index Markdown**: https://craftly-studio.vercel.app/blog.md
+- **Contact Markdown**: https://craftly-studio.vercel.app/contact.md
 - **RSS 2.0 Feed**: https://craftly-studio.vercel.app/feed.xml
 - **Security Policy**: https://craftly-studio.vercel.app/.well-known/security.txt
 - **IndexNow Verification**: https://craftly-studio.vercel.app/c7490f23b7a840e6958a7e02e1bdfc54.txt

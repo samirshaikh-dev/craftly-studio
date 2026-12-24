@@ -21,6 +21,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  category: "technology",
   title: {
     default: `${SITE_NAME} | Best Website Development Company in Vapi, Gujarat`,
     template: `%s | ${SITE_NAME}`,
@@ -30,6 +31,10 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   alternates: {
+    languages: {
+      "en-IN": SITE_URL,
+      "x-default": SITE_URL,
+    },
     types: {
       "application/rss+xml": `${SITE_URL}/feed.xml`,
     },

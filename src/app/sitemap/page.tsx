@@ -25,7 +25,7 @@ const mainPages = [
   { label: "Contact", href: "/contact" },
   { label: "FAQ", href: "/faq" },
   { label: "Terms of Service", href: "/terms" },
-  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Privacy Policy", href: "/terms#privacy" },
   { label: "Refund & Cancellation Policy", href: "/refund-policy" },
 ];
 

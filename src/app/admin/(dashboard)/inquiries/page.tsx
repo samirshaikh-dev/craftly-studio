@@ -5,9 +5,16 @@ import type { LeadRecord } from "@/types/lead";
 
 type FilterStatus = "all" | "new" | "contacted" | "converted" | "archived";
 
+interface FetchErrorInfo {
+  message: string;
+  detail?: string;
+}
+
 export default function AdminInquiriesPage() {
   const [leads, setLeads] = useState<LeadRecord[]>([]);
+  const [nowMs, setNowMs] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<FetchErrorInfo | null>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<FilterStatus>("all");
   const [selectedLead, setSelectedLead] = useState<LeadRecord | null>(null);
@@ -20,34 +27,130 @@ export default function AdminInquiriesPage() {
     setTimeout(() => setNotification(null), 4000);
   }, []);
 
+  const parseTimestampMs = (timestamp: unknown): number | null => {
+    if (!timestamp) return null;
+    try {
+      if (typeof timestamp === "object" && timestamp !== null) {
+        if ("toDate" in timestamp && typeof (timestamp as { toDate: unknown }).toDate === "function") {
+          const ms = (timestamp as { toDate: () => Date }).toDate().getTime();
+          return Number.isNaN(ms) ? null : ms;
+        }
+        if ("seconds" in timestamp && typeof (timestamp as { seconds: unknown }).seconds === "number") {
+          return (timestamp as { seconds: number }).seconds * 1000;
+        }
+      }
+      const ms = (timestamp instanceof Date ? timestamp : new Date(timestamp as string | number)).getTime();
+      return Number.isNaN(ms) ? null : ms;
+    } catch {
+      return null;
+    }
+  };
+
+  const formatWaitingTime = (timestamp: unknown): string | null => {
+    if (nowMs === null) return null;
+    const ms = parseTimestampMs(timestamp);
+    if (ms === null) return null;
+    const diffMs = nowMs - ms;
+    if (diffMs < 0) return null;
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 60) return `${Math.max(1, mins)}m waiting`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `${hours}h waiting`;
+    const days = Math.floor(hours / 24);
+    return `${days}d waiting`;
+  };
+
+  const extractApiError = async (res: Response): Promise<FetchErrorInfo> => {
+    const requestId = res.headers.get("x-request-id") || res.headers.get("x-vercel-id");
+    let bodyError = "";
+    try {
+      const json = (await res.json()) as { error?: string };
+      if (typeof json.error === "string" && json.error.trim()) {
+        bodyError = json.error.trim();
+      }
+    } catch {
+      // Response body wasn't JSON
+    }
+    const parts = [`HTTP ${res.status}`];
+    if (requestId) parts.push(`ID: ${requestId}`);
+    if (bodyError) parts.push(bodyError);
+    return {
+      message: "The server couldn't return your inquiries.",
+      detail: parts.join(" · "),
+    };
+  };
+
   const fetchLeads = useCallback(async () => {
     setLoading(true);
+    setFetchError(null);
     try {
       const res = await fetch("/api/admin/inquiries");
       if (!res.ok) {
-        throw new Error("Failed to load inquiries from API");
+        const info = await extractApiError(res);
+        setFetchError(info);
+        return;
       }
       const data = await res.json();
-      if (data.leads) {
-        setLeads(data.leads);
-      }
+      setLeads(Array.isArray(data.leads) ? data.leads : []);
+      setNowMs(Date.now());
     } catch (err) {
       console.error("Error fetching leads:", err);
-      showNotification("Could not load inquiries. Check connection.", "error");
+      const detail = err instanceof Error ? err.message : "Request failed";
+      setFetchError({
+        message: "The server couldn't return your inquiries.",
+        detail,
+      });
     } finally {
       setLoading(false);
     }
-  }, [showNotification]);
+  }, []);
+
+  const openLead = useCallback((lead: LeadRecord) => {
+    setSelectedLead(lead);
+    setAdminNotes(lead.notes || "");
+  }, []);
 
   useEffect(() => {
-    fetchLeads();
-  }, [fetchLeads]);
-
-  useEffect(() => {
-    if (selectedLead) {
-      setAdminNotes(selectedLead.notes || "");
-    }
+    if (!selectedLead) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedLead(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedLead]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/inquiries")
+      .then(async (res) => {
+        if (!res.ok) {
+          const info = await extractApiError(res);
+          if (active) setFetchError(info);
+          return;
+        }
+        const data = await res.json();
+        if (!active) return;
+        setFetchError(null);
+        setLeads(Array.isArray(data.leads) ? data.leads : []);
+        setNowMs(Date.now());
+      })
+      .catch((err) => {
+        console.error("Error fetching leads:", err);
+        if (active) {
+          const detail = err instanceof Error ? err.message : "Request failed";
+          setFetchError({
+            message: "The server couldn't return your inquiries.",
+            detail,
+          });
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Handle status update
   const handleStatusChange = async (id: string, newStatus: LeadRecord["status"]) => {
@@ -170,9 +273,9 @@ export default function AdminInquiriesPage() {
     };
   }, [leads]);
 
-  // Filtered and searched leads
+  // Filtered, searched, and newest-first sorted leads
   const filteredLeads = useMemo(() => {
-    return leads.filter((lead) => {
+    const matches = leads.filter((lead) => {
       const matchesFilter = filter === "all" ? true : lead.status === filter;
       if (!matchesFilter) return false;
 
@@ -186,7 +289,12 @@ export default function AdminInquiriesPage() {
         lead.message?.toLowerCase().includes(query)
       );
     });
+    return [...matches].sort(
+      (a, b) => (parseTimestampMs(b.createdAt) ?? 0) - (parseTimestampMs(a.createdAt) ?? 0)
+    );
   }, [leads, filter, search]);
+
+  const controlsDisabled = loading || Boolean(fetchError);
 
   const statusBadgeStyle = (status: string) => {
     switch (status) {
@@ -240,9 +348,6 @@ export default function AdminInquiriesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-on-surface">Client Inquiries</h1>
-          <p className="text-sm text-on-surface-variant mt-1">
-            Manage contact form submissions, qualification statuses, and direct communications.
-          </p>
         </div>
         <div className="flex items-center gap-3">
           <button
@@ -262,16 +367,18 @@ export default function AdminInquiriesPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface border border-outline rounded-2xl p-4">
         <div className="flex flex-wrap items-center gap-2">
           {(["all", "new", "contacted", "converted", "archived"] as const).map((f) => {
-            const count = counts[f];
+            const count = controlsDisabled ? "–" : counts[f];
             const isActive = filter === f;
             return (
               <button
                 key={f}
+                type="button"
+                disabled={controlsDisabled}
                 onClick={() => setFilter(f)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
                   isActive
-                    ? "bg-accent text-white shadow-sm"
-                    : "bg-white border border-outline text-on-surface-variant hover:text-on-surface hover:border-accent/40"
+                    ? "bg-orange-700 text-white shadow-sm"
+                    : "bg-white border border-outline text-on-surface-variant hover:text-on-surface hover:border-orange-700/40"
                 }`}
               >
                 <span>{f.charAt(0).toUpperCase() + f.slice(1)}</span>
@@ -287,37 +394,134 @@ export default function AdminInquiriesPage() {
           })}
         </div>
 
-        <div className="relative min-w-[240px] max-w-sm">
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-lg">
+        <div className="relative w-full md:w-64">
+          <span
+            className="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-lg"
+            aria-hidden="true"
+          >
             search
           </span>
           <input
-            type="text"
+            type="search"
             value={search}
+            disabled={controlsDisabled}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, email, company..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-outline bg-white text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-accent"
+            placeholder="Search inquiries"
+            aria-label="Search inquiries"
+            className="w-full pl-9 pr-4 py-2 rounded-xl border border-outline bg-white text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-orange-700 disabled:opacity-50 disabled:cursor-not-allowed"
           />
         </div>
       </div>
 
       {/* Main Inquiries Table */}
       {loading ? (
-        <div className="bg-surface border border-outline rounded-2xl p-16 text-center">
-          <div className="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-on-surface-variant font-medium">Loading inquiries from Firestore...</p>
+        <div
+          className="bg-surface border border-outline rounded-2xl overflow-hidden shadow-sm"
+          role="status"
+          aria-busy="true"
+          aria-label="Loading inquiries"
+        >
+          <div className="border-b border-outline bg-white/50 px-6 py-4 flex items-center justify-between gap-4">
+            <div className="h-3.5 w-32 bg-outline/70 rounded animate-pulse motion-reduce:animate-none" />
+            <div className="h-3.5 w-24 bg-outline/50 rounded animate-pulse motion-reduce:animate-none hidden md:block" />
+            <div className="h-3.5 w-28 bg-outline/50 rounded animate-pulse motion-reduce:animate-none hidden lg:block" />
+            <div className="h-3.5 w-16 bg-outline/50 rounded animate-pulse motion-reduce:animate-none" />
+          </div>
+          <div className="divide-y divide-outline">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="px-6 py-4 flex items-center justify-between gap-4">
+                <div className="space-y-2 flex-1 min-w-0">
+                  <div className="h-4 w-44 max-w-[60%] bg-outline/70 rounded animate-pulse motion-reduce:animate-none" />
+                  <div className="h-3 w-52 max-w-[75%] bg-outline/50 rounded animate-pulse motion-reduce:animate-none" />
+                </div>
+                <div className="h-6 w-24 bg-outline/60 rounded-lg animate-pulse motion-reduce:animate-none shrink-0" />
+                <div className="h-7 w-16 bg-outline/50 rounded-lg animate-pulse motion-reduce:animate-none shrink-0" />
+              </div>
+            ))}
+          </div>
+          <span className="sr-only">Loading inquiries…</span>
+        </div>
+      ) : fetchError ? (
+        <div
+          role="alert"
+          className="bg-surface border border-outline rounded-2xl px-6 py-8 text-center space-y-2.5"
+        >
+          <span className="material-symbols-outlined text-4xl text-red-600" aria-hidden="true">
+            cloud_off
+          </span>
+          <h3 className="font-display text-lg font-bold text-on-surface">
+            Couldn&apos;t load inquiries
+          </h3>
+          <p className="text-on-surface-variant text-sm max-w-md mx-auto">
+            {fetchError.message}
+          </p>
+          {fetchError.detail && (
+            <p className="text-xs font-mono text-on-surface-variant/80">
+              {fetchError.detail}
+            </p>
+          )}
+          <div className="pt-1.5">
+            <button
+              type="button"
+              onClick={fetchLeads}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-700 text-white text-sm font-bold hover:bg-orange-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-base" aria-hidden="true">
+                refresh
+              </span>
+              <span>Try again</span>
+            </button>
+          </div>
         </div>
       ) : filteredLeads.length === 0 ? (
-        <div className="bg-surface border border-outline rounded-2xl p-16 text-center space-y-3">
-          <span className="material-symbols-outlined text-6xl text-outline-variant">inbox</span>
-          <h3 className="font-display text-xl font-bold text-on-surface">No inquiries found</h3>
-          <p className="text-on-surface-variant text-sm max-w-md mx-auto">
-            {search
-              ? "No contact submissions match your search query. Try searching with different terms."
+        <div className="bg-surface border border-outline rounded-2xl p-12 sm:p-16 text-center space-y-3">
+          <span className="material-symbols-outlined text-5xl text-outline-variant" aria-hidden="true">
+            inbox
+          </span>
+          <h3 className="font-display text-xl font-bold text-on-surface">
+            {search.trim()
+              ? "No matching inquiries"
               : filter !== "all"
-              ? `No inquiries currently have the status "${filter}".`
-              : "No customer inquiries have been submitted yet. Submissions from the public Contact Us page will appear here."}
+              ? `No ${filter} inquiries yet`
+              : "No inquiries yet"}
+          </h3>
+          <p className="text-on-surface-variant text-sm max-w-md mx-auto">
+            {search.trim()
+              ? `We couldn't find any inquiries matching "${search.trim()}". Try a different name, email, or keyword.`
+              : filter !== "all"
+              ? `There are currently no inquiries marked as "${filter}". Switch back to All to view every submission.`
+              : "When visitors submit the contact form on your website, their inquiries will show up right here."}
           </p>
+          <div className="pt-2">
+            {search.trim() ? (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-outline bg-white text-on-surface text-sm font-bold hover:border-orange-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 cursor-pointer"
+              >
+                Clear search
+              </button>
+            ) : filter !== "all" ? (
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-outline bg-white text-on-surface text-sm font-bold hover:border-orange-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 cursor-pointer"
+              >
+                Show all inquiries
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={fetchLeads}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-outline bg-white text-on-surface text-sm font-bold hover:border-orange-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  sync
+                </span>
+                Refresh
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="bg-surface border border-outline rounded-2xl overflow-hidden shadow-sm">
@@ -325,135 +529,114 @@ export default function AdminInquiriesPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-outline bg-white/50 text-xs font-extrabold uppercase tracking-wider text-on-surface-variant">
-                  <th className="px-6 py-4">Client &amp; Company</th>
-                  <th className="px-6 py-4 hidden md:table-cell">Service &amp; Scope</th>
-                  <th className="px-6 py-4 hidden lg:table-cell">Inquiry Preview</th>
-                  <th className="px-6 py-4 hidden sm:table-cell">Date</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4 text-right">Actions</th>
+                  <th className="px-5 py-3">Name / Company</th>
+                  <th className="px-5 py-3 hidden md:table-cell">Message Preview</th>
+                  <th className="px-5 py-3 hidden sm:table-cell">Received</th>
+                  <th className="px-5 py-3">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline text-sm">
-                {filteredLeads.map((lead) => (
-                  <tr
-                    key={lead.id}
-                    className="hover:bg-white/80 transition-colors group cursor-pointer"
-                    onClick={() => setSelectedLead(lead)}
-                  >
-                    {/* Client & Company */}
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-on-surface">{lead.name}</span>
-                        {lead.priorityLevel && (
-                          <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${priorityBadgeStyle(
-                              lead.priorityLevel
-                            )}`}
-                          >
-                            {lead.priorityLevel}
+                {filteredLeads.map((lead) => {
+                  const waiting = lead.status === "new" ? formatWaitingTime(lead.createdAt) : null;
+                  return (
+                    <tr
+                      key={lead.id}
+                      className={`hover:bg-white/80 transition-colors cursor-pointer ${
+                        lead.status === "new" ? "bg-orange-50/40" : ""
+                      }`}
+                      onClick={() => openLead(lead)}
+                    >
+                      {/* Name / Company */}
+                      <td className="px-5 py-3">
+                        <div className="flex items-center gap-2">
+                          {lead.status === "new" && (
+                            <span
+                              className="w-2 h-2 rounded-full bg-orange-700 shrink-0"
+                              aria-label="Unread inquiry"
+                            />
+                          )}
+                          <span className={`${lead.status === "new" ? "font-extrabold" : "font-semibold"} text-on-surface`}>
+                            {lead.name}
                           </span>
-                        )}
-                      </div>
-                      <div className="text-xs text-on-surface-variant mt-0.5">
-                        {lead.company ? (
-                          <span className="font-medium text-on-surface">{lead.company} • </span>
-                        ) : null}
-                        <span>{lead.email}</span>
-                      </div>
-                      {lead.phone && (
-                        <div className="text-xs text-on-surface-variant font-mono mt-0.5">
-                          {lead.phone}
                         </div>
-                      )}
-                    </td>
+                        <div className="text-xs text-on-surface-variant mt-0.5 pl-4">
+                          {lead.company ? (
+                            <span className="font-medium text-on-surface">{lead.company}</span>
+                          ) : (
+                            <span>{lead.email}</span>
+                          )}
+                        </div>
+                      </td>
 
-                    {/* Service & Scope */}
-                    <td className="px-6 py-4 hidden md:table-cell">
-                      <span className="inline-block font-semibold text-accent text-xs">
-                        {lead.projectType || "General Inquiry"}
-                      </span>
-                      <div className="text-xs text-on-surface-variant mt-0.5">
-                        {lead.budgetRange ? <span>{lead.budgetRange}</span> : null}
-                        {lead.timeline ? <span> • {lead.timeline}</span> : null}
-                      </div>
-                    </td>
+                      {/* Message Preview */}
+                      <td className="px-5 py-3 hidden md:table-cell">
+                        <p className="text-xs text-on-surface-variant line-clamp-1 max-w-[340px]">
+                          {lead.message}
+                        </p>
+                      </td>
 
-                    {/* Inquiry Preview */}
-                    <td className="px-6 py-4 hidden lg:table-cell">
-                      <p className="text-xs text-on-surface-variant line-clamp-2 max-w-[280px]">
-                        {lead.message}
-                      </p>
-                    </td>
+                      {/* Received */}
+                      <td className="px-5 py-3 hidden sm:table-cell whitespace-nowrap text-xs text-on-surface-variant">
+                        <div>{formatDate(lead.createdAt)}</div>
+                        {waiting && (
+                          <div className="text-[11px] font-semibold text-orange-700 mt-0.5">
+                            {waiting}
+                          </div>
+                        )}
+                      </td>
 
-                    {/* Date */}
-                    <td className="px-6 py-4 hidden sm:table-cell whitespace-nowrap text-xs text-on-surface-variant">
-                      {formatDate(lead.createdAt)}
-                    </td>
-
-                    {/* Interactive Status Selector */}
-                    <td
-                      className="px-6 py-4"
-                      onClick={(e) => e.stopPropagation()} // Prevent opening drawer when changing dropdown
-                    >
-                      <select
-                        value={lead.status}
-                        onChange={(e) =>
-                          handleStatusChange(lead.id, e.target.value as LeadRecord["status"])
-                        }
-                        disabled={isUpdating}
-                        className={`text-xs font-bold px-2.5 py-1 rounded-lg border focus:outline-none cursor-pointer ${statusBadgeStyle(
-                          lead.status
-                        )}`}
+                      {/* Status */}
+                      <td
+                        className="px-5 py-3 whitespace-nowrap"
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        <option value="new">New</option>
-                        <option value="contacted">Contacted</option>
-                        <option value="converted">Converted</option>
-                        <option value="archived">Archived</option>
-                      </select>
-                    </td>
-
-                    {/* Actions */}
-                    <td
-                      className="px-6 py-4 text-right whitespace-nowrap"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          onClick={() => setSelectedLead(lead)}
-                          title="View Full Details"
-                          className="p-1.5 rounded-lg text-on-surface-variant hover:text-accent hover:bg-accent/10 transition-colors"
+                        <select
+                          value={lead.status}
+                          onChange={(e) =>
+                            handleStatusChange(lead.id, e.target.value as LeadRecord["status"])
+                          }
+                          disabled={isUpdating}
+                          aria-label={`Status for ${lead.name}`}
+                          className={`text-xs font-bold px-2.5 py-1 rounded-lg border focus:outline-none cursor-pointer ${statusBadgeStyle(
+                            lead.status
+                          )}`}
                         >
-                          <span className="material-symbols-outlined text-lg">visibility</span>
-                        </button>
-                        <button
-                          onClick={() => handleDeleteLead(lead.id)}
-                          title="Delete Inquiry"
-                          className="p-1.5 rounded-lg text-on-surface-variant hover:text-red-600 hover:bg-red-50 transition-colors"
-                        >
-                          <span className="material-symbols-outlined text-lg">delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="converted">Converted</option>
+                          <option value="archived">Archived</option>
+                        </select>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         </div>
       )}
 
-      {/* Detail Slide-over / Modal */}
+      {/* Detail Side Panel */}
       {selectedLead && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]"
+          onClick={() => setSelectedLead(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="inquiry-detail-title"
+        >
           <div
-            className="bg-surface border border-outline rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6"
+            className="bg-surface border-l border-outline w-full max-w-lg h-full overflow-y-auto shadow-2xl p-6 space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
+            {/* Panel Header */}
             <div className="flex items-start justify-between border-b border-outline pb-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h2 className="font-display text-2xl font-extrabold text-on-surface">
+                  <h2
+                    id="inquiry-detail-title"
+                    className="font-display text-xl font-extrabold text-on-surface"
+                  >
                     {selectedLead.name}
                   </h2>
                   {selectedLead.priorityLevel && (
@@ -472,21 +655,23 @@ export default function AdminInquiriesPage() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedLead(null)}
-                className="p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-outline/20 transition-colors cursor-pointer"
+                aria-label="Close inquiry details"
+                className="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-outline/40 transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-xl">close</span>
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">close</span>
               </button>
             </div>
 
             {/* Direct Communication Quick Actions */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <a
                 href={`mailto:${selectedLead.email}?subject=Regarding your inquiry with Craftly Studio`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white font-bold text-xs hover:bg-accent/90 transition-all shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-700 text-white font-bold text-xs hover:bg-orange-800 transition-colors shadow-sm"
               >
-                <span className="material-symbols-outlined text-sm">mail</span>
-                <span>Send Email</span>
+                <span className="material-symbols-outlined text-sm" aria-hidden="true">mail</span>
+                <span>Reply by Email</span>
               </a>
 
               {selectedLead.phone && (
